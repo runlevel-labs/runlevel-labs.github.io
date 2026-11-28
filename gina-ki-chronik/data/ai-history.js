@@ -1594,8 +1594,19 @@ window.GinaChronikData = [
     "sourceUrl": "https://higgsfield.ai/announcing-magi-2",
     "status": "reviewed",
     "featured": true
+  },
+  {
+    "id": "google-research-cogentic-six-math-preprints-2026",
+    "date": "2026-11-25",
+    "title": "Google Research veröffentlicht sechs Mathematik-Preprints des KI-Systems Cogentic",
+    "category": "Forschung",
+    "summary": "Google Research veröffentlicht sechs Manuskripte unter anderem zur Zahlentheorie, Spieltheorie und Graphentheorie. Laut Google erstellt das auf Gemini 4 basierende Multiagentensystem Cogentic die Manuskripte und zugehörigen Formalisierungen jeweils nach einer einzigen Startanweisung ohne weitere menschliche Eingriffe. Google veröffentlicht zunächst die Manuskripte und kündigt die Lean-4-Dateien separat an. Eine abgeschlossene unabhängige Fachprüfung der Ergebnisse ist bislang nicht belegt.",
+    "sourceName": "Google Research – Veröffentlichung der sechs Cogentic-Preprints",
+    "sourceUrl": "https://github.com/google-research/google-research/commit/4a7bc8ab0bc770e71a259b7966c500496b99010a",
+    "status": "reviewed",
+    "featured": true
   }
 ];
 window.GinaChronikMeta = {
-  "updatedAt": "2026-11-26"
+  "updatedAt": "2026-11-28"
 };

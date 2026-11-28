@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-26",
+  "updatedAt": "2026-11-28",
   "models": [
     {
       "id": "qwen25-coder-7b",
@@ -1803,6 +1803,46 @@
         {"label": "CCORE / Modellkarte, Systemprompt und Startwege", "url": "https://huggingface.co/ccore/CCORE-Web-Coder-4B"},
         {"label": "CCORE / GGUF-Downloads und Dateigrößen", "url": "https://huggingface.co/ccore/CCORE-Web-Coder-4B#weights-and-downloads"},
         {"label": "CCORE / Trainingsdatensatz", "url": "https://huggingface.co/datasets/ccore/CCORE-Web-Designs"}
+      ]
+    },
+    {
+      "id": "aleph-alpha-kolibri-1-1",
+      "addedAt": "2026-11-28",
+      "name": "Kolibri 1.1",
+      "provider": "Aleph Alpha",
+      "profile": "Deutsch- und englischsprachiges MoE-Modell für Code, Dokumente und Werkzeugaufrufe",
+      "parameters": "75,13 Mrd. insgesamt · 3,44 Mrd. aktiv pro Token",
+      "quantization": "Offizielle GGUF-Dateien · IQ4_XS als Einstieg auf der Workstation",
+      "memory": {
+        "weightsGb": "40,2 GB für IQ4_XS · 45,5 GB für Q4_K_M",
+        "ram": "64 GB System-RAM als Planungswert, wenn Gewichte im Hauptspeicher liegen",
+        "vram": "48 GB als Planungswert für IQ4_XS auf einer unterstützten GPU bei kleinem Kontext",
+        "context": "4.096 Tokens zum Einstieg · ein Nutzer",
+        "note": "Die Dateigrößen gelten für die vollständigen GGUF-Gewichte. Auch beim MoE-Modell müssen die Gewichte verfügbar bleiben. Kontext, Laufzeit und Betriebssystem brauchen zusätzlichen Speicher. RAM und VRAM sind Schätzungen."
+      },
+      "strengths": "Aleph Alpha veröffentlichte Kolibri 1.1 am 23. November 2026. Für den Coding-Einstieg eignen sich deutsch- oder englischsprachige Code-Erklärungen, Testentwürfe und klar abgegrenzte Repo-Aufgaben. Der Anbieter dokumentiert Coding- und Werkzeugtests für mehrere GGUF-Varianten.",
+      "languages": ["Python", "JavaScript", "TypeScript"],
+      "useCases": ["Code-Chat", "Refactoring", "Repo-Fragen", "Tests", "Agenten"],
+      "repo": "Mit den relevanten Dateien und einer konkreten Aufgabe beginnen. Änderungen am Diff und mit den vorhandenen Projekttests prüfen.",
+      "agents": "Kolibri 1.1 unterstützt Werkzeugaufrufe. Dateizugriff und Ausführung kommen vom Agentenclient. Zunächst prüfen, ob der Client die vom lokalen Server gelieferten Aufrufe korrekt verarbeitet.",
+      "tools": ["llama.cpp aus PR #32891 (IQ4_XS, CUDA-Build für Windows)", "vLLM mit Aleph-Alpha-Plugin (separater Serverbetrieb)"],
+      "toolNote": "Für Windows den Stand von llama.cpp aus PR #32891 mit Visual Studio C++, CMake und CUDA Toolkit bauen. Im PR-Checkout mit Visual-Studio-Generator „cmake -B build -DGGML_CUDA=ON“ und „cmake --build build --config Release --target llama-server“ ausführen. Den Ausgabeordner mit llama-server.exe zum PATH der PowerShell hinzufügen. Der Startbefehl lädt ausdrücklich die IQ4_XS-Datei und lagert die Modellschichten auf die GPU aus. Zum Prüfdatum ist der PR offen. Die Modellkarte verlangt bis zur Übernahme diesen PR-Build.",
+      "startLabel": "llama.cpp-Start unter Windows (PR #32891, IQ4_XS, CUDA)",
+      "startCommand": "llama-server -hf Aleph-Alpha/Kolibri-1.1-GGUF --hf-file Kolibri-1.1-IQ4_XS.gguf --jinja -c 4096 -ngl 99",
+      "license": {
+        "name": "Apache 2.0",
+        "note": "Aleph Alpha führt Apache 2.0 für das Modell und die offiziellen GGUF-Varianten an.",
+        "url": "https://huggingface.co/Aleph-Alpha/Kolibri-1.1-GGUF#licence-and-terms"
+      },
+      "offline": "Nach Build und Gewichtsdownload kann die Inferenz lokal laufen. Die Standardadresse des Servers ist 127.0.0.1.",
+      "verdict": "Option für deutschsprachige Repo-Arbeit und mehrstufige Coding-Aufgaben auf einer Workstation mit ausreichend Speicher.",
+      "limitations": "Aleph Alpha empfiehlt GPU- oder Unified-Memory-Betrieb. Die veröffentlichten Coding-Tests stammen vom Anbieter. Der Windows-Start und die Speicherrichtwerte sind aus der Dokumentation abgeleitet. Eigene Laufzeit- und Speichermessungen liegen nicht vor.",
+      "checkedAt": "2026-11-28",
+      "sources": [
+        {"label": "Aleph Alpha / Modellkarte und Einsatzgebiete", "url": "https://huggingface.co/Aleph-Alpha/Kolibri-1.1"},
+        {"label": "Aleph Alpha / GGUF-Modellkarte, Downloads und Tests", "url": "https://huggingface.co/Aleph-Alpha/Kolibri-1.1-GGUF"},
+        {"label": "llama.cpp / Kolibri-1.1-Unterstützung in PR #32891", "url": "https://github.com/ggml-org/llama.cpp/pull/32891"},
+        {"label": "llama.cpp / Build-Dokumentation für Windows", "url": "https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md"}
       ]
     }
   ]
