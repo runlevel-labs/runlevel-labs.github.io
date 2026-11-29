@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-11-29",
   "models": [
     {
       "id": "qwen25-coder-7b",
@@ -1843,6 +1843,43 @@
         {"label": "Aleph Alpha / GGUF-Modellkarte, Downloads und Tests", "url": "https://huggingface.co/Aleph-Alpha/Kolibri-1.1-GGUF"},
         {"label": "llama.cpp / Kolibri-1.1-Unterstützung in PR #32891", "url": "https://github.com/ggml-org/llama.cpp/pull/32891"},
         {"label": "llama.cpp / Build-Dokumentation für Windows", "url": "https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md"}
+      ]
+    },
+    {
+      "id": "mellum21-12b-instruct",
+      "addedAt": "2026-11-29",
+      "name": "Mellum 2.1 Instruct · 12B-A2.5B",
+      "provider": "JetBrains",
+      "profile": "Coding-Modell für direkte Antworten, kleine Änderungen und kurze Werkzeugabläufe",
+      "parameters": "12 Mrd. insgesamt · 2,5 Mrd. aktiv pro Token (MoE)",
+      "quantization": "Offizielles GGUF in Q4_K_M, Q6_K und weiteren Formaten",
+      "memory": {
+        "weightsGb": "8,1 GB für Q4_K_M · 10,9 GB für Q6_K · 7,0 GB für MXFP4_MOE",
+        "ram": "24 GB System-RAM als Planungswert für Q4_K_M auf der CPU",
+        "vram": "12 GB als Planungswert für Q4_K_M auf der GPU bei kleinem Kontext",
+        "context": "4.096 Tokens zum Einstieg · ein Nutzer",
+        "note": "Die Speicherplanung bezieht sich auf Q4_K_M ohne MTP-Kopf und beruht auf Schätzungen. Kontext-Cache, Laufzeit und Editor brauchen zusätzlichen Speicher."
+      },
+      "strengths": "Die Instruct-Variante antwortet direkt und ist für kleine Korrekturen, Codefragen und kurze Werkzeugabläufe ausgelegt. Bei JetBrains-internen Repo-Aufgaben erzeugte sie rund halb so viele Ausgabetokens wie Mellum2.1 Thinking.",
+      "languages": ["Python", "JavaScript", "TypeScript", "Java", "Bash"],
+      "useCases": ["Code-Chat", "Refactoring", "Repo-Fragen", "Tests", "Agenten"],
+      "repo": "Eine konkrete Aufgabe und die betroffenen Dateien vorgeben. Diff und vorhandene Tests zur Kontrolle nutzen.",
+      "agents": "Das Modell ist für kurze Werkzeugabläufe und abgegrenzte Teilaufgaben ausgelegt. Datei- und Werkzeugzugriff kommen vom Agentenclient. Für längere Aufgaben mit mehr Planungsbedarf empfiehlt JetBrains die Thinking-Variante.",
+      "tools": ["Ollama (offizielles Q4_K_M-GGUF)", "llama.cpp (GGUF)", "LM Studio (GGUF)", "vLLM (Originalgewichte)"],
+      "toolNote": "Der Ollama-Befehl lädt Q4_K_M direkt aus JetBrains’ Instruct-Repository. Alternativ mit einem aktuellen llama.cpp und dem enthaltenen Chat-Template starten. Das Standardpaket verwendet den optionalen MTP-Kopf nicht. Für die separate MTP-Variante nennt JetBrains llama.cpp ab Build b11747.",
+      "ollamaCommand": "ollama run hf.co/JetBrains/Mellum2.1-12B-A2.5B-Instruct-GGUF:Q4_K_M",
+      "license": {
+        "name": "Apache 2.0",
+        "note": "JetBrains veröffentlicht die Modellgewichte und die GGUF-Pakete unter Apache 2.0.",
+        "url": "https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Instruct#model-overview"
+      },
+      "offline": "Nach dem Download kann die Inferenz lokal laufen. Für vollständig lokale Repo-Arbeit den Agentenclient und seine Werkzeuge ebenfalls lokal konfigurieren.",
+      "verdict": "Kompakte Option für Code-Chat, Testentwürfe und kleine Änderungen auf einem Rechner mit begrenztem Speicher.",
+      "limitations": "Die Angaben zur Ausgabelänge stammen aus den Tests von JetBrains. Kürzere Antworten können die Wartezeit senken. Geschwindigkeit, Speicherbedarf und Qualität hängen von Aufgabe, Quantisierung und Client ab. Eigene Laufzeitmessungen liegen nicht vor.",
+      "checkedAt": "2026-11-29",
+      "sources": [
+        {"label": "JetBrains / Offizielle Modellkarte und Einsatzgebiete", "url": "https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Instruct"},
+        {"label": "JetBrains / Offizielle GGUF-Dateien, Größen und Startwege", "url": "https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Instruct-GGUF"}
       ]
     }
   ]

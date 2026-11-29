@@ -1604,5 +1604,16 @@
     "sourceUrl": "https://github.com/google-research/google-research/commit/4a7bc8ab0bc770e71a259b7966c500496b99010a",
     "status": "reviewed",
     "featured": true
+  },
+  {
+    "id": "robbyant-lingbot-navi-2026",
+    "date": "2026-11-26",
+    "title": "Robbyant veröffentlicht LingBot-Navi mit 3D-Gedächtnis für Roboter",
+    "category": "Robotik",
+    "summary": "LingBot-Navi verankert visuelle Merkmale früherer Kamerabilder in einer 3D-Rekonstruktion und speichert sie für spätere Aufgaben. Das Modell verknüpft dieses räumliche Gedächtnis mit dem aktuellen Bild und einer sprachlichen Anweisung. So kann es Zielobjekte außerhalb des aktuellen Sichtfelds lokalisieren und Routen zu ihnen vorhersagen. Robbyant veröffentlicht Code, Modellgewichte und einen Datensatz. Ein Benchmark auf Basis rekonstruierter Arbeitsumgebungen untersucht, wie gut das Modell sein Gedächtnis für aufeinanderfolgende Navigationsaufgaben nutzt.",
+    "sourceName": "Robbyant – Veröffentlichung, Modellgewichte und Navigationsbenchmark",
+    "sourceUrl": "https://github.com/Robbyant/lingbot-navi#news",
+    "status": "reviewed",
+    "featured": true
   }
 ]
