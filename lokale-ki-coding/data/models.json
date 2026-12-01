@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-12-01",
   "models": [
     {
       "id": "qwen25-coder-7b",
@@ -1880,6 +1880,45 @@
       "sources": [
         {"label": "JetBrains / Offizielle Modellkarte und Einsatzgebiete", "url": "https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Instruct"},
         {"label": "JetBrains / Offizielle GGUF-Dateien, Größen und Startwege", "url": "https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Instruct-GGUF"}
+      ]
+    },
+    {
+      "id": "krafton-raon-1-mini",
+      "addedAt": "2026-12-01",
+      "name": "Raon-1 mini · 28.8B-A4.3B",
+      "provider": "KRAFTON",
+      "profile": "MoE-Modell für Code, mehrstufige Aufgaben und Werkzeugaufrufe",
+      "parameters": "28,8 Mrd. insgesamt · 4,3 Mrd. aktiv pro Token",
+      "quantization": "Offizielle GGUF-Dateien · IQ4_XS oder Q4_K_M",
+      "memory": {
+        "weightsGb": "16,2 GB für IQ4_XS · 19,7 GB für Q4_K_M",
+        "ram": "32 GB System-RAM als Planungswert für die Workstation",
+        "vram": "24 GB als Planungswert für IQ4_XS auf einer NVIDIA-GPU bei kleinem Kontext",
+        "context": "4.096 Tokens zum Einstieg · ein Nutzer",
+        "note": "Die Dateigrößen gelten für die Modellgewichte. Kontext-Cache, Laufzeit und Editor brauchen zusätzliche Reserve. Die Schätzungen beziehen sich auf IQ4_XS ohne optionales DFlash2-Draft-Modell."
+      },
+      "strengths": "Raon-1 mini verbindet hybride Aufmerksamkeit mit Werkzeugaufrufen. KRAFTON dokumentiert die Leistung bei Coding-Aufgaben in SWE-bench Verified. Für den Einstieg eignen sich Code-Erklärungen, Testentwürfe und klar abgegrenzte Repo-Änderungen.",
+      "languages": ["Python", "JavaScript", "TypeScript"],
+      "useCases": ["Code-Chat", "Refactoring", "Repo-Fragen", "Tests", "Agenten"],
+      "repo": "Mit einer konkreten Aufgabe und wenigen relevanten Dateien beginnen. Änderungen im Diff und mit den vorhandenen Projekttests prüfen.",
+      "agents": "KRAFTON dokumentiert die Nutzung über eine OpenAI-kompatible API. Datei- und Werkzeugzugriff kommen vom Agentenclient. Mit einem kurzen Werkzeugablauf prüfen, ob Client und Modellvorlage zusammenpassen.",
+      "tools": ["llama.cpp-Fork von KRAFTON (IQ4_XS oder Q4_K_M)"],
+      "toolNote": "Für Windows den Branch raon-1-mini aus KRAFTONs llama.cpp-Fork verwenden. In einer Visual-Studio-Entwicklerkonsole mit Ninja und CUDA Toolkit zunächst „cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DGGML_CUDA=ON -DLLAMA_BUILD_BORINGSSL=ON“ und danach „cmake --build build --parallel“ ausführen. Den Ausgabeordner mit llama-server.exe zum PATH hinzufügen. Der Startbefehl lädt IQ4_XS aus dem offiziellen GGUF-Repository und lagert die Modellschichten auf die GPU aus.",
+      "startLabel": "llama.cpp-Start unter Windows (KRAFTON-Fork, IQ4_XS, CUDA)",
+      "startCommand": "llama-server -hf KRAFTON/Raon-1-mini-gguf --hf-file raon-1-mini-IQ4_XS.gguf --jinja -c 4096 -ngl 99",
+      "license": {
+        "name": "Apache 2.0",
+        "note": "KRAFTON führt Apache 2.0 für die veröffentlichten Modellgewichte an. Für den gehosteten Dienst gelten eigene Bedingungen.",
+        "url": "https://huggingface.co/KRAFTON/Raon-1-mini-gguf#hugging-face-model-card--readme-notice"
+      },
+      "offline": "Nach Build und Gewichtsdownload kann die Inferenz auf dem eigenen Rechner laufen. Für lokale Repo-Arbeit auch Agentenclient und Werkzeuge lokal konfigurieren.",
+      "verdict": "Kandidat für Coding-Aufgaben auf einer Workstation mit ausreichend Grafikspeicher und einem kompatiblen KRAFTON-Build.",
+      "limitations": "Die Coding-Tests stammen von KRAFTON. Geschwindigkeit und Qualität hängen von Quantisierung, Kontext und Client ab. Der Windows-Start folgt der Herstelleranleitung. Eigene Laufzeit- und Speichermessungen liegen nicht vor.",
+      "checkedAt": "2026-12-01",
+      "sources": [
+        {"label": "KRAFTON / Modellkarte, Architektur und Coding-Tests", "url": "https://huggingface.co/KRAFTON/Raon-1-mini"},
+        {"label": "KRAFTON / Offizielle GGUF-Modellkarte und lokale Startwege", "url": "https://huggingface.co/KRAFTON/Raon-1-mini-gguf"},
+        {"label": "KRAFTON / GGUF-Dateiliste und Downloadgrößen", "url": "https://huggingface.co/KRAFTON/Raon-1-mini-gguf/tree/main"}
       ]
     }
   ]
