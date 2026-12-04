@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-04",
   "models": [
     {
       "id": "qwen25-coder-7b",
@@ -1919,6 +1919,81 @@
         {"label": "KRAFTON / Modellkarte, Architektur und Coding-Tests", "url": "https://huggingface.co/KRAFTON/Raon-1-mini"},
         {"label": "KRAFTON / Offizielle GGUF-Modellkarte und lokale Startwege", "url": "https://huggingface.co/KRAFTON/Raon-1-mini-gguf"},
         {"label": "KRAFTON / GGUF-Dateiliste und Downloadgrößen", "url": "https://huggingface.co/KRAFTON/Raon-1-mini-gguf/tree/main"}
+      ]
+    },
+    {
+      "id": "recursive-flint-11-40b",
+      "addedAt": "2026-12-04",
+      "name": "Recursive Flint 1.1 · 40B-A2.5B",
+      "provider": "Recursive",
+      "profile": "Spezialisiertes Modell für lokale Coding-Agenten und Repo-Arbeit",
+      "parameters": "39,8 Mrd. insgesamt · rund 2,5 Mrd. aktiv pro Token (MoE)",
+      "quantization": "Unsloth-GGUF UD-Q4_K_XL (4 Bit)",
+      "memory": {
+        "weightsGb": "25,1 GB Download für UD-Q4_K_XL",
+        "ram": "48 GB System-RAM als Planungswert für CPU-Betrieb",
+        "vram": "32 GB VRAM als Planungswert für vollständigen GPU-Betrieb bei kleinem Kontext",
+        "context": "4.096–8.192 Tokens zum Einstieg · ein Nutzer",
+        "note": "Die Planungswerte beziehen sich auf das verlinkte 4-Bit-Paket. Kontext-Cache, Laufzeit und Editor benötigen zusätzliche Reserve. Die Downloadgröße beschreibt die Gewichte auf dem Datenträger."
+      },
+      "strengths": "Recursive veröffentlichte Flint 1.1 am 2. Dezember 2026. Das Nachtraining nutzt dieselbe Basis wie Flint und soll laut Recursive Werkzeugaufrufe zuverlässiger machen. Das Modell eignet sich für die Arbeit im Codebestand, Fehlerkorrekturen und Testentwürfe.",
+      "languages": ["Python", "JavaScript", "TypeScript", "Bash"],
+      "useCases": ["Code-Chat", "Refactoring", "Repo-Fragen", "Tests", "Agenten"],
+      "repo": "Mit einer konkreten Aufgabe und den betroffenen Dateien beginnen. Änderungen anhand des Diffs und der vorhandenen Projekttests prüfen.",
+      "agents": "Eine lokale Runtime und einen Client mit Flint-Chat-Template und Werkzeugaufrufen verwenden. Bei mehrstufigen Aufgaben die von Recursive dokumentierte Übergabe von reasoning_content im Gesprächsverlauf berücksichtigen.",
+      "tools": ["Ollama (Unsloth-GGUF)", "llama.cpp (Unsloth-GGUF)"],
+      "toolNote": "Der Ollama-Befehl lädt das 25,1 GB große UD-Q4_K_XL-Paket von Unsloth. Für llama.cpp dokumentiert Unsloth denselben Paket-Tag. Eine aktuelle Laufzeit mit Flint-Unterstützung verwenden.",
+      "ollamaCommand": "ollama run hf.co/unsloth/flint-v1.1-GGUF:UD-Q4_K_XL",
+      "license": {
+        "name": "Apache 2.0",
+        "note": "Recursive veröffentlicht die Modellgewichte unter Apache 2.0. Unsloth führt dieselbe Lizenz für das GGUF-Paket an.",
+        "url": "https://huggingface.co/RecursiveSI/flint-v1.1#license-and-reporting"
+      },
+      "offline": "Nach dem Download kann die Inferenz lokal laufen. Für vollständig lokale Repo-Arbeit auch Agentenclient und Werkzeuge lokal konfigurieren.",
+      "verdict": "Für betreute Repo-Arbeit auf einer Workstation mit ausreichend Speicher. Wer Flint bereits einsetzt, kann beide Versionen an denselben Änderungen und Projekttests vergleichen.",
+      "limitations": "Die Aussagen zur Zuverlässigkeit stammen aus den Tests von Recursive. Backend, Kontext und Quantisierung beeinflussen Qualität und Speicherbedarf. Eigene Laufzeit- und Speichermessungen liegen nicht vor.",
+      "checkedAt": "2026-12-04",
+      "sources": [
+        {"label": "Recursive / Offizielle Modellkarte und Werkzeugtests", "url": "https://huggingface.co/RecursiveSI/flint-v1.1"},
+        {"label": "Unsloth / GGUF-Größe und lokale Startwege", "url": "https://huggingface.co/unsloth/flint-v1.1-GGUF"}
+      ]
+    },
+    {
+      "id": "qwen4-35b-a3b",
+      "addedAt": "2026-12-04",
+      "name": "Qwen4-35B-A3B",
+      "provider": "Qwen / Alibaba Cloud",
+      "profile": "Multimodales Modell für mehrstufiges Coding und Arbeit mit Screenshots",
+      "parameters": "35 Mrd. Hauptparameter · rund 3 Mrd. davon aktiv pro Token (MoE) · zusätzlich rund 20 Mrd. Parameter für N-Gramm-Einbettungen und 2 Mrd. für die Mehrtoken-Vorhersage laut Qwen",
+      "quantization": "Ollama Q4_K_M (4 Bit) · GGUF für llama.cpp verfügbar",
+      "memory": {
+        "weightsGb": "37 GB Download für das verlinkte Ollama-Paket in Q4_K_M",
+        "ram": "64 GB System-RAM als Planungswert für CPU-Betrieb",
+        "vram": "48 GB VRAM als konservativer Planungswert für vollständigen GPU-Betrieb bei kleinem Kontext",
+        "context": "4.096–8.192 Tokens zum Einstieg · ein Nutzer",
+        "note": "Die Planungswerte beziehen sich auf das Ollama-Paket. Einbettungen und Zusatzgewichte zählen zur Paketgröße. Laufzeit, Kontext-Cache und Bildverarbeitung benötigen zusätzliche Reserve. Der tatsächliche Speicherbedarf hängt auch davon ab, welche Gewichte die Laufzeit auslagern kann."
+      },
+      "strengths": "Qwen veröffentlichte das Modell am 4. Dezember 2026. Es unterstützt Codearbeit über mehrere Schritte sowie Bild- und Videoeingaben. Mit dem verlinkten Ollama-Paket lassen sich beispielsweise Screenshots zu Fragen über ein Frontend hinzufügen.",
+      "languages": ["Python", "JavaScript", "TypeScript", "Bash"],
+      "useCases": ["Code-Chat", "Refactoring", "Repo-Fragen", "Tests", "Agenten"],
+      "repo": "Eine zusammenhängende Aufgabe und die betroffenen Dateien mitgeben. Screenshots können bei Fragen zu Oberflächen helfen. Änderungen anhand des Diffs und vorhandener Tests prüfen.",
+      "agents": "Qwen dokumentiert Werkzeugaufrufe und einstellbaren Denkaufwand. Datei- und Werkzeugzugriff kommen vom Agentenclient. Mit einer kurzen, abgegrenzten Aufgabe prüfen, ob der Client Werkzeugaufrufe und Bildeingaben weitergibt.",
+      "tools": ["Ollama (Q4_K_M, Text und Bild)", "llama.cpp (GGUF)", "vLLM (Originalgewichte)"],
+      "toolNote": "Der Ollama-Befehl verwendet den lokalen Q4_K_M-Tag. Für llama.cpp dokumentiert Hugging Face separate GGUF-Pakete. Welche Eingabearten bereitstehen, hängt vom jeweiligen Paket und der Laufzeit ab.",
+      "ollamaCommand": "ollama run qwen4:35b-a3b-q4_K_M",
+      "license": {
+        "name": "Apache 2.0",
+        "note": "Qwen stellt die Modellgewichte unter Apache 2.0 bereit.",
+        "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/main/LICENSE"
+      },
+      "offline": "Nach dem Download kann das Modell lokal laufen. Auch Agentenclient und Werkzeuge müssen für vollständig lokale Repo-Arbeit lokal arbeiten.",
+      "verdict": "Für Workstations mit Speicherreserve, besonders wenn zu einer Coding-Aufgabe auch Screenshots oder mehrstufige Werkzeugaufrufe gehören.",
+      "limitations": "Die Modellkarte gibt bis zu 1.048.576 Tokens an. Wie viel Kontext praktisch nutzbar ist, hängt von der Hardware, der Laufzeit und der Cache-Konfiguration ab. Eigene Laufzeit- und Speichermessungen liegen nicht vor.",
+      "checkedAt": "2026-12-04",
+      "sources": [
+        {"label": "Qwen / Offizielle Modellkarte und Architektur", "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"},
+        {"label": "Ollama / Lokaler Q4_K_M-Tag und Downloadgröße", "url": "https://registry.ollama.com/library/qwen4:35b-a3b-q4_K_M"},
+        {"label": "Hugging Face / Veröffentlichung und Unterstützung lokaler Laufzeiten", "url": "https://huggingface.co/blog/qwen4"}
       ]
     }
   ]

@@ -1637,5 +1637,38 @@
     "sourceUrl": "https://huggingface.co/blog/allenai/olmicro",
     "status": "reviewed",
     "featured": true
+  },
+  {
+    "id": "amazon-ergo-open-weights-2026",
+    "date": "2026-12-01",
+    "title": "Amazon veröffentlicht das Coding-Modell Ergo mit offenen Gewichten",
+    "category": "Modelle",
+    "summary": "Amazon veröffentlicht Ergo für mehrstufige Aufgaben in der Softwareentwicklung und stellt die Gewichte zum Selbsthosting bereit. Das Modell hat 1,1 Billionen Parameter, davon rund 55 Milliarden aktiv pro Token, und unterstützt bis zu eine Million Tokens Kontext. Die kleinste von Amazon angebotene Variante ist das 626 GB große MXFP4-Paket. Die Gewichte stehen unter Amazons eigener Ergo Open-Weights License.",
+    "sourceName": "Amazon Frontier Model Research – Modellkarte, Gewichte und Lizenz von Ergo",
+    "sourceUrl": "https://huggingface.co/Amazon-FMR/Ergo",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "google-gemini-4-live-translate-2026",
+    "date": "2026-12-02",
+    "title": "Google stellt Gemini 4 Live und Gemini 4 Live Translate vor",
+    "category": "Modelle",
+    "summary": "Google stellt zwei Audio-Modelle für Echtzeitgespräche und Live-Übersetzung vor. Live Translate übersetzt gesprochene Sprache in über 70 Sprachen. Laut Google sinkt die Wartezeit bis zur ersten Übersetzung gegenüber dem Vorgänger von über drei auf unter zwei Sekunden. Google beginnt mit der Bereitstellung in Google Translate, Google Meet und der Gemini Live API.",
+    "sourceName": "Google – Vorstellung und Rollout von Gemini 4 Live und Gemini 4 Live Translate",
+    "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "qwen4-35b-a3b-open-weights-2026",
+    "date": "2026-12-04",
+    "title": "Alibaba veröffentlicht Qwen4-35B-A3B unter Apache 2.0",
+    "category": "Modelle",
+    "summary": "Alibaba gibt die Gewichte von Qwen4-35B-A3B unter Apache 2.0 frei. Das Modell verarbeitet Text, Bilder und Video und unterstützt bis zu 1.048.576 Tokens Kontext. Zum Sprachmodell kommen rund 20 Milliarden Parameter für Einbettungen häufiger Tokenfolgen hinzu. Bereits zur Veröffentlichung stehen quantisierte GGUF-Pakete für den lokalen Betrieb mit llama.cpp bereit. Damit erhält die Qwen4-Generation ein lokal nutzbares multimodales Modell.",
+    "sourceName": "Hugging Face und Qwen – Veröffentlichung, Architektur und lokale Laufzeitunterstützung",
+    "sourceUrl": "https://huggingface.co/blog/qwen4",
+    "status": "reviewed",
+    "featured": true
   }
 ]
