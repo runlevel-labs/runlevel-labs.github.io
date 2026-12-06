@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-06",
   "models": [
     {
       "id": "qwen25-coder-7b",
@@ -1994,6 +1994,85 @@
         {"label": "Qwen / Offizielle Modellkarte und Architektur", "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"},
         {"label": "Ollama / Lokaler Q4_K_M-Tag und Downloadgröße", "url": "https://registry.ollama.com/library/qwen4:35b-a3b-q4_K_M"},
         {"label": "Hugging Face / Veröffentlichung und Unterstützung lokaler Laufzeiten", "url": "https://huggingface.co/blog/qwen4"}
+      ]
+    },
+    {
+      "id": "openbmb-minicpm5-15b-a25b",
+      "addedAt": "2026-12-06",
+      "name": "MiniCPM5-15B-A2.5B",
+      "provider": "OpenBMB / ModelBest",
+      "profile": "Lokale Coding-Agenten und Repo-Arbeit mit moderatem Speicherbedarf",
+      "parameters": "15 Mrd. insgesamt · 2,5 Mrd. aktiv pro Token (MoE)",
+      "quantization": "Offizielles GGUF in Q4_K_M (4 Bit)",
+      "memory": {
+        "weightsGb": "9,12 GB Download für Q4_K_M",
+        "ram": "16–24 GB System-RAM als Planungswert für CPU-Betrieb",
+        "vram": "12 GB VRAM als Planungswert für vollständigen GPU-Betrieb bei kleinem Kontext",
+        "context": "4.096–8.192 Tokens zum Einstieg · ein Nutzer",
+        "note": "Gewichte, Kontext-Cache und Laufzeitpuffer teilen sich den verfügbaren Speicher mit anderen Programmen. Bei 16 GB System-RAM mit kleinem Kontext beginnen und Speicher für Editor und Betriebssystem einplanen."
+      },
+      "strengths": "OpenBMB veröffentlichte das Modell am 3. Dezember 2026 für lokal laufende Agenten. Es unterstützt Werkzeugaufrufe und Denkmodi. Geeignete Einstiegsaufgaben sind Code erklären, kleine Änderungen entwerfen und passende Tests schreiben.",
+      "languages": ["Python", "JavaScript", "TypeScript"],
+      "useCases": ["Code-Chat", "Refactoring", "Repo-Fragen", "Tests", "Agenten"],
+      "repo": "Mit relevanten Dateien und einer abgegrenzten Änderung beginnen. Die Ergebnisse im Diff und mit den vorhandenen Projekttests prüfen.",
+      "agents": "Für strukturierte Werkzeugaufrufe eine Laufzeit und einen Client verwenden, die das MiniCPM5-Chat-Template unterstützen. OpenBMB dokumentiert den Werkzeugbetrieb mit llama.cpp. Datei- und Werkzeugzugriff kommen vom lokalen Client.",
+      "tools": ["Ollama (offizielles Q4_K_M-GGUF)", "llama.cpp mit MiniCPM5-MoE-Unterstützung"],
+      "toolNote": "Der Ollama-Befehl lädt das offizielle Q4_K_M-Paket. Ollama benötigt eine Engine mit minicpm5_moe-Unterstützung. Version 0.40.21 bündelt llama.cpp Build b12973, der diese Architektur enthält. Für llama.cpp empfiehlt OpenBMB Build b12847 oder neuer.",
+      "ollamaCommand": "ollama run hf.co/openbmb/MiniCPM5-15B-A2.5B-GGUF:Q4_K_M",
+      "license": {
+        "name": "Apache 2.0",
+        "note": "OpenBMB veröffentlicht die Modellgewichte unter Apache 2.0.",
+        "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B#license"
+      },
+      "offline": "Nach dem Download kann die Inferenz lokal laufen. Für vollständig lokale Repo-Arbeit auch Agentenclient und Werkzeuge lokal konfigurieren.",
+      "verdict": "Für Code-Chat, Tests und abgegrenzte Repo-Aufgaben auf einem Entwicklungsrechner mit Platz für ein 9,12-GB-Modell und den Kontext-Cache.",
+      "limitations": "Der Modellkontext von bis zu 524.288 Tokens beschreibt die Kapazität des Modells. Die praktisch nutzbare Länge hängt von Hardware, Laufzeit und Cache ab. Eigene Laufzeit- und Speichermessungen liegen nicht vor.",
+      "checkedAt": "2026-12-06",
+      "sources": [
+        {"label": "OpenBMB / Offizielle Modellkarte und Lizenz", "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B"},
+        {"label": "OpenBMB / Offizielle GGUF-Datei, Größe und Ollama-Befehl", "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF/tree/main"},
+        {"label": "OpenBMB / Hinweise zum Start mit Ollama", "url": "https://github.com/OpenBMB/MiniCPM/blob/main/docs/deployment/minicpm5-15b-a2.5b/ollama.md"},
+        {"label": "OpenBMB / llama.cpp und Werkzeugaufrufe", "url": "https://github.com/OpenBMB/MiniCPM/blob/main/docs/deployment/minicpm5-15b-a2.5b/llama_cpp.md"},
+        {"label": "Ollama / Version 0.40.21 und enthaltene llama.cpp-Version", "url": "https://github.com/ollama/ollama/releases/tag/v0.40.21"}
+      ]
+    },
+    {
+      "id": "meta-mobilellm-r2-25b",
+      "addedAt": "2026-12-06",
+      "name": "MobileLLM-R2 2.5B",
+      "provider": "Meta FAIR",
+      "profile": "Kompaktes Forschungsmodell für lokale Coding-Experimente",
+      "parameters": "2,49 Mrd. Parameter · dichtes Modell",
+      "quantization": "Offizielles GGUF Q4_K_M (4 Bit) für reguläres llama.cpp",
+      "memory": {
+        "weightsGb": "2,18 GB Download für MobileLLM-R2-Q4_K_M.gguf",
+        "ram": "8–16 GB System-RAM als Planungswert für CPU-Betrieb",
+        "vram": "4–6 GB als Planungswert für GPU-Betrieb bei kleinem Kontext, GPU optional",
+        "context": "4.096 Tokens zum Einstieg · ein Nutzer",
+        "note": "Die Planung bezieht sich auf das reguläre GGUF mit kleinem Kontext. Betriebssystem, Editor und Kontext-Cache brauchen weiteren Speicher."
+      },
+      "strengths": "Meta veröffentlichte MobileLLM-R2 am 30. November 2026 und zeigt lokale Coding-Versuche mit llama.cpp. Für eigene Forschung eignen sich kurze Codefragen, kleine Fehlerkorrekturen und begrenzte Experimente mit Werkzeugaufrufen.",
+      "languages": ["Python"],
+      "useCases": ["Code-Chat", "Tests", "Agenten"],
+      "repo": "Bei nichtkommerziellen Experimenten wenige relevante Dateien und eine klare Aufgabe vorgeben. Änderungen mit vorhandenen Tests prüfen.",
+      "agents": "Meta dokumentiert Werkzeugaufrufe mit dem Chat-Template in llama.cpp. Mit einzelnen, klar abgegrenzten Werkzeugaufrufen beginnen. Datei- und Werkzeugzugriff kommen vom lokalen Client.",
+      "tools": ["llama.cpp ab Build b11671 (Q4_K_M-GGUF)"],
+      "toolNote": "Auf Hugging Face anmelden und im GGUF-Repository Zugriff anfordern. Nach Freischaltung die Datei MobileLLM-R2-Q4_K_M.gguf aus dem Hauptverzeichnis herunterladen. Den Startbefehl in PowerShell im Ordner der GGUF-Datei ausführen. llama-server.exe aus Build b11671 oder neuer muss im PATH liegen. Die Option --swa-full folgt Metas Startanleitung.",
+      "startLabel": "llama.cpp-Start unter Windows (Q4_K_M, CPU)",
+      "startCommand": "llama-server -m MobileLLM-R2-Q4_K_M.gguf --jinja --swa-full -c 4096 -ngl 0",
+      "license": {
+        "name": "FAIR Noncommercial Research License",
+        "note": "Meta erlaubt die Nutzung des Modells und seiner Ausgaben ausschließlich für nichtkommerzielle Forschungszwecke nach Maßgabe der Lizenz.",
+        "url": "https://huggingface.co/facebook/MobileLLM-R2-2.5B-GGUF/blob/main/LICENSE"
+      },
+      "offline": "Nach Freischaltung und Download läuft die Inferenz mit der lokalen Datei. Für vollständig lokale Experimente auch Client und Werkzeuge lokal betreiben.",
+      "verdict": "Eine kleine Option für nichtkommerzielle Coding-Forschung auf Rechnern mit wenig Speicher.",
+      "limitations": "Bei langen oder komplexen Repo-Aufgaben sind enge Vorgaben sinnvoll. Metas Coding-Demos verwenden Q8_0. Für die hier verlinkte Q4_K_M-Datei liegen keine eigenen Laufzeit- oder Speichermessungen vor.",
+      "checkedAt": "2026-12-06",
+      "sources": [
+        {"label": "Meta / Offizielle Modellkarte und lokale Coding-Demos", "url": "https://huggingface.co/facebook/MobileLLM-R2-2.5B"},
+        {"label": "Meta / Offizielle GGUF-Modellkarte und llama.cpp-Anleitung", "url": "https://huggingface.co/facebook/MobileLLM-R2-2.5B-GGUF"},
+        {"label": "Meta / GGUF-Dateiliste, Downloadgröße und Zugang", "url": "https://huggingface.co/facebook/MobileLLM-R2-2.5B-GGUF/tree/main"}
       ]
     }
   ]

@@ -1497,6 +1497,17 @@ window.GinaChronikData = [
     "featured": true
   },
   {
+    "id": "alpoge-claude-riemann-hypothesis-2026",
+    "date": "2026-11-20",
+    "title": "Levent Alpöge veröffentlicht einen mit Claude erarbeiteten Beweis der Riemann-Hypothese",
+    "category": "Forschung",
+    "summary": "Der Mathematiker Levent Alpöge veröffentlicht einen mit Claude erarbeiteten Beweis der Riemann-Hypothese als Lean-Code. Die Hypothese ist eines der Millennium-Probleme und eng mit der Verteilung der Primzahlen verbunden. Lean FRO und die Mathlib Initiative bestätigen am 21. November, dass mehrere unabhängig implementierte Prüfprogramme den formalen Beweis akzeptiert haben. Das Clay Mathematics Institute würdigt die Veröffentlichung am 4. Dezember und betont, dass das mathematische Verständnis der Argumentation weiter erarbeitet werden müsse.",
+    "sourceName": "Lean FRO und Mathlib Initiative – gemeinsame Stellungnahme zur Prüfung des Beweises",
+    "sourceUrl": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
     "id": "zai-glm-5-4-loop-transformer-2026",
     "date": "2026-11-23",
     "title": "Z.ai stellt GLM-5.4 mit wiederholten Schichtdurchläufen vor",
@@ -1671,8 +1682,41 @@ window.GinaChronikData = [
     "sourceUrl": "https://huggingface.co/blog/qwen4",
     "status": "reviewed",
     "featured": true
+  },
+  {
+    "id": "amazon-far-1-robotics-2026",
+    "date": "2026-12-04",
+    "title": "Amazon stellt das Robotik-Grundmodell FAR-1 vor",
+    "category": "Robotik",
+    "summary": "Amazon Frontier AI & Robotics stellt FAR-1 mit 62 Milliarden Parametern vor. Das Modell bündelt mehrere Aufgaben der Roboterwahrnehmung. Es grenzt Objekte im Bild ab, schätzt Entfernungen und rekonstruiert aus Kamerabildern die Geometrie einer Szene. Laut Amazon kommt FAR-1 bereits in rund 500 Robotern im laufenden Betrieb zum Einsatz.",
+    "sourceName": "Amazon FAR – Vorstellung, technische Benchmarks und Angaben zum Einsatz",
+    "sourceUrl": "https://far.amazon/blog/far-1-base/",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "openai-smooth-poincare-conjecture-manuscripts-2026",
+    "date": "2026-12-05",
+    "title": "OpenAI veröffentlicht Beweisvorschläge zur glatten vierdimensionalen Poincaré-Vermutung",
+    "category": "Forschung",
+    "summary": "OpenAI veröffentlicht sechs Manuskripte eines internen KI-Modells zu einem zentralen Problem der vierdimensionalen Topologie. Darin schlagen die Autoren zwei Wege vor, eine sogenannte exotische Vierersphäre zu konstruieren. Deren Existenz würde die glatte vierdimensionale Poincaré-Vermutung widerlegen. Die beiliegende Lean-Formalisierung der Kernaussage folgt einem eigenen Argument. Eine unabhängige fachliche Bestätigung steht bei Veröffentlichung aus.",
+    "sourceName": "OpenAI – Veröffentlichung der sechs Manuskripte und Umfang der Lean-Formalisierung",
+    "sourceUrl": "https://github.com/openai/math/pull/7",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "openai-anthropic-cryptography-joint-statement-2026",
+    "date": "2026-12-05",
+    "title": "OpenAI und Anthropic berichten gemeinsam über kryptografische Schwächen",
+    "category": "Gesellschaft und Regulierung",
+    "summary": "OpenAI und Anthropic berichten, dass sie bei Tests mit unveröffentlichten KI-Modellen unabhängig voneinander Schwächen in Teilen der heute genutzten Kryptografie gefunden haben. Sie melden die Ergebnisse an die US-Regierung und veröffentlichen eine gemeinsame Erklärung. Beide Unternehmen wollen die Umstellung ihrer eigenen Systeme auf die vom NIST standardisierte Post-Quanten-Kryptografie beschleunigen.",
+    "sourceName": "OpenAI und Anthropic – gemeinsame Erklärung zu Kryptografie und Umstellung",
+    "sourceUrl": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+    "status": "reviewed",
+    "featured": true
   }
 ];
 window.GinaChronikMeta = {
-  "updatedAt": "2026-12-04"
+  "updatedAt": "2026-12-06"
 };
