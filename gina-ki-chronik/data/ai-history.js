@@ -1673,6 +1673,17 @@ window.GinaChronikData = [
     "featured": true
   },
   {
+    "id": "allenai-molmo-3-spatial-understanding-2026",
+    "date": "2026-12-03",
+    "title": "Ai2 veröffentlicht Molmo 3 für räumliches Bildverständnis",
+    "category": "Modelle",
+    "summary": "Molmo 3 ordnet Bildpunkte über mehrere Kameraperspektiven hinweg einander zu, schätzt Entfernungen und markiert die Umrisse von Objekten, die sprachlich beschrieben werden. Ai2 veröffentlicht die 4B- und 8B-Gewichte, Trainingsdaten und Code. In simulierten Greif- und Manipulationsaufgaben untersucht Ai2, wie gut die 4B-Variante als Wahrnehmungsbasis eines Modells für Roboteraktionen funktioniert.",
+    "sourceName": "Allen Institute for AI – Veröffentlichung, Trainingsmaterial und räumliche Evaluation",
+    "sourceUrl": "https://huggingface.co/blog/allenai/molmo3",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
     "id": "qwen4-35b-a3b-open-weights-2026",
     "date": "2026-12-04",
     "title": "Alibaba veröffentlicht Qwen4-35B-A3B unter Apache 2.0",
@@ -1699,9 +1710,9 @@ window.GinaChronikData = [
     "date": "2026-12-05",
     "title": "OpenAI veröffentlicht Beweisvorschläge zur glatten vierdimensionalen Poincaré-Vermutung",
     "category": "Forschung",
-    "summary": "OpenAI veröffentlicht sechs Manuskripte eines internen KI-Modells zu einem zentralen Problem der vierdimensionalen Topologie. Darin schlagen die Autoren zwei Wege vor, eine sogenannte exotische Vierersphäre zu konstruieren. Deren Existenz würde die glatte vierdimensionale Poincaré-Vermutung widerlegen. Die beiliegende Lean-Formalisierung der Kernaussage folgt einem eigenen Argument. Eine unabhängige fachliche Bestätigung steht bei Veröffentlichung aus.",
-    "sourceName": "OpenAI – Veröffentlichung der sechs Manuskripte und Umfang der Lean-Formalisierung",
-    "sourceUrl": "https://github.com/openai/math/pull/7",
+    "summary": "OpenAI veröffentlicht sechs Manuskripte eines internen KI-Modells zur glatten vierdimensionalen Poincaré-Vermutung. Die beiliegende Lean-Formalisierung zeigt mit einem eigenen Argument, dass eine exotische Vierersphäre existiert. Das liefert ein Gegenbeispiel zur Vermutung. Unabhängige maschinelle Prüfungen bestätigen den formalen Nachweis. Am 7. Dezember führt Google DeepMinds Projekt Formal Conjectures die Vermutung als widerlegt. Die fachliche Begutachtung der sechs Manuskripte und ihrer weitergehenden Aussagen steht noch aus.",
+    "sourceName": "Go Check Yourself – unabhängige Prüfung und Verweis auf OpenAIs Originalquellen",
+    "sourceUrl": "https://gocheckyourself.org/open-problems/poincare/gcy-audit/",
     "status": "reviewed",
     "featured": true
   },
@@ -1718,5 +1729,5 @@ window.GinaChronikData = [
   }
 ];
 window.GinaChronikMeta = {
-  "updatedAt": "2026-12-06"
+  "updatedAt": "2026-12-07"
 };
