@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-07",
+  "updatedAt": "2026-12-08",
   "models": [
     {
       "id": "qwen25-coder-7b",
@@ -1966,7 +1966,7 @@
       "provider": "Qwen / Alibaba Cloud",
       "profile": "Multimodales Modell für mehrstufiges Coding und Arbeit mit Screenshots",
       "parameters": "35 Mrd. Hauptparameter · rund 3 Mrd. davon aktiv pro Token (MoE) · zusätzlich rund 20 Mrd. Parameter für N-Gramm-Einbettungen und 2 Mrd. für die Mehrtoken-Vorhersage laut Qwen",
-      "quantization": "Ollama Q4_K_M (4 Bit) · GGUF für llama.cpp verfügbar",
+      "quantization": "Ollama Q4_K_M (4 Bit) · Unsloth GGUF UD-Q4_K_XL mit MTP",
       "memory": {
         "weightsGb": "37 GB Download für das verlinkte Ollama-Paket in Q4_K_M",
         "ram": "64 GB System-RAM als Planungswert für CPU-Betrieb",
@@ -1979,8 +1979,8 @@
       "useCases": ["Code-Chat", "Refactoring", "Repo-Fragen", "Tests", "Agenten"],
       "repo": "Eine zusammenhängende Aufgabe und die betroffenen Dateien mitgeben. Screenshots können bei Fragen zu Oberflächen helfen. Änderungen anhand des Diffs und vorhandener Tests prüfen.",
       "agents": "Qwen dokumentiert Werkzeugaufrufe und einstellbaren Denkaufwand. Datei- und Werkzeugzugriff kommen vom Agentenclient. Mit einer kurzen, abgegrenzten Aufgabe prüfen, ob der Client Werkzeugaufrufe und Bildeingaben weitergibt.",
-      "tools": ["Ollama (Q4_K_M, Text und Bild)", "llama.cpp (GGUF)", "vLLM (Originalgewichte)"],
-      "toolNote": "Der Ollama-Befehl verwendet den lokalen Q4_K_M-Tag. Für llama.cpp dokumentiert Hugging Face separate GGUF-Pakete. Welche Eingabearten bereitstehen, hängt vom jeweiligen Paket und der Laufzeit ab.",
+      "tools": ["Ollama (Q4_K_M, Text und Bild)", "llama.cpp (Unsloth-GGUF mit MTP)", "vLLM (Originalgewichte)"],
+      "toolNote": "Qwen hat am 7. Dezember die optionale Mehrtoken-Vorhersage (MTP) aktualisiert. Unsloths GGUF enthält die neue Version. Für den Start mit einer aktuellen llama.cpp-Version lautet der Befehl „llama-server -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL --spec-type draft-mtp --spec-draft-n-max 2“. Welche Eingabearten bereitstehen, hängt vom jeweiligen Paket und der Laufzeit ab.",
       "ollamaCommand": "ollama run qwen4:35b-a3b-q4_K_M",
       "license": {
         "name": "Apache 2.0",
@@ -1989,12 +1989,14 @@
       },
       "offline": "Nach dem Download kann das Modell lokal laufen. Auch Agentenclient und Werkzeuge müssen für vollständig lokale Repo-Arbeit lokal arbeiten.",
       "verdict": "Für Workstations mit Speicherreserve, besonders wenn zu einer Coding-Aufgabe auch Screenshots oder mehrstufige Werkzeugaufrufe gehören.",
-      "limitations": "Die Modellkarte gibt bis zu 1.048.576 Tokens an. Wie viel Kontext praktisch nutzbar ist, hängt von der Hardware, der Laufzeit und der Cache-Konfiguration ab. Eigene Laufzeit- und Speichermessungen liegen nicht vor.",
-      "checkedAt": "2026-12-04",
+      "limitations": "Die Modellkarte gibt bis zu 1.048.576 Tokens an. Wie viel Kontext praktisch nutzbar ist, hängt von der Hardware, der Laufzeit und der Cache-Konfiguration ab. Unsloth maß mit der eingebauten MTP auf einer NVIDIA B200 bei 8.192 Tokens Kontext und drei vorgeschlagenen Tokens einen Anstieg von 192,1 auf 220,8 Tokens pro Sekunde. Eigene Laufzeit- und Speichermessungen liegen nicht vor.",
+      "checkedAt": "2026-12-08",
       "sources": [
         {"label": "Qwen / Offizielle Modellkarte und Architektur", "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"},
         {"label": "Ollama / Lokaler Q4_K_M-Tag und Downloadgröße", "url": "https://registry.ollama.com/library/qwen4:35b-a3b-q4_K_M"},
-        {"label": "Hugging Face / Veröffentlichung und Unterstützung lokaler Laufzeiten", "url": "https://huggingface.co/blog/qwen4"}
+        {"label": "Hugging Face / Veröffentlichung und Unterstützung lokaler Laufzeiten", "url": "https://huggingface.co/blog/qwen4"},
+        {"label": "Qwen / Aktualisierung der MTP-Gewichte am 7. Dezember", "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/commit/e45bb9529f2e6c3f4c2c91984926a3e1619f296d"},
+        {"label": "Unsloth / GGUF mit aktualisierter MTP, llama.cpp-Befehl und Benchmark", "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/blob/main/MTP/README.md"}
       ]
     },
     {

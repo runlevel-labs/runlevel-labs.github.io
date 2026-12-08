@@ -1725,5 +1725,38 @@
     "sourceUrl": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
     "status": "reviewed",
     "featured": true
+  },
+  {
+    "id": "google-deepmind-formal-papers-paperlib-2026",
+    "date": "2026-12-05",
+    "title": "Google DeepMind veröffentlicht Formal Papers und PaperLib",
+    "category": "Forschung",
+    "summary": "Google DeepMind stellt KI-erzeugte Lean-4-Formalisierungen zu Tausenden mathematischen und informatischen Arbeiten bereit. Die gemeinsame Bibliothek PaperLib enthält wiederverwendbare Definitionen und Sätze. Lean prüft die formalisierten Beweise anhand der codierten Annahmen. DeepMind weist darauf hin, dass bei der Übertragung von Aussagen und Definitionen Fehler auftreten können und einzelne Hilfssätze als Axiome vorausgesetzt werden.",
+    "sourceName": "Google DeepMind – Formal Papers, PaperLib und Hinweise zur formalen Prüfung",
+    "sourceUrl": "https://github.com/google-deepmind/formal-papers",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "meta-fair-mini-frontier-lab-2026",
+    "date": "2026-12-06",
+    "title": "Meta FAIR und Hochschulen veröffentlichen Mini-Frontier-Lab",
+    "category": "Forschung",
+    "summary": "Mini-Frontier-Lab prüft KI-Systeme mit 29 offenen Forschungs- und Entwicklungsaufgaben zu Sprachmodellen, vom Vortraining bis zur Bereitstellung. Das beste der acht getesteten Systeme erreichte die von Fachleuten festgelegte Referenzleistung in 2 von 58 Einzelversuchen. Das entspricht einer Erfolgsquote von 3,4 Prozent pro Versuch (pass@1).",
+    "sourceName": "Meta FAIR und Forschungspartner – Originalarbeit zu Mini-Frontier-Lab",
+    "sourceUrl": "https://mini-frontier-lab.ai/paper/mini-frontier-lab.pdf",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "cohere-transcribe-2-nano-open-weights-2026",
+    "date": "2026-12-07",
+    "title": "Cohere veröffentlicht Transcribe 2 und Transcribe 2 Nano",
+    "category": "Modelle",
+    "summary": "Cohere veröffentlicht zwei Modelle zur automatischen Transkription mit 2 Milliarden beziehungsweise 450 Millionen Parametern unter Apache 2.0. Beide verarbeiten 14 Sprachen einschließlich Deutsch, erkennen die gesprochene Sprache automatisch und liefern auf Wunsch Zeitmarken für einzelne Wörter. Laut Cohere führt das größere Modell zum Start die Rangliste der Modelle mit offenen Gewichten im englischen und im mehrsprachigen Teil des Open ASR Leaderboard an. Die Nano-Variante ist für Geräte mit begrenzter Rechenleistung ausgelegt.",
+    "sourceName": "Cohere – Veröffentlichung, Lizenz und Benchmark zu Transcribe 2 und Transcribe 2 Nano",
+    "sourceUrl": "https://cohere.com/blog/transcribe-2",
+    "status": "reviewed",
+    "featured": true
   }
 ]
