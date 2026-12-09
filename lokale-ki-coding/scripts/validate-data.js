@@ -67,7 +67,7 @@ function validateData(data) {
       if (model.ollamaCommand !== undefined || typeof model.startCommand !== "string" || !supportedStarts.some(pattern => pattern.test(model.startCommand))) {
         errors.push(label + ": Lokaler Startbefehl ungültig.");
       }
-    } else if (typeof model.ollamaCommand !== "string" || !/^ollama run (?:[a-z0-9][A-Za-z0-9_.:-]*|hf\.co\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+:[A-Za-z0-9_.-]+)$/.test(model.ollamaCommand) || model.ollamaCommand.includes("cloud")) errors.push(label + ": Lokaler Ollama-Befehl ungültig.");
+    } else if (typeof model.ollamaCommand !== "string" || !/^ollama run (?:(?:[a-z0-9][A-Za-z0-9_.-]*\/)?[a-z0-9][A-Za-z0-9_.:-]*|hf\.co\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+:[A-Za-z0-9_.-]+)$/.test(model.ollamaCommand) || model.ollamaCommand.includes("cloud")) errors.push(label + ": Lokaler Ollama-Befehl ungültig.");
   });
   if (errors.length) throw new Error(errors.join("\n"));
   return data;

@@ -1758,5 +1758,49 @@
     "sourceUrl": "https://cohere.com/blog/transcribe-2",
     "status": "reviewed",
     "featured": true
+  },
+  {
+    "id": "ant-group-ling-3-2-flash-open-weights-2026",
+    "date": "2026-12-07",
+    "title": "Ant Group gibt die Modellgewichte von Ling-3.2-flash unter MIT frei",
+    "category": "Modelle",
+    "summary": "Ant Groups KI-Team inclusionAI veröffentlicht die Gewichte von Ling-3.2-flash unter der MIT-Lizenz. Das multimodale Modell verarbeitet Text, Bilder und Video in einem Kontext von bis zu einer Million Tokens. Von seinen 560 Milliarden Parametern sind rund 25 Milliarden pro Token aktiv. Die Modellkarte dokumentiert den Betrieb mit SGLang und vLLM auf Servern mit mehreren GPUs.",
+    "sourceName": "inclusionAI – Modellkarte, Gewichte, Lizenz und Betrieb",
+    "sourceUrl": "https://huggingface.co/inclusionAI/Ling-3.2-flash",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "google-deepmind-nano-banana-3-2026",
+    "date": "2026-12-08",
+    "title": "Google DeepMind veröffentlicht Nano Banana 3 für präzise Bildbearbeitung",
+    "category": "Modelle",
+    "summary": "Nano Banana 3 erkennt die Grenzen einzelner Bildobjekte und kann sie gezielt bearbeiten. Das Modell trennt ein flaches Bild auf Wunsch in Ebenen für Hintergrund, Objekte und Text und ergänzt dabei verdeckte Bildbereiche. Es unterstützt transparente Hintergründe und kann Bilder bis auf 8K hochskalieren. Google stellt das Modell unter anderem in der Gemini-App, in Flow und über die Gemini API bereit.",
+    "sourceName": "Google DeepMind – Veröffentlichung, Ebenenbearbeitung und Verfügbarkeit",
+    "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "allenai-specter3-specter-bench-2026",
+    "date": "2026-12-08",
+    "title": "Ai2 veröffentlicht SPECTER3 und einen Benchmark für die Wissenschaftssuche",
+    "category": "Forschung",
+    "summary": "Ai2 veröffentlicht vier Embedding-Modelle für die semantische Suche nach wissenschaftlichen Arbeiten und Patenten. Die Modelle bilden Texte als Vektoren ab, damit Suchsysteme inhaltlich passende Dokumente finden können. Dazu veröffentlicht Ai2 SPECTER-Bench mit 54 Testdatensätzen. In Ai2s Auswertung erreicht SPECTER3-base bei der Bewertung der ersten zehn Suchtreffer im Mittel 0,828 Punkte (nDCG@10). Für SPECTER2 liegt der Wert bei 0,721.",
+    "sourceName": "Allen Institute for AI – SPECTER3, SPECTER-Bench und Evaluation",
+    "sourceUrl": "https://allenai.org/blog/specter3",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "anthropic-claude-cryptanalysis-usage-policy-2026",
+    "date": "2026-12-08",
+    "title": "Anthropic verschärft Claudes Nutzungsregeln zur Kryptanalyse",
+    "category": "Gesellschaft und Regulierung",
+    "summary": "Nach der gemeinsamen Erklärung mit OpenAI vom 5. Dezember ändert Anthropic Claudes Nutzungsregeln. Sie untersagen den Einsatz von Claude zur Entwicklung neuer oder verbesserter Methoden, um weitverbreitete Kryptografie zu brechen. Anthropic aktiviert die erweiterten Schutzmaßnahmen in Claude Opus 5.5, Fable 5.2 und Mythos 5.2. Die Regeln erlauben den Einsatz für die Integration von Verschlüsselung und für Korrekturen am Implementierungscode.",
+    "sourceName": "Anthropic – aktualisierte Nutzungsregeln und Schutzmaßnahmen für Claude",
+    "sourceUrl": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
+    "status": "reviewed",
+    "featured": true
   }
 ]
