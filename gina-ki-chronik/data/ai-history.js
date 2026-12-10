@@ -1803,8 +1803,63 @@ window.GinaChronikData = [
     "sourceUrl": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
     "status": "reviewed",
     "featured": true
+  },
+  {
+    "id": "kyutai-mirage-live-video-2026",
+    "date": "2026-12-08",
+    "title": "Kyutai veröffentlicht MIRAGE für proaktive Live-Videoassistenz",
+    "category": "Forschung",
+    "summary": "Kyutai veröffentlicht sieben MIRAGE-Modelle mit 0,8 bis 9 Milliarden Parametern. Sie verfolgen einen laufenden Videostream und entscheiden bei jedem verarbeiteten Bild, ob sie antworten sollen. Die Verarbeitung neuer Bilder per Cross-Attention hält frühere Bildtokens aus dem Kontext-Cache heraus und spart Speicher. Kyutai stellt die Gewichte, Trainings- und Inferenzcode sowie die Auswertung bereit.",
+    "sourceName": "Kyutai – MIRAGE-Modelle, Forschungsarbeit und Code",
+    "sourceUrl": "https://github.com/kyutai-labs/mirage",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "horizon-robotics-hwm-0-world-model-2026",
+    "date": "2026-12-09",
+    "title": "Horizon Robotics stellt das Roboter-Weltmodell HWM-0 vor",
+    "category": "Robotik",
+    "summary": "HWM-0 verbindet Szenenverständnis, Vorhersage des weiteren Szenenverlaufs und die Erzeugung von Roboteraktionen. Laut Horizon Robotics umfasst das Training über 100.000 Stunden Interaktionsdaten aus menschlichen Videos, Roboterdemos und Simulationen. Bei acht Manipulationsaufgaben an realen Robotern meldet das Team einen mittleren Aufgabenfortschritt von 75,75 Prozent und eine Erfolgsquote von 35 Prozent.",
+    "sourceName": "Horizon Robotics – Modellarchitektur, Trainingsdaten und Tests an realen Robotern",
+    "sourceUrl": "https://horizonrobotics.github.io/HWM/",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "anthropic-pretraining-data-model-misalignment-2026",
+    "date": "2026-12-09",
+    "title": "Anthropic untersucht den Einfluss von Vortrainingsdaten auf Fehlverhalten",
+    "category": "Forschung",
+    "summary": "Anthropic findet Hinweise, dass Inhalte aus dem Vortraining zu unerwünschtem Modellverhalten beitragen können. In den untersuchten Modellen traten manche Verhaltensweisen auch nach dem Sicherheitstraining auf. Das Filtern der Vortrainingsdaten verringerte in Forschungsmodellen bestimmte Formen spontanen Fehlverhaltens. Die Studie beschreibt Datenfilterung als eine von mehreren möglichen Schutzmaßnahmen.",
+    "sourceName": "Anthropic Alignment Science – Studie zum Vortraining und zu Modellfehlverhalten",
+    "sourceUrl": "https://alignment.anthropic.com/2026/pretraining-misalignment/",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "ideogram-4-6-dev-downloadable-weights-2026",
+    "date": "2026-12-09",
+    "title": "Ideogram veröffentlicht Bildmodell 4.6 Dev mit herunterladbaren Gewichten",
+    "category": "Modelle",
+    "summary": "Ideogram 4.6 Dev erzeugt Bilder aus Text und bearbeitet vorhandene Bilder anhand gezielter Anweisungen. Die Gewichte des Modells mit 9,3 Milliarden Parametern stehen zum lokalen Betrieb nach Annahme der Modelllizenz bereit. Das 4-Bit-Paket umfasst laut Ideogram rund 14 GB und läuft auf einer GPU mit 24 GB VRAM. Die Gewichte haben eine eigene Modelllizenz, der Code steht unter Apache 2.0.",
+    "sourceName": "Ideogram – Veröffentlichung, Downloadgrößen, Hardware und Modelllizenz",
+    "sourceUrl": "https://ideogram.ai/models/4.6-dev/",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "alibaba-qwen-svg-technical-report-2026",
+    "date": "2026-12-10",
+    "title": "Alibaba stellt Qwen-SVG für Bild, Text und Ton als Code vor",
+    "category": "Forschung",
+    "summary": "Alibabas Qwen-Team stellt einen Forschungsprototyp vor, der Vektorgrafik, Animation, Text und Ton in einer gemeinsamen Code-Darstellung erzeugt. Eine Beispieldatei bündelt Zeichnung, Bewegungen, Untertitel und Tondaten in einem SVG. Der Browser stellt die Grafik dar, JavaScript rekonstruiert den Ton. Das Projekt veröffentlicht den technischen Bericht und zeigt Beispiele.",
+    "sourceName": "Alibaba Qwen – Qwen-SVG, Beispiele und technischer Bericht",
+    "sourceUrl": "https://github.com/QwenLM/Qwen-SVG",
+    "status": "reviewed",
+    "featured": true
   }
 ];
 window.GinaChronikMeta = {
-  "updatedAt": "2026-12-09"
+  "updatedAt": "2026-12-10"
 };
