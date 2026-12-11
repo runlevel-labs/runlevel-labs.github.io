@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-11",
   "models": [
     {
       "id": "qwen25-coder-7b",
@@ -1972,15 +1972,15 @@
         "ram": "64 GB System-RAM als Planungswert für CPU-Betrieb",
         "vram": "48 GB VRAM als konservativer Planungswert für vollständigen GPU-Betrieb bei kleinem Kontext",
         "context": "4.096–8.192 Tokens zum Einstieg · ein Nutzer",
-        "note": "Die Planungswerte beziehen sich auf das Ollama-Paket. Für ISTAs IQ3_XXS-GGUF nennt die Modellkarte 14,03 GB GPU-Gewichte bei vollständiger Auslagerung der geeigneten Schichten. Dazu kommen Laufzeit und Kontext-Cache. Der Download umfasst 37,30 GB mit der kleineren Q8_0-N-Gramm-Tabelle beziehungsweise 56,50 GB mit der empfohlenen BF16-Tabelle. llama.cpp liest die Tabelle von der SSD. Für Bildeingaben kommt ein Projektor mit 0,90 GB Download hinzu."
+        "note": "Die Planungswerte beziehen sich auf das Ollama-Paket. Für ISTAs IQ3_XXS-GGUF nennt die Modellkarte 14,03 GB GPU-Gewichte bei vollständiger Auslagerung der geeigneten Schichten. Dazu kommen Laufzeit und Kontext-Cache. Der Download umfasst 37,30 GB mit der kleineren Q8_0-N-Gramm-Tabelle beziehungsweise 56,50 GB mit der empfohlenen BF16-Tabelle. llama.cpp liest die Tabelle von der SSD. Für Bildeingaben kommt ein Projektor mit 0,90 GB Download hinzu. Gamb3 bietet Q4-code mit 29,96 GB und IQ2-code mit 19,97 GB an. Für Q4-code meldet Gamb3 13,7 GiB VRAM bei 32.768 Tokens Kontext, geladenem Bildprojektor und Expertengewichten aus 16 Schichten im System-RAM."
       },
       "strengths": "Qwen veröffentlichte das Modell am 4. Dezember 2026. Es unterstützt Codearbeit über mehrere Schritte sowie Bild- und Videoeingaben. Mit dem verlinkten Ollama-Paket lassen sich beispielsweise Screenshots zu Fragen über ein Frontend hinzufügen.",
       "languages": ["Python", "JavaScript", "TypeScript", "Bash"],
       "useCases": ["Code-Chat", "Refactoring", "Repo-Fragen", "Tests", "Agenten"],
       "repo": "Eine zusammenhängende Aufgabe und die betroffenen Dateien mitgeben. Screenshots können bei Fragen zu Oberflächen helfen. Änderungen anhand des Diffs und vorhandener Tests prüfen.",
       "agents": "Qwen dokumentiert Werkzeugaufrufe und einstellbaren Denkaufwand. Datei- und Werkzeugzugriff kommen vom Agentenclient. Mit einer kurzen, abgegrenzten Aufgabe prüfen, ob der Client Werkzeugaufrufe und Bildeingaben weitergibt.",
-      "tools": ["Ollama (Q4_K_M, Text und Bild)", "llama.cpp (Unsloth-GGUF mit MTP oder ISTA-GGUF)", "vLLM (Originalgewichte)"],
-      "toolNote": "Qwen hat am 7. Dezember die optionale Mehrtoken-Vorhersage (MTP) aktualisiert. Für Unsloths GGUF lautet der Startbefehl „llama-server -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL --spec-type draft-mtp --spec-draft-n-max 2“. Für ISTAs IQ3_XXS-Datei und die Q8_0-Tabelle eignet sich ein llama.cpp-Build mit Qwen4-Unterstützung und der Option --ple. Aus dem Download-Ordner starten mit „llama-server -m Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf --ple ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf -ngl 99 -c 4096“. Die ISTA-Modellkarte beschreibt den Download beider Dateien und den Zusatz für Bildeingaben.",
+      "tools": ["Ollama (Q4_K_M, Text und Bild)", "llama.cpp (GGUF von Unsloth, ISTA oder Gamb3)", "vLLM (Originalgewichte)"],
+      "toolNote": "Qwen hat am 7. Dezember die optionale Mehrtoken-Vorhersage (MTP) aktualisiert. Für Unsloths GGUF lautet der Startbefehl „llama-server -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL --spec-type draft-mtp --spec-draft-n-max 2“. Für ISTAs IQ3_XXS-Datei und die Q8_0-Tabelle eignet sich ein llama.cpp-Build mit Qwen4-Unterstützung und der Option --ple. Aus dem Download-Ordner starten mit „llama-server -m Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf --ple ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf -ngl 99 -c 4096“. Die ISTA-Modellkarte beschreibt den Download beider Dateien und den Zusatz für Bildeingaben. Für Gamb3s Q4-code dokumentiert die Modellkarte den Start auf 16-GB-Grafikkarten mit der llama.cpp-Option --n-cpu-moe 16. Beide Gamb3-GGUFs enthalten die aktualisierte MTP.",
       "ollamaCommand": "ollama run qwen4:35b-a3b-q4_K_M",
       "license": {
         "name": "Apache 2.0",
@@ -1989,15 +1989,16 @@
       },
       "offline": "Nach dem Download kann das Modell lokal laufen. Auch Agentenclient und Werkzeuge müssen für vollständig lokale Repo-Arbeit lokal arbeiten.",
       "verdict": "Für Workstations mit Speicherreserve, besonders wenn zu einer Coding-Aufgabe auch Screenshots oder mehrstufige Werkzeugaufrufe gehören.",
-      "limitations": "Die Modellkarte gibt bis zu 1.048.576 Tokens an. Wie viel Kontext praktisch nutzbar ist, hängt von der Hardware, der Laufzeit und der Cache-Konfiguration ab. Unsloth maß mit der eingebauten MTP auf einer NVIDIA B200 bei 8.192 Tokens Kontext und drei vorgeschlagenen Tokens einen Anstieg von 192,1 auf 220,8 Tokens pro Sekunde. ISTAs veröffentlichte Qualitätsmessungen beziehen sich auf die BF16-N-Gramm-Tabelle. Eigene Laufzeit- und Speichermessungen liegen nicht vor.",
-      "checkedAt": "2026-12-09",
+      "limitations": "Die Modellkarte gibt bis zu 1.048.576 Tokens an. Wie viel Kontext praktisch nutzbar ist, hängt von der Hardware, der Laufzeit und der Cache-Konfiguration ab. Unsloth maß mit der eingebauten MTP auf einer NVIDIA B200 bei 8.192 Tokens Kontext und drei vorgeschlagenen Tokens einen Anstieg von 192,1 auf 220,8 Tokens pro Sekunde. ISTAs veröffentlichte Qualitätsmessungen beziehen sich auf die BF16-N-Gramm-Tabelle. Für das kleinere IQ2-code meldet Gamb3 Einbußen bei Coding-Aufgaben und empfiehlt einen niedrigen Denkaufwand. Eigene Laufzeit- und Speichermessungen liegen nicht vor.",
+      "checkedAt": "2026-12-11",
       "sources": [
         {"label": "Qwen / Offizielle Modellkarte und Architektur", "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"},
         {"label": "Ollama / Lokaler Q4_K_M-Tag und Downloadgröße", "url": "https://registry.ollama.com/library/qwen4:35b-a3b-q4_K_M"},
         {"label": "Hugging Face / Veröffentlichung und Unterstützung lokaler Laufzeiten", "url": "https://huggingface.co/blog/qwen4"},
         {"label": "Qwen / Aktualisierung der MTP-Gewichte am 7. Dezember", "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/commit/e45bb9529f2e6c3f4c2c91984926a3e1619f296d"},
         {"label": "Unsloth / GGUF mit aktualisierter MTP, llama.cpp-Befehl und Benchmark", "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/blob/main/MTP/README.md"},
-        {"label": "ISTA DASLab / Quantisierung, Dateigrößen und Anleitung für llama.cpp", "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF"}
+        {"label": "ISTA DASLab / Quantisierung, Dateigrößen und Anleitung für llama.cpp", "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF"},
+        {"label": "Gamb3 / Community-GGUFs und Speicherbedarf für llama.cpp", "url": "https://huggingface.co/Gamb3/Qwen4-35B-A3B-GGUF"}
       ]
     },
     {
@@ -2189,6 +2190,44 @@
       "sources": [
         {"label": "Nanbeige / Offizielle Modellkarte und technische Beschreibung", "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B"},
         {"label": "Nanbeige / Offizielle GGUF-Pakete, Lizenz und lokale Startbefehle", "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF"}
+      ]
+    },
+    {
+      "id": "vidraft-pocket-27b-pi",
+      "addedAt": "2026-12-11",
+      "name": "POCKET-27B-Pi",
+      "provider": "VIDRAFT / FINAL-Bench",
+      "profile": "Textmodell für lokale Arbeit an Repositories mit dem Coding-Agenten Pi",
+      "parameters": "27 Mrd. Parameter · Qwen3.8-27B mit integriertem Pi-Coding-Adapter",
+      "quantization": "GGUF in Q4_K_M (4 Bit) · Q6_K als Alternative",
+      "memory": {
+        "weightsGb": "16,5 GB Download für Q4_K_M · 22,1 GB für Q6_K",
+        "ram": "32–48 GB System-RAM als Planungswert für CPU-Betrieb",
+        "vram": "24 GB VRAM als Planungswert für vollständigen GPU-Betrieb mit Q4_K_M bei kleinem Kontext",
+        "context": "8.192 Tokens zum Einstieg · ein Nutzer",
+        "note": "Zu den Gewichten kommen Laufzeit und Kontext-Cache. VIDRAFT dokumentiert Q4_K_M für Grafikkarten mit 24 GB. Der Speicherbedarf steigt mit dem Kontext und der Zahl paralleler Sitzungen."
+      },
+      "strengths": "VIDRAFT veröffentlichte POCKET-27B-Pi am 20. November 2026. Das Paket kombiniert Qwen3.8-27B mit dem integrierten Pi-Coding-Adapter. Es ist auf Aufgaben mit mehreren Schritten ausgelegt, etwa betroffene Dateien finden, Code ändern und vorhandene Tests ausführen.",
+      "languages": ["Python", "JavaScript", "TypeScript", "Bash"],
+      "useCases": ["Code-Chat", "Refactoring", "Repo-Fragen", "Tests", "Agenten"],
+      "repo": "Mit einer klaren Aufgabe in einem überschaubaren Repository beginnen. Relevante Tests und Erfolgskriterien mitgeben und den vorgeschlagenen Diff prüfen.",
+      "agents": "Pi kann über den lokalen OpenAI-kompatiblen Endpunkt auf das Modell zugreifen. VIDRAFT dokumentiert die Anbindung mit deaktiviertem Denkmodus. Datei- und Werkzeugzugriff kommen vom Coding-Client.",
+      "tools": ["llama.cpp (Q4_K_M oder Q6_K)", "Pi (lokaler OpenAI-kompatibler Endpunkt)"],
+      "toolNote": "Für den Start unter Windows einen aktuellen llama.cpp-Build verwenden und llama-server.exe zum PATH hinzufügen. Der Startbefehl lädt das Q4_K_M-GGUF und öffnet einen lokalen Endpunkt mit kleinem Kontext. Die Modellkarte zeigt den vollständigen Startbefehl und die Konfiguration für Pi.",
+      "startLabel": "llama.cpp-Start unter Windows (Q4_K_M, GPU)",
+      "startCommand": "llama-server -hf FINAL-Bench/POCKET-27B-Pi-GGUF:Q4_K_M --jinja -c 8192 -ngl 99",
+      "license": {
+        "name": "Apache 2.0",
+        "note": "VIDRAFT veröffentlicht das GGUF unter Apache 2.0. Das Basismodell und der integrierte Adapter stehen ebenfalls unter Apache 2.0.",
+        "url": "https://huggingface.co/FINAL-Bench/POCKET-27B-Pi-GGUF#license"
+      },
+      "offline": "Nach dem Download kann die Inferenz lokal laufen. Für vertraulichen Code auch den Coding-Client und seine Zusatzwerkzeuge lokal betreiben.",
+      "verdict": "Für lokale Codeänderungen mit Pi auf einer Workstation mit ausreichend Grafikspeicher.",
+      "limitations": "Die Modellkarte dokumentiert ihre Coding-Auswertung mit Pi und deaktiviertem Denkmodus. Das Verhalten mit anderen Clients und Einstellungen kann abweichen. Eigene Laufzeit-, Speicher- und Coding-Messungen liegen nicht vor.",
+      "checkedAt": "2026-12-11",
+      "sources": [
+        {"label": "VIDRAFT / Veröffentlichung und Ausrichtung auf Pi", "url": "https://vidraft-ai-media.static.hf.space/a/pocket-27b-pi-coding-agent-on-one-gpu-2026-11-20.html"},
+        {"label": "FINAL-Bench / Modellkarte, GGUF-Dateien und Startanleitung", "url": "https://huggingface.co/FINAL-Bench/POCKET-27B-Pi-GGUF"}
       ]
     }
   ]

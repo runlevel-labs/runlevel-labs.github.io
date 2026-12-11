@@ -1816,6 +1816,17 @@ window.GinaChronikData = [
     "featured": true
   },
   {
+    "id": "claude-tess-tno-2-dwarf-planet-candidate-2026",
+    "date": "2026-12-08",
+    "title": "Claude hilft bei der Suche nach einem Zwergplanetenkandidaten",
+    "category": "Forschung",
+    "summary": "Der Astrophysik-Doktorand Nolan Koblischke berichtet, wie er mit Claude Fable 5.2 einen Zwergplanetenkandidaten jenseits von Neptun in öffentlichen Teleskopdaten fand. Claude schrieb Software, die Aufnahmen entlang möglicher Bahnen übereinanderlegte und so das schwache Signal sichtbar machte. Ein MIT-Team fand dasselbe Objekt unabhängig und führte es in seiner Arbeit als TESS TNO-2. Gemeinsam nutzten die Forschenden zusätzliche Archivaufnahmen, um die Umlaufbahn genauer zu bestimmen.",
+    "sourceName": "Nolan Koblischke bei Anthropic – Forschungsbericht mit Verweis auf den MIT-Preprint",
+    "sourceUrl": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
     "id": "horizon-robotics-hwm-0-world-model-2026",
     "date": "2026-12-09",
     "title": "Horizon Robotics stellt das Roboter-Weltmodell HWM-0 vor",
@@ -1849,6 +1860,17 @@ window.GinaChronikData = [
     "featured": true
   },
   {
+    "id": "meta-fair-universal-brain-model-2026",
+    "date": "2026-12-09",
+    "title": "Meta FAIR veröffentlicht das Universal Brain Model",
+    "category": "Forschung",
+    "summary": "Das Universal Brain Model verarbeitet fünf Arten von Hirnaufzeichnungen, darunter EEG, MEG und fMRT. Eine gemeinsame Architektur lernt aus den unterschiedlichen Messverfahren. Meta FAIR beschreibt ein Vortraining mit rund 113.000 Stunden Aufzeichnungen. Das Team veröffentlicht Code und Gewichte für vier kleinere Varianten, die mit einer Teilmenge der Studien trainiert wurden. Die Gewichte stehen unter CC BY-NC 4.0.",
+    "sourceName": "Meta FAIR – Forschungsarbeit, Modellvarianten und Lizenzen",
+    "sourceUrl": "https://github.com/facebookresearch/universal-brain",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
     "id": "alibaba-qwen-svg-technical-report-2026",
     "date": "2026-12-10",
     "title": "Alibaba stellt Qwen-SVG für Bild, Text und Ton als Code vor",
@@ -1858,8 +1880,41 @@ window.GinaChronikData = [
     "sourceUrl": "https://github.com/QwenLM/Qwen-SVG",
     "status": "reviewed",
     "featured": true
+  },
+  {
+    "id": "black-forest-labs-acquires-mimic-robotics-2026",
+    "date": "2026-12-10",
+    "title": "Black Forest Labs übernimmt mimic robotics und gründet einen Robotikbereich",
+    "category": "Robotik",
+    "summary": "Black Forest Labs übernimmt das Schweizer Unternehmen mimic robotics und bündelt dessen Team in einem eigenen Robotikbereich. Die Zusammenarbeit baut auf FLUX-mimic auf. Das Modell nutzt Merkmale aus der Videovorhersage von FLUX 3, um Bewegungen für Roboter abzuleiten. Laut Black Forest Labs wurden mit FLUX-mimic gesteuerte Roboter bereits bei Audi erprobt und eingesetzt.",
+    "sourceName": "Black Forest Labs – Übernahme, FLUX-mimic und Einsatz bei Audi",
+    "sourceUrl": "https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "uk-aisi-frontier-ai-technical-best-practices-2026",
+    "date": "2026-12-10",
+    "title": "Britisches AI Security Institute veröffentlicht drei freiwillige KI-Sicherheitsleitlinien",
+    "category": "Gesellschaft und Regulierung",
+    "summary": "Das britische AI Security Institute veröffentlicht erste Fassungen von drei freiwilligen technischen Leitlinien für besonders leistungsfähige KI-Systeme. Sie behandeln die Überwachung solcher Systeme, Transparenz über den Einsatz von KI bei der KI-Forschung und die Dokumentation von Risiken bei besonders folgenreichen Tätigkeiten.",
+    "sourceName": "UK AI Security Institute – erste technische Leitlinien zur KI-Sicherheit",
+    "sourceUrl": "https://www.aisi.gov.uk/blog/towards-safer-frontier-ai-development-our-first-technical-best-practices",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "code-as-pixels-image-diffusion-2026",
+    "date": "2026-12-10",
+    "title": "Code as Pixels kombiniert Python-Korrekturen mit Bilddiffusion",
+    "category": "Forschung",
+    "summary": "Ein Forschungsteam stellt im Preprint Code as Pixels ein Verfahren für präzise Eingriffe bei der Bilderzeugung vor. Ein Coding-Agent prüft einen Zwischenentwurf und verändert mit Python gezielt Bildinhalte wie Text oder die Anordnung von Objekten. Das Bildmodell rendert den bearbeiteten Bereich anschließend weiter. Das Verfahren verwendet vorhandene Bildmodelle ohne zusätzliches Training.",
+    "sourceName": "Hongyang Du und Forschungspartner – Originalarbeit zu Code as Pixels",
+    "sourceUrl": "https://arxiv.org/abs/2612.17346",
+    "status": "reviewed",
+    "featured": true
   }
 ];
 window.GinaChronikMeta = {
-  "updatedAt": "2026-12-10"
+  "updatedAt": "2026-12-11"
 };
