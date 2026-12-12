@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-12",
   "models": [
     {
       "id": "qwen25-coder-7b",
@@ -459,7 +459,7 @@
         "llama.cpp (GGUF)",
         "vLLM (Originalgewichte; separates GPU-Setup)"
       ],
-      "toolNote": "Der Ollama-Befehl startet das lokale 27B-Paket mit Q4_K_M. Die Speicher-Richtwerte beziehen sich auf dieses Paket. Eine aktuelle Qwen3.8-kompatible Laufzeit mit passendem Chat-Template verwenden. Thinking ist standardmäßig aktiv und kann in unterstützten Clients deaktiviert werden. Nace AI bietet Q4_K_XL als zusätzliches GGUF für llama.cpp, LM Studio und Ollama an. Die 17,29 GB beziehen sich auf die Sprachmodellgewichte ohne Bildprojektor. Nace vergleicht Token-Vorhersagen mit BF16. Ein Vorteil bei konkreten Coding-Aufgaben ist damit nicht belegt.",
+      "toolNote": "Der Ollama-Befehl startet das lokale 27B-Paket mit Q4_K_M. Die Speicher-Richtwerte beziehen sich auf dieses Paket. Eine aktuelle Qwen3.8-kompatible Laufzeit mit passendem Chat-Template verwenden. Thinking ist standardmäßig aktiv und kann in unterstützten Clients deaktiviert werden. Nace AI bietet Q4_K_XL als zusätzliches GGUF für llama.cpp, LM Studio und Ollama an. Die 17,29 GB beziehen sich auf die Sprachmodellgewichte ohne Bildprojektor. Nace vergleicht Token-Vorhersagen mit BF16. Ein Vorteil bei konkreten Coding-Aufgaben ist damit nicht belegt. Am 11. Dezember aktualisierte esatapedico sieben NVFP4-GGUFs mit integrierter Mehrtoken-Vorhersage (MTP) für aktuelle llama.cpp-Builds. Die kleinste aktualisierte Datei heißt VERY-LOW und belegt 14,9 GB ohne den separaten Bildprojektor. Die Modellkarte dokumentiert den Start mit llama.cpp und nennt Messungen auf NVIDIA-Blackwell-GPUs. Der tatsächliche Speicherbedarf hängt auch vom Kontext ab. Eigene Laufmessungen liegen für diese Varianten nicht vor.",
       "ollamaCommand": "ollama run qwen3.8:27b",
       "license": {
         "name": "Apache 2.0",
@@ -469,7 +469,7 @@
       "offline": "Nach dem Download lokale Inferenz ohne Qwen-Cloud-API möglich. Für vertraulichen Code müssen auch IDE-Anbindung, Agentenclient, Dateisuche und Zusatzwerkzeuge lokal arbeiten.",
       "verdict": "Eine zusätzliche Option für Code-Chat und beaufsichtigte Agentenarbeit auf einem gut ausgestatteten Entwicklungsrechner. Die Coding-Qualität wurde hier nicht selbst getestet; zunächst am eigenen Projekt mit den vorhandenen Modellen vergleichen.",
       "limitations": "Allgemeines multimodales Modell, keine hier gemessene neue Spitzenempfehlung fürs Coding. Hersteller-Benchmarks ersetzen keine Prüfung am eigenen Projekt. Das große maximale Kontextfenster ist keine sinnvolle Standardeinstellung für jeden Rechner; Thinking und lange Werkzeugketten können Laufzeit und Speicherbedarf erhöhen.",
-      "checkedAt": "2026-11-14",
+      "checkedAt": "2026-12-12",
       "sources": [
         {
           "label": "Offizielle Modellkarte",
@@ -482,6 +482,10 @@
         {
           "label": "Nace AI / Q4_K_XL-GGUF, Dateigröße und Startanleitungen",
           "url": "https://huggingface.co/nace-ai/Qwen3.8-27B-GGUF"
+        },
+        {
+          "label": "esatapedico / NVFP4-GGUFs mit MTP, Änderungen und Start mit llama.cpp",
+          "url": "https://huggingface.co/esatapedico/Qwen3.8-27B-NVFP4-MTP-GGUF"
         }
       ]
     },

@@ -1913,8 +1913,74 @@ window.GinaChronikData = [
     "sourceUrl": "https://arxiv.org/abs/2612.17346",
     "status": "reviewed",
     "featured": true
+  },
+  {
+    "id": "getty-stability-ai-uk-copyright-appeal-2026",
+    "date": "2026-12-10",
+    "title": "Getty Images verliert Berufung gegen Stability AI",
+    "category": "Gesellschaft und Regulierung",
+    "summary": "Der Court of Appeal für England und Wales weist Gettys Berufung gegen Stability AI ab. Der Fall betrifft die Einfuhr und Verbreitung der Stable-Diffusion-Modellgewichte im Vereinigten Königreich. Das Gericht legt die einschlägigen Vorschriften zur mittelbaren Urheberrechtsverletzung so aus, dass sie sich auf körperliche Gegenstände beziehen. Für eine rechtsverletzende Kopie muss der Gegenstand zudem eine Kopie des geschützten Werks enthalten oder selbst eine solche sein.",
+    "sourceName": "The National Archives – Urteil des Court of Appeal [2026] EWCA Civ 1599",
+    "sourceUrl": "https://caselaw.nationalarchives.gov.uk/ewca/civ/2026/1599",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "swiss-re-waymo-autonomous-driving-insurance-study-2026",
+    "date": "2026-12-10",
+    "title": "Swiss Re wertet 220,7 Millionen autonome Waymo-Meilen aus",
+    "category": "Robotik",
+    "summary": "Swiss Re untersucht Kfz-Haftpflichtmeldungen aus 220,7 Millionen vollständig autonom gefahrenen Meilen in fünf US-Regionen. In diesen Fahrten übernimmt Waymos Fahrsystem Wahrnehmung, Planung und Fahrzeugsteuerung. Die Rate der Haftpflichtmeldungen wegen Personenschäden liegt laut Studie um 95,2 Prozent unter dem Vergleichswert menschlicher Fahrer in denselben Postleitzahlgebieten. Die Auswertung zeigt, wie sich das System im realen Fahrbetrieb anhand von Versicherungsdaten beurteilen lässt.",
+    "sourceName": "Swiss Re – Studie zu Haftpflichtmeldungen aus autonomen Fahrten",
+    "sourceUrl": "https://www.swissre.com/reinsurance/insights/waymo-safety.html",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "google-gemini-transcribe-1-live-1-2026",
+    "date": "2026-12-10",
+    "title": "Google veröffentlicht Gemini Transcribe 1 und Gemini Transcribe Live 1",
+    "category": "Modelle",
+    "summary": "Google veröffentlicht zwei Modelle für die automatische Spracherkennung in der Gemini API. Gemini Transcribe Live 1 verarbeitet Telefonate und andere Audiostreams in Echtzeit. Gemini Transcribe 1 verschriftlicht Aufnahmen von bis zu acht Stunden und liefert Zeitstempel auf Wortebene. Bei Aufnahmen unter 15 Minuten kann es bis zu acht Stimmen unterscheiden.",
+    "sourceName": "Google – Veröffentlichung und Funktionen der beiden Transkriptionsmodelle",
+    "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "google-deepmind-canos-power-grid-congestion-2026",
+    "date": "2026-12-11",
+    "title": "Google DeepMind erprobt KI gegen Engpässe im Stromnetz",
+    "category": "Forschung",
+    "summary": "Google DeepMind stellt CANOS-PST und CANOS-Switch vor. Die trainierten Modelle schlagen vor, wie Netzbetreiber Stromflüsse um überlastete Leitungen herumlenken könnten. In Simulationen auf Basis realitätsnaher Stromnetze fanden die Modelle innerhalb von Millisekunden Vorschläge. Die Forschung untersucht damit, wie maschinelles Lernen Netzbetreiber bei der Auslastung vorhandener Leitungen unterstützen kann.",
+    "sourceName": "Google DeepMind – CANOS-Modelle, Netzsimulationen und Forschungsarbeiten",
+    "sourceUrl": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "meta-psival-personal-ai-agent-benchmark-2026",
+    "date": "2026-12-11",
+    "title": "Meta stellt PSIVal für persönliche KI-Assistenten vor",
+    "category": "Forschung",
+    "summary": "Metas Forschungsbenchmark PSIVal prüft, wie gut persönliche KI-Assistenten Ziele über längere Zeit verfolgen und auf Veränderungen reagieren. Die erste Version umfasst 37 simulierte Alltagsszenarien, die sich über Wochen oder Monate erstrecken. Selbst Metas stärkstes getestetes Modell bestand nur etwa jeden vierten Durchlauf. Der Test macht sichtbar, wie schwer langfristige Aufgaben unter wechselnden Bedingungen bleiben.",
+    "sourceName": "Meta Research – PSIVal, Szenarien und Ergebnisse der ersten Version",
+    "sourceUrl": "https://research.meta.ai/blog/psival",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "openai-gpt-6-3-astra-2026",
+    "date": "2026-12-11",
+    "title": "OpenAI veröffentlicht GPT-6.3 Astra",
+    "category": "Modelle",
+    "summary": "OpenAI veröffentlicht GPT-6.3 Astra für komplexe Programmieraufgaben, visuelles Design und Recherche. Das Modell erscheint in der API und wird schrittweise in ChatGPT Work und Codex verfügbar. Die Responses API nimmt Audiodateien direkt an und kann über ein Werkzeug gezielt Videoabschnitte untersuchen. In einer Beta kann das Modell dort bis zu 24 Stunden pro Anfrage auf ein vorgegebenes Ziel hinarbeiten.",
+    "sourceName": "OpenAI – API-Veröffentlichung, Audio- und Videoanalyse sowie Beta für länger laufende Aufgaben",
+    "sourceUrl": "https://developers.openai.com/api/docs/changelog",
+    "status": "reviewed",
+    "featured": true
   }
 ];
 window.GinaChronikMeta = {
-  "updatedAt": "2026-12-11"
+  "updatedAt": "2026-12-12"
 };
