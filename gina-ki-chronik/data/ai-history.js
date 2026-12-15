@@ -1979,8 +1979,74 @@ window.GinaChronikData = [
     "sourceUrl": "https://developers.openai.com/api/docs/changelog",
     "status": "reviewed",
     "featured": true
+  },
+  {
+    "id": "deepseek-v4-1-flash-1214-2026",
+    "date": "2026-12-14",
+    "title": "DeepSeek aktualisiert V4.1 Flash für parallele Werkzeugaufrufe",
+    "category": "Modelle",
+    "summary": "DeepSeek veröffentlicht V4.1-Flash-1214. Das Modell kann mehrere Werkzeuge gleichzeitig aufrufen und so Wartezeiten bei mehrstufigen Aufgaben verkürzen. DeepSeek meldet Verbesserungen gegenüber der Oktober-Version in eigenen Tests zu Programmierung und Desktop-Bedienung. Die neue Version steht in der API bereit. DeepSeek veröffentlicht die Modellgewichte unter der MIT-Lizenz.",
+    "sourceName": "DeepSeek – Veröffentlichung, Werkzeugaufrufe und Modellgewichte",
+    "sourceUrl": "https://api-docs.deepseek.com/news/news261214/",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "openai-skydive-desktop-computer-use-2026",
+    "date": "2026-12-14",
+    "title": "OpenAI stellt Skydive für die Bedienung von Desktop-Apps vor",
+    "category": "Werkzeuge",
+    "summary": "Skydive nutzt ein laufendes Bild des Bildschirms, damit GPT-6.1 Terra auf sichtbare Änderungen reagieren und Desktop-Apps bedienen kann. Im Desktop-Benchmark OSWorld 2.1 sank die Bearbeitungszeit laut OpenAI gegenüber der bisherigen Computersteuerung mit demselben Modell von rund elf auf rund zwei Minuten pro Aufgabe. Die Funktion startet in der ChatGPT-App für macOS mit je nach Tarif und Region unterschiedlicher Verfügbarkeit.",
+    "sourceName": "OpenAI – Skydive, Desktop-Benchmark und Verfügbarkeit",
+    "sourceUrl": "https://openai.com/index/meet-skydive/",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "google-gemini-personal-agent-rollout-2026",
+    "date": "2026-12-14",
+    "title": "Google startet den persönlichen Gemini-Agenten",
+    "category": "Werkzeuge",
+    "summary": "Google bündelt laufende Gespräche, Erinnerungen und Aufgaben in einem Agenten innerhalb der Gemini-App. Mit Freigabe kann er Informationen aus Gmail und Kalender zusammenführen, im Web recherchieren und Aufgaben im Hintergrund bearbeiten. Die Einführung startet kostenlos für berechtigte Nutzer in den USA, Kanada, Australien und Südkorea.",
+    "sourceName": "Google – Persönlicher Gemini-Agent, Funktionen und Rollout",
+    "sourceUrl": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "genmo-mochi-2-robot-world-model-2026",
+    "date": "2026-12-14",
+    "title": "Genmo stellt das Robotik-Weltmodell Mochi 2 vor",
+    "category": "Robotik",
+    "summary": "Genmo trainiert Mochi 2 darauf, aus bisherigen Videobildern den nächsten Bildzustand vorherzusagen. Ein Teil des Modells übersetzt die gelernten Merkmale in Steuerbefehle für Roboter. Genmo dokumentiert Versuche an zwei YAM-Robotersystemen und einem humanoiden Unitree G1 mit denselben Modellgewichten und ohne Nachtraining für einzelne Aufgaben. Die Versuchspersonen gaben Anweisungen für die einzelnen Arbeitsschritte.",
+    "sourceName": "Genmo – Technischer Bericht zu Mochi 2 und Versuchen an realen Robotern",
+    "sourceUrl": "https://www.genmo.ai/blog/mochi2",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "us-frontier-model-visibility-act-proposal-2026",
+    "date": "2026-12-14",
+    "title": "US-Senatoren stellen den Frontier Model Visibility Act vor",
+    "category": "Gesellschaft und Regulierung",
+    "summary": "Die US-Senatoren Jim Banks und Andy Kim stellen einen parteiübergreifenden Gesetzentwurf zur Aufsicht über besonders leistungsfähige KI-Modelle mit geschlossenen Gewichten vor. Der Entwurf sieht regelmäßige Berichte an das Handelsministerium, eine Meldefrist von 72 Stunden bei akuten Risiken für die nationale Sicherheit und zeitlich begrenzte Anordnungen bei konkreten Gefahren vor.",
+    "sourceName": "Büro von US-Senator Jim Banks – Gesetzentwurf und vorgesehene Befugnisse",
+    "sourceUrl": "https://www.banks.senate.gov/news/press-releases/sen-banks-kim-introduce-bill-to-improve-visibility-into-frontier-models/",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "ibm-programmatic-inference-granite-2026",
+    "date": "2026-12-14",
+    "title": "IBM Research lässt Granite seine Antworten mit Programmen prüfen",
+    "category": "Forschung",
+    "summary": "Bei Programmatic Inference übersetzt ein Modell Anfragen in kurze Programme, die Antworten erzeugen und prüfbare Anforderungen wie Formate oder Längen kontrollieren. Scheitert eine Prüfung, wird der betroffene Schritt wiederholt. In sieben Tests zur Befolgung von Anweisungen erreichte Granite 4.1 mit drei Milliarden Parametern so laut IBM Research ungefähr das Niveau der Acht-Milliarden-Variante bei direkter Antwort.",
+    "sourceName": "IBM Research – Programmatic Inference, Versuchsaufbau und Ergebnisse",
+    "sourceUrl": "https://huggingface.co/blog/ibm-research/programmatic-inference",
+    "status": "reviewed",
+    "featured": true
   }
 ];
 window.GinaChronikMeta = {
-  "updatedAt": "2026-12-12"
+  "updatedAt": "2026-12-15"
 };

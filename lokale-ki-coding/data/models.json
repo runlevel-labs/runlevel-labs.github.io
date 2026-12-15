@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-12",
+  "updatedAt": "2026-12-15",
   "models": [
     {
       "id": "qwen25-coder-7b",
@@ -2232,6 +2232,84 @@
       "sources": [
         {"label": "VIDRAFT / Veröffentlichung und Ausrichtung auf Pi", "url": "https://vidraft-ai-media.static.hf.space/a/pocket-27b-pi-coding-agent-on-one-gpu-2026-11-20.html"},
         {"label": "FINAL-Bench / Modellkarte, GGUF-Dateien und Startanleitung", "url": "https://huggingface.co/FINAL-Bench/POCKET-27B-Pi-GGUF"}
+      ]
+    },
+    {
+      "id": "deepseek-v41-flash-1214",
+      "addedAt": "2026-12-15",
+      "name": "DeepSeek V4.1 Flash · 1214",
+      "provider": "DeepSeek",
+      "profile": "Coding und mehrstufige Werkzeugaufgaben auf großen Workstations oder Servern",
+      "parameters": "763 Mrd. Parameter im Originalpaket · Mixture of Experts mit Engram-Speicher",
+      "quantization": "AtomicChat-GGUF IQ2_XXS mit Q3_K-Engram · sieben Teildateien",
+      "memory": {
+        "weightsGb": "222,88 GB Gesamt-Download ohne optionalen Bildprojektor",
+        "ram": "Bei vollständiger Ablage der Gewichte im System-RAM mehr als 223 GB plus Laufzeitreserve einplanen",
+        "vram": "Mehrere GPUs für vollständigen GPU-Betrieb · AtomicChat testete auf 8 × A100 mit je 80 GB",
+        "context": "8.192 Tokens im dokumentierten Textstart · eine Sitzung",
+        "note": "Die 222,88 GB enthalten den 84,48 GB großen Engram-Teil. Platz für alle sieben Dateien und zusätzlichen Speicher für Kontext-Cache sowie Laufzeitpuffer einplanen. Der getrennte Bildprojektor umfasst 972 MB. Der Mehr-GPU-Test beschreibt die Ausstattung des Anbieters."
+      },
+      "strengths": "DeepSeek veröffentlichte die Version 1214 am 14. Dezember 2026. Sie ist für mehrstufige Aufgaben ausgelegt und kann mehrere Werkzeuge parallel aufrufen. DeepSeek berichtet gegenüber dem Oktober-Checkpoint über Fortschritte bei Coding-Aufgaben.",
+      "languages": ["Python", "JavaScript", "TypeScript", "Bash"],
+      "useCases": ["Code-Chat", "Refactoring", "Repo-Fragen", "Tests", "Agenten"],
+      "repo": "Mit einer klar umrissenen Änderung beginnen. Ein lokaler Client kann die betroffenen Dateien und Tests bereitstellen. Den erzeugten Diff und die Testergebnisse prüfen.",
+      "agents": "Ein lokaler Coding-Client kann den Server als OpenAI-kompatiblen Endpunkt nutzen. Ob mehrere Werkzeugaufrufe parallel laufen, hängt auch von Client, Chat-Template und Laufzeit ab.",
+      "tools": ["llama.cpp mit DeepSeek-V4.1-Unterstützung (AtomicChat-GGUF, CUDA)"],
+      "toolNote": "Für den Start unter Windows einen CUDA-Build von llama.cpp mit DeepSeek-V4.1-Unterstützung verwenden und llama-server.exe zum PATH hinzufügen. Alle sieben GGUF-Dateien aus IQ2_XXS-Engram-Q3_K zusammen herunterladen. Den Befehl im Download-Ordner ausführen, der diesen Unterordner enthält. AtomicChat nennt den verwendeten llama.cpp-Stand und dokumentiert den Download und die Prüfsummen.",
+      "startLabel": "llama.cpp-Start unter Windows (Text, lokaler CUDA-Server)",
+      "startCommand": "llama-server -m IQ2_XXS-Engram-Q3_K/DeepSeek-V4.1-Flash-1214-GSQ-RCO-IQ2_XXS-Engram-Q3_K-00001-of-00007.gguf -ngl 99 -fa on -c 8192 -np 1 --jinja --host 127.0.0.1 --port 8956",
+      "license": {
+        "name": "MIT",
+        "note": "DeepSeek veröffentlicht die Originalgewichte unter MIT. AtomicChat kennzeichnet die Community-GGUFs ebenfalls mit dieser Lizenz.",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214#license"
+      },
+      "offline": "Nach dem Download ist lokale Textinferenz ohne DeepSeek-API möglich. Bei vertraulichem Code müssen auch Client und Zusatzwerkzeuge lokal arbeiten.",
+      "verdict": "Für leistungsfähige Workstations und Server mit viel Speicher. Die verlinkte Quantisierung bietet einen dokumentierten Weg für lokale Textaufgaben.",
+      "limitations": "AtomicChat prüft die stark quantisierten Textgewichte anhand von Token-Vorhersagen. Die Coding-Leistung der Originalgewichte lässt sich daraus nicht direkt ableiten. Für das kompakte Paket liegt keine Validierung der Bildeingabe vor. Eigene Laufzeit-, Speicher- und Coding-Messungen liegen nicht vor.",
+      "checkedAt": "2026-12-15",
+      "sources": [
+        {"label": "DeepSeek / Veröffentlichung vom 14. Dezember", "url": "https://api-docs.deepseek.com/news/news261214/"},
+        {"label": "DeepSeek / Offizielle Modellkarte und MIT-Lizenz", "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"},
+        {"label": "AtomicChat / GGUF-Varianten, Dateigrößen und Start mit llama.cpp", "url": "https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF"}
+      ]
+    },
+    {
+      "id": "sensenova-loop-9b",
+      "addedAt": "2026-12-15",
+      "name": "SenseNova-Loop-9B",
+      "provider": "SenseTime / OpenSenseNova",
+      "profile": "Kompaktes Modell für Coding und Werkzeugaufrufe",
+      "parameters": "Rund 9 Mrd. gespeicherte Parameter · wiederverwendete Schichten und optionaler MTP-Entwurf",
+      "quantization": "Offizielles GGUF in Q4_K_M (4 Bit) · Q5_K_M als Alternative",
+      "memory": {
+        "weightsGb": "5,82 GB Download für Q4_K_M ohne separaten Bildprojektor",
+        "ram": "16 GB System-RAM als Planungswert für Textbetrieb auf der CPU",
+        "vram": "8–12 GB VRAM als Planungswert für vollständigen GPU-Betrieb bei kleinem Kontext",
+        "context": "4.096 Tokens zum Einstieg · eine Sitzung",
+        "note": "Die Planungswerte gelten für das Q4_K_M-GGUF bei kurzem Textkontext. Kontext-Cache und Laufzeitpuffer kommen zur Dateigröße hinzu. Der separate Bildprojektor umfasst rund 0,92 GB."
+      },
+      "strengths": "SenseTime veröffentlichte die finale Version am 17. November 2026. Das Modell durchläuft bestimmte Schichten mehrfach und verwendet dabei dieselben Gewichte. Es ist unter anderem auf Coding, strukturierten Werkzeuggebrauch und Datenanalyse ausgerichtet.",
+      "languages": ["Python", "JavaScript", "TypeScript"],
+      "useCases": ["Code-Chat", "Refactoring", "Repo-Fragen", "Tests", "Agenten"],
+      "repo": "Mit Code-Erklärungen, überschaubaren Änderungen und Testentwürfen beginnen. Die benötigten Dateien über einen lokalen Client bereitstellen.",
+      "agents": "Werkzeugaufrufe mit einem kompatiblen Chat-Template und einem lokalen Client prüfen. Umfang und Ergebnis von Änderungen lassen sich anhand des Diffs und der vorhandenen Tests kontrollieren.",
+      "tools": ["llama.cpp mit SenseNova-Loop- und MTP-Unterstützung (offizielles GGUF)", "vLLM (Originalgewichte oder separates AWQ-Paket mit kompatibler Laufzeit)"],
+      "toolNote": "Unter Windows einen llama.cpp-Build mit sensenova_loop-Architektur und MTP-Unterstützung verwenden und llama-server.exe zum PATH hinzufügen. Die Modellkarte nennt den geprüften Stand der Architektur-Erweiterung. Der Startbefehl lädt das Q4_K_M-GGUF von Hugging Face und startet den Server für Textbetrieb. Für Bildeingaben die separate Projektordatei ergänzen.",
+      "startLabel": "llama.cpp-Start unter Windows (Q4_K_M, GPU, Text)",
+      "startCommand": "llama-server -hf sensenova/SenseNova-Loop-9B-GGUF:Q4_K_M --jinja -c 4096 -ngl 99",
+      "license": {
+        "name": "Apache 2.0",
+        "note": "SenseTime veröffentlicht sowohl die Modellgewichte als auch die offiziellen GGUF-Dateien unter Apache 2.0.",
+        "url": "https://huggingface.co/sensenova/SenseNova-Loop-9B-GGUF#license"
+      },
+      "offline": "Nach dem Download von Modell und kompatibler Laufzeit ist lokale Textinferenz möglich. Ein angebundener Editor oder Coding-Client muss für vertraulichen Code ebenfalls lokal arbeiten.",
+      "verdict": "Kompakter Kandidat für Codefragen, Tests und begrenzte Änderungen auf kleineren Entwicklungsrechnern mit kompatibler Laufzeit.",
+      "limitations": "Wiederholte Schichtdurchläufe erhöhen den Rechenaufwand bei gleicher Dateigröße. Für lange Kontexte hängt der Speicherbedarf von Laufzeit und Cache ab. Eigene Laufzeit-, Speicher- und Coding-Messungen liegen nicht vor.",
+      "checkedAt": "2026-12-15",
+      "sources": [
+        {"label": "SenseTime / Veröffentlichung vom 17. November, Architektur und Coding-Tests", "url": "https://huggingface.co/sensenova/SenseNova-Loop-9B"},
+        {"label": "SenseTime / Offizielle GGUF-Dateien, Lizenz und lokale Startanleitung", "url": "https://huggingface.co/sensenova/SenseNova-Loop-9B-GGUF"},
+        {"label": "llama.cpp / Architektur-Erweiterung für SenseNova Loop", "url": "https://github.com/ggml-org/llama.cpp/pull/32588"}
       ]
     }
   ]
