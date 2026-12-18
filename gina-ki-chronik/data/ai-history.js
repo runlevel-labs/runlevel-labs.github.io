@@ -2045,8 +2045,74 @@ window.GinaChronikData = [
     "sourceUrl": "https://huggingface.co/blog/ibm-research/programmatic-inference",
     "status": "reviewed",
     "featured": true
+  },
+  {
+    "id": "physical-intelligence-pi1-robot-foundation-model-2026",
+    "date": "2026-12-16",
+    "title": "Physical Intelligence stellt das Robotikmodell π₁ vor",
+    "category": "Robotik",
+    "summary": "Physical Intelligence trainiert π₁ gemeinsam auf Bildern, Videos, Sprache und Roboteraktionen. Das Modell nutzt seine Beobachtungen, um Teilziele zu bestimmen und in Bewegungen umzusetzen. In der Auswertung des Teams stieg der geschätzte Zeithorizont bei 50 Prozent Aufgabenfortschritt von 39 Sekunden bei π₀.₇ auf knapp sieben Minuten bei π₁. Die Dauer einer Aufgabe entspricht dabei der Zeit, die ein geübter Mensch für dieselbe Aufgabe mit dem Roboter braucht.",
+    "sourceName": "Physical Intelligence – Vortraining mit Roboteraktionen und Auswertung längerer Aufgaben",
+    "sourceUrl": "https://www.pi.website/blog/pi1",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "google-gemini-live-duplex-1-2026",
+    "date": "2026-12-16",
+    "title": "Google veröffentlicht Gemini Live 1 und Gemini Live Duplex 1",
+    "category": "Modelle",
+    "summary": "Gemini Live Duplex 1 kann im Gespräch gleichzeitig zuhören, sprechen und ein laufendes Kamera- oder Bildschirmbild auswerten. Dadurch kann das Modell auf Einwürfe und sichtbare Änderungen reagieren, während das Gespräch weiterläuft. Google stellt beide Modelle in AI Studio bereit. Gemini Live 1 kommt zusätzlich in der mobilen Gemini-App zum Einsatz.",
+    "sourceName": "Google – Echtzeitmodelle, parallele Verarbeitung und Verfügbarkeit",
+    "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "meta-muse-video-2-image-2-2026",
+    "date": "2026-12-16",
+    "title": "Meta veröffentlicht Muse Video 2 und Muse Image 2",
+    "category": "Modelle",
+    "summary": "Muse Video 2 erzeugt bis zu 30 Sekunden lange Clips mit mehreren Szenen und synchronisiertem Ton. Das Modell kann Bilder, Videos und Tonaufnahmen als Vorlagen verwenden und vorhandene Clips bearbeiten. Muse Image 2 erzeugt und bearbeitet Bilder und soll dabei Figuren und Objekte über mehrere Bearbeitungsschritte hinweg konsistent halten.",
+    "sourceName": "Meta Research – Vorstellung von Muse Video 2 und Muse Image 2",
+    "sourceUrl": "https://research.meta.ai/blog/muse-video2-and-image2",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "us-four-states-high-risk-ai-lawsuit-2026",
+    "date": "2026-12-16",
+    "title": "Vier US-Bundesstaaten klagen auf Sicherheitsauflagen für Hochrisiko-KI",
+    "category": "Gesellschaft und Regulierung",
+    "summary": "Die Generalstaatsanwälte von New Mexico, Rhode Island, Kentucky und New Hampshire reichen vor einem Bundesgericht in Rhode Island Klage gegen mehrere KI-Unternehmen ein. Sie beantragen unabhängige Sicherheitsaufsicht und wollen die weitere Entwicklung und Veröffentlichung bestimmter Hochrisikomodelle gerichtlich begrenzen lassen, bis die Unternehmen die Sicherheit dieser Systeme nachweisen.",
+    "sourceName": "Justizministerium von New Mexico – Klage und beantragte Auflagen",
+    "sourceUrl": "https://nmdoj.gov/press-release/attorney-general-raul-torrez-leads-bipartisan-lawsuit-against-major-ai-companies-seeking-independent-safety-oversight-and-safer-development-practices/",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "mistral-5-nano-flash-open-weight-preview-2026",
+    "date": "2026-12-17",
+    "title": "Mistral stellt Mistral 5 Nano und Flash mit offenen Gewichten vor",
+    "category": "Modelle",
+    "summary": "Mistral veröffentlicht Vorschaugewichte für Mistral 5 Nano und Flash. Das mit NVIDIA gemeinsam vortrainierte Nano-Modell hat rund 95 Milliarden Parameter, von denen pro Token etwa sieben Milliarden aktiv sind. Bei Flash sind es rund 422 Milliarden insgesamt und 24 Milliarden aktive Parameter. Beide Varianten sind auch über Mistrals API verfügbar. Die Gewichte stehen unter Mistrals eigener Lizenz.",
+    "sourceName": "Mistral – Vorschau, Modellgrößen, Zusammenarbeit mit NVIDIA und Verfügbarkeit",
+    "sourceUrl": "https://mistral.ai/news/mistral-5/",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "thinking-machines-inkling-interaction-preview-2026",
+    "date": "2026-12-17",
+    "title": "Thinking Machines Lab öffnet die Vorschau von Inkling Interaction",
+    "category": "Modelle",
+    "summary": "Das Echtzeitmodell Inkling Interaction verarbeitet Sprache, Kamera und Bildschirm fortlaufend. Es kann sprechen, während es weiter zuhört, und während des Gesprächs Aufgaben im Hintergrund bearbeiten. Die Vorschau im Playground beginnt für Erwachsene in den USA. Die API startet mit ausgewählten Entwicklungspartnern.",
+    "sourceName": "Thinking Machines Lab – Echtzeitinteraktion, Hintergrundaufgaben und gestufte Vorschau",
+    "sourceUrl": "https://thinkingmachines.ai/news/inkling-interaction/",
+    "status": "reviewed",
+    "featured": true
   }
 ];
 window.GinaChronikMeta = {
-  "updatedAt": "2026-12-15"
+  "updatedAt": "2026-12-18"
 };
