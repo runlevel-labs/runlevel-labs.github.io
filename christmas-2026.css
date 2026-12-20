@@ -1,0 +1,158 @@
+.christmas26 .site-brand { position: absolute; }
+.x26-hat, .x26-lights, .x26-snow {
+  pointer-events: none;
+  user-select: none;
+}
+.x26-hat {
+  position: absolute;
+  width: 43px;
+  top: -12px;
+  left: -1px;
+  transform: rotate(-42deg);
+  filter: drop-shadow(0 2px 3px #030510aa);
+}
+.x26-lights {
+  display: flex;
+  height: 36px;
+  overflow: hidden;
+  padding-top: 0;
+  background: linear-gradient(#ffc4710a, transparent);
+}
+.x26-lights i {
+  position: relative;
+  flex: none;
+  width: clamp(165px, 17vw, 260px);
+  height: 52px;
+  top: -36px;
+  border-bottom: 2px solid #736450;
+  border-radius: 50%;
+}
+.x26-lights b {
+  position: absolute;
+  bottom: -3px;
+  left: 12%;
+  width: 6px;
+  height: 10px;
+  border-radius: 45% 45% 60% 60%;
+  background: #fffce5;
+  box-shadow: 0 -3px #736450, 0 0 4px #ffcf82, 0 0 11px 3px #ffb84d88, 0 0 25px 7px #ffb44836;
+  transform: rotate(12deg);
+}
+.x26-lights b:nth-child(2) { left: 36%; bottom: -10px; transform: rotate(5deg); }
+.x26-lights b:nth-child(3) { left: 61%; bottom: -10px; transform: rotate(-6deg); }
+.x26-lights b:nth-child(4) { left: 85%; transform: rotate(-14deg); }
+.x26-snow {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 3;
+}
+.x26-snow i {
+  position: absolute;
+  top: -6px;
+  aspect-ratio: 1;
+  background: #edf7ff;
+  border-radius: 50%;
+  box-shadow: 0 0 4px #cce9ff90;
+  animation: x26-fall linear infinite;
+}
+@keyframes x26-fall {
+  0% { transform: translateX(-8px); }
+  50% { transform: translate(22px, 51vh); }
+  100% { transform: translate(-8px, 102vh); }
+}
+
+.christmas26 .hero-text { min-width: 0; container-type: inline-size; }
+.x26-terminal {
+  position: relative;
+  margin-top: 1.3rem;
+  padding: 1rem 1.25rem .75rem;
+  border-radius: 16px;
+  border: 1px solid #30445e;
+  background: radial-gradient(ellipse at 91% 74%, #18444155, transparent 38%), #070e19ed;
+  font: .9rem/1.58 Consolas, "Courier New", monospace;
+  color: #d7e5f7;
+  overflow-wrap: anywhere;
+}
+.x26-command { margin-bottom: .45rem; color: #fff1d2; }
+.x26-command span { color: #91bfff; }
+.x26-terminal b { color: #75e7b5; white-space: pre; }
+.x26-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .15rem 1.4rem;
+  margin-top: .35rem;
+}
+.x26-footer strong { color: #ffda98; font-size: 1.16em; }
+.x26-footer strong::after { content: " ▮"; }
+.x26-footer button {
+  min-height: 44px;
+  padding: 0 .4rem;
+  background: transparent;
+  color: #c1d5ef;
+  border: none;
+  cursor: pointer;
+  font: .8rem Consolas, monospace;
+}
+.x26-footer button::before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 28px;
+  height: 16px;
+  border-radius: 10px;
+  margin-right: 7px;
+  background: radial-gradient(circle at 8px, white 5px, transparent 6px), #485671;
+}
+.x26-footer button[aria-pressed=true]::before {
+  background: radial-gradient(circle at 20px, white 5px, transparent 6px), #247c69;
+}
+.x26-footer button:hover { color: white; }
+.x26-footer button:focus-visible { outline: 2px solid var(--accent); }
+.x26-tree {
+  position: absolute;
+  right: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20%;
+  max-width: 126px;
+  filter: drop-shadow(0 0 14px #51d69926);
+}
+@container (max-width: 35rem) {
+  .x26-tree { display: none; }
+  .x26-terminal { padding: .8rem; font-size: clamp(.75rem, 3.28cqw, .88rem); }
+  .x26-footer { justify-content: space-between; column-gap: .3rem; }
+}
+@media (max-width: 720px) {
+  .christmas26 .site-brand { position: relative; }
+  .x26-hat { width: 32px; top: -10px; }
+  .x26-lights { margin-bottom: -10px; }
+}
+
+.x26-snow i:nth-child(5n) {
+  width: 10px !important;
+  background: linear-gradient(#edf7ff, #edf7ff) center / 1px 100% no-repeat;
+  box-shadow: none;
+}
+.x26-snow i:nth-child(5n)::before,
+.x26-snow i:nth-child(5n)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  transform: rotate(60deg);
+}
+.x26-snow i:nth-child(5n)::after { transform: rotate(-60deg); }
+
+@container (max-width: 25rem) {
+  .x26-command { padding-right: 3.2rem; }
+  .x26-command span { display: block; }
+  .x26-tree {
+    display: block;
+    top: .45rem;
+    right: .8rem;
+    width: 2.8rem;
+    transform: none;
+  }
+}
