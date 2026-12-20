@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-20",
   "models": [
     {
       "id": "qwen25-coder-7b",
@@ -1983,8 +1983,8 @@
       "useCases": ["Code-Chat", "Refactoring", "Repo-Fragen", "Tests", "Agenten"],
       "repo": "Eine zusammenhängende Aufgabe und die betroffenen Dateien mitgeben. Screenshots können bei Fragen zu Oberflächen helfen. Änderungen anhand des Diffs und vorhandener Tests prüfen.",
       "agents": "Qwen dokumentiert Werkzeugaufrufe und einstellbaren Denkaufwand. Datei- und Werkzeugzugriff kommen vom Agentenclient. Mit einer kurzen, abgegrenzten Aufgabe prüfen, ob der Client Werkzeugaufrufe und Bildeingaben weitergibt.",
-      "tools": ["Ollama (Q4_K_M, Text und Bild)", "llama.cpp (GGUF von Unsloth, ISTA oder Gamb3)", "vLLM (Originalgewichte)"],
-      "toolNote": "Qwen hat am 7. Dezember die optionale Mehrtoken-Vorhersage (MTP) aktualisiert. Für Unsloths GGUF lautet der Startbefehl „llama-server -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL --spec-type draft-mtp --spec-draft-n-max 2“. Für ISTAs IQ3_XXS-Datei und die Q8_0-Tabelle eignet sich ein llama.cpp-Build mit Qwen4-Unterstützung und der Option --ple. Aus dem Download-Ordner starten mit „llama-server -m Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf --ple ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf -ngl 99 -c 4096“. Die ISTA-Modellkarte beschreibt den Download beider Dateien und den Zusatz für Bildeingaben. Für Gamb3s Q4-code dokumentiert die Modellkarte den Start auf 16-GB-Grafikkarten mit der llama.cpp-Option --n-cpu-moe 16. Beide Gamb3-GGUFs enthalten die aktualisierte MTP.",
+      "tools": ["Ollama (Q4_K_M, Text und Bild)", "llama.cpp (GGUF von Unsloth, ISTA, Gamb3 oder Harness Hub)", "vLLM (Originalgewichte)"],
+      "toolNote": "Qwen hat am 7. Dezember die optionale Mehrtoken-Vorhersage (MTP) aktualisiert. Für Unsloths GGUF lautet der Startbefehl „llama-server -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL --spec-type draft-mtp --spec-draft-n-max 2“. Für ISTAs IQ3_XXS-Datei und die Q8_0-Tabelle eignet sich ein llama.cpp-Build mit Qwen4-Unterstützung und der Option --ple. Aus dem Download-Ordner starten mit „llama-server -m Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf --ple ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf -ngl 99 -c 4096“. Die ISTA-Modellkarte beschreibt den Download beider Dateien und den Zusatz für Bildeingaben. Für Gamb3s Q4-code dokumentiert die Modellkarte den Start auf 16-GB-Grafikkarten mit der llama.cpp-Option --n-cpu-moe 16. Beide Gamb3-GGUFs enthalten die aktualisierte MTP. Harness Hub veröffentlichte am 18. Dezember eine auf den Coding-Agenten Pi trainierte LoRA und ein Q8_0-GGUF mit bereits integrierter LoRA. Das fertige Paket hat 60 GB, einschließlich rund 22 GB für die N-Gramm-Tabelle. Die verlinkte Modellkarte beschreibt den Start mit llama.cpp. Die veröffentlichten Coding-Tests liefen mit BF16-Gewichten in vLLM.",
       "ollamaCommand": "ollama run qwen4:35b-a3b-q4_K_M",
       "license": {
         "name": "Apache 2.0",
@@ -1994,7 +1994,7 @@
       "offline": "Nach dem Download kann das Modell lokal laufen. Auch Agentenclient und Werkzeuge müssen für vollständig lokale Repo-Arbeit lokal arbeiten.",
       "verdict": "Für Workstations mit Speicherreserve, besonders wenn zu einer Coding-Aufgabe auch Screenshots oder mehrstufige Werkzeugaufrufe gehören.",
       "limitations": "Die Modellkarte gibt bis zu 1.048.576 Tokens an. Wie viel Kontext praktisch nutzbar ist, hängt von der Hardware, der Laufzeit und der Cache-Konfiguration ab. Unsloth maß mit der eingebauten MTP auf einer NVIDIA B200 bei 8.192 Tokens Kontext und drei vorgeschlagenen Tokens einen Anstieg von 192,1 auf 220,8 Tokens pro Sekunde. ISTAs veröffentlichte Qualitätsmessungen beziehen sich auf die BF16-N-Gramm-Tabelle. Für das kleinere IQ2-code meldet Gamb3 Einbußen bei Coding-Aufgaben und empfiehlt einen niedrigen Denkaufwand. Eigene Laufzeit- und Speichermessungen liegen nicht vor.",
-      "checkedAt": "2026-12-11",
+      "checkedAt": "2026-12-20",
       "sources": [
         {"label": "Qwen / Offizielle Modellkarte und Architektur", "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"},
         {"label": "Ollama / Lokaler Q4_K_M-Tag und Downloadgröße", "url": "https://registry.ollama.com/library/qwen4:35b-a3b-q4_K_M"},
@@ -2002,7 +2002,8 @@
         {"label": "Qwen / Aktualisierung der MTP-Gewichte am 7. Dezember", "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/commit/e45bb9529f2e6c3f4c2c91984926a3e1619f296d"},
         {"label": "Unsloth / GGUF mit aktualisierter MTP, llama.cpp-Befehl und Benchmark", "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/blob/main/MTP/README.md"},
         {"label": "ISTA DASLab / Quantisierung, Dateigrößen und Anleitung für llama.cpp", "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF"},
-        {"label": "Gamb3 / Community-GGUFs und Speicherbedarf für llama.cpp", "url": "https://huggingface.co/Gamb3/Qwen4-35B-A3B-GGUF"}
+        {"label": "Gamb3 / Community-GGUFs und Speicherbedarf für llama.cpp", "url": "https://huggingface.co/Gamb3/Qwen4-35B-A3B-GGUF"},
+        {"label": "Harness Hub / Pi-Adapter, Q8_0-GGUF und Start mit llama.cpp", "url": "https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted-GGUF"}
       ]
     },
     {
@@ -2427,6 +2428,121 @@
         {"label": "Mistral / Offizielle Modellkarte und Originalgewichte", "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"},
         {"label": "Mistral / vLLM-Fork und Mehr-GPU-Konfiguration", "url": "https://github.com/mistral/Mistral5-NemoChonk-Preview"},
         {"label": "ggml-org / GGUF-Teildateien und Größen", "url": "https://huggingface.co/ggml-org/NemoChonk-Flash-422B-A24B-Preview-GGUF/tree/main"}
+      ]
+    },
+    {
+      "id": "meta-muse-glimmer-15-30b",
+      "addedAt": "2026-12-20",
+      "name": "Muse Glimmer 1.5 · 30B",
+      "provider": "Meta Superintelligence Labs",
+      "profile": "Multimodales Modell für Coding, Repository-Fragen und Werkzeugaufrufe",
+      "parameters": "30 Mrd. Parameter · dichtes multimodales Modell",
+      "quantization": "ggml-org-GGUF in Q4_K_M (4 Bit) · Q8_0 als Alternative",
+      "memory": {
+        "weightsGb": "19,2 GB Download für das Q4_K_M-GGUF ohne Bildprojektor",
+        "ram": "32–48 GB System- oder Unified Memory als Planungswert für kurzen Textkontext",
+        "vram": "24–32 GB VRAM als Planungswert für vollständigen GPU-Betrieb bei kurzem Textkontext",
+        "context": "4.096 Tokens zum Einstieg · eine Sitzung",
+        "note": "Die Planungswerte beziehen sich auf das Q4_K_M-GGUF im Textbetrieb. Für den Kontext-Cache und die Laufzeitpuffer ist zusätzlicher Speicher nötig. Der Bildprojektor und ein optionales Modell für spekulative Dekodierung sind separate Downloads."
+      },
+      "strengths": "Meta veröffentlichte Muse Glimmer 1.5 am 18. Dezember 2026 für Programmierung, multimodales Schlussfolgern und mehrstufige Arbeit mit Werkzeugen. Das Modell eignet sich als Kandidat für Codeänderungen, Tests und Fragen zu Oberflächen anhand von Screenshots.",
+      "languages": ["Python", "JavaScript", "TypeScript", "Bash"],
+      "useCases": ["Code-Chat", "Refactoring", "Repo-Fragen", "Tests", "Agenten"],
+      "repo": "Die betroffenen Dateien und vorhandenen Tests über einen lokalen Client bereitstellen. Bei Oberflächenfragen kann der Client mit aktiviertem Bildprojektor Screenshots mitgeben. Den Diff und die Testergebnisse prüfen.",
+      "agents": "Lokale Coding-Clients können den llama.cpp-Server über eine OpenAI-kompatible Schnittstelle ansprechen. Mehrstufige Werkzeugaufrufe hängen auch vom Chat-Template und der Anbindung im Client ab.",
+      "tools": ["llama.cpp mit Unterstützung für Muse Glimmer 1.5 (ggml-org-GGUF)", "muse-inference (Meta)"],
+      "toolNote": "Den Startbefehl in einem aktuellen llama.cpp-Build ausführen, der Muse Glimmer 1.5 unterstützt. Er lädt das Q4_K_M-Paket von Hugging Face. Für Bild- und Videoeingaben den eigens für Version 1.5 vorgesehenen Projektor und einen Build ab der in der Modellkarte verlinkten Erweiterung verwenden.",
+      "startLabel": "llama.cpp-Start unter Windows (Q4_K_M, GPU, Text)",
+      "startCommand": "llama-server -hf ggml-org/Muse-Glimmer-1.5-30B-GGUF:Q4_K_M --jinja -c 4096 -ngl 99",
+      "license": {
+        "name": "Apache 2.0",
+        "note": "Meta veröffentlicht die Modellgewichte unter Apache 2.0. Das ggml-org-Paket verwendet dieselbe Lizenz.",
+        "url": "https://huggingface.co/ggml-org/Muse-Glimmer-1.5-30B-GGUF"
+      },
+      "offline": "Nach dem Download ist lokale Inferenz ohne Meta-API möglich. Bei vertraulichem Code müssen auch Editor, Agentenclient und Zusatzwerkzeuge lokal arbeiten.",
+      "verdict": "Kandidat für lokale Codeänderungen, Tests und Arbeit mit Screenshots auf einem Entwicklungsrechner mit ausreichend Speicher.",
+      "limitations": "Der mögliche Kontext hängt von Cache, Eingabeformat und Hardware ab. Die publizierten Herstellerergebnisse gelten für die dort dokumentierten Konfigurationen. Eigene Laufzeit-, Speicher- und Coding-Messungen liegen nicht vor.",
+      "checkedAt": "2026-12-20",
+      "sources": [
+        {"label": "Meta Research / Veröffentlichung, Einsatzgebiete und lokale Laufzeit", "url": "https://research.meta.ai/blog/muse-glimmer-1-5"},
+        {"label": "ggml-org / GGUF-Dateien, Größe und Start mit llama.cpp", "url": "https://huggingface.co/ggml-org/Muse-Glimmer-1.5-30B-GGUF"}
+      ]
+    },
+    {
+      "id": "nvidia-nemotron-labs-cascade-3-30b-a3b",
+      "addedAt": "2026-12-20",
+      "name": "Nemotron-Labs Cascade-3 · 30B-A3B",
+      "provider": "NVIDIA",
+      "profile": "Textmodell für mehrstufige lokale Coding-Aufgaben",
+      "parameters": "Rund 30 Mrd. insgesamt · 3 Mrd. aktiv pro Token · Mixture of Experts",
+      "quantization": "Community-GGUF von Jpluethe in Q4_K_M (gemischte Präzision)",
+      "memory": {
+        "weightsGb": "24,52 GB Download (22,83 GiB) für das Q4_K_M-GGUF",
+        "ram": "32–48 GB System-RAM als Planungswert für kurzen Textkontext",
+        "vram": "32 GB VRAM als Planungswert für vollständigen GPU-Betrieb bei kurzem Textkontext",
+        "context": "4.096 Tokens zum Einstieg · eine Sitzung",
+        "note": "Zu den Gewichten kommen Cache und Laufzeitpuffer. Der Anbieter des GGUF-Pakets testete den CPU-Betrieb auf einem Snapdragon-Laptop unter ARM64-Linux. Die angegebenen RAM- und VRAM-Werte sind Planungswerte."
+      },
+      "strengths": "NVIDIA veröffentlichte Cascade-3 am 18. Dezember 2026. Das Nachtraining ist auf Programmierung und mehrstufige Werkzeugaufgaben ausgerichtet. In der Modellkarte dokumentiert NVIDIA Auswertungen für Repository-Aufgaben und Arbeiten in einer Kommandozeile.",
+      "languages": ["Python", "JavaScript", "TypeScript", "Bash"],
+      "useCases": ["Code-Chat", "Refactoring", "Repo-Fragen", "Tests", "Agenten"],
+      "repo": "Betroffene Dateien und Tests über einen lokalen Coding-Client bereitstellen. Mit einer klar umrissenen Änderung beginnen und den Diff prüfen.",
+      "agents": "Der Paketautor dokumentiert für die automatische Werkzeugauswahl einen Start mit aktiviertem Denkmodus. Der lokale Client muss Werkzeugaufrufe und das Chat-Template unterstützen.",
+      "tools": ["llama.cpp mit Nemotron H MoE (Q4_K_M-GGUF von Jpluethe)", "vLLM (Originalgewichte)"],
+      "toolNote": "Einen aktuellen llama.cpp-Build mit Unterstützung für nemotron_h_moe verwenden. Der Windows-Startbefehl lädt das Q4_K_M-GGUF und setzt einen kleinen Kontext. Die Paketkarte dokumentiert zusätzlich den CPU-Start und die geprüfte Runtime-Version.",
+      "startLabel": "llama.cpp-Start unter Windows (Q4_K_M, GPU, Text)",
+      "startCommand": "llama-server -hf Jpluethe/Nemotron-Labs-Cascade-3-30B-A3B-GGUF --hf-file cascade-3-Q4_K_M.gguf --jinja -c 4096 -ngl 99",
+      "license": {
+        "name": "OpenMDW 1.1",
+        "note": "Für die NVIDIA-Modellgewichte gilt die OpenMDW License Agreement 1.1.",
+        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B#license"
+      },
+      "offline": "Nach dem Download ist lokale Textinferenz möglich. Bei vertraulichem Code müssen auch Client und Werkzeuge lokal arbeiten.",
+      "verdict": "Kandidat für Codefragen, Tests und beaufsichtigte Repository-Aufgaben auf einem Entwicklungsrechner mit ausreichend Speicher.",
+      "limitations": "Die NVIDIA-Vergleichswerte gelten für die veröffentlichten Evaluierungsbedingungen. Das Community-GGUF wurde auf ARM64-Linux erprobt. Eigene Laufzeit-, Speicher- und Coding-Messungen liegen nicht vor.",
+      "checkedAt": "2026-12-20",
+      "sources": [
+        {"label": "NVIDIA / Modellkarte, Coding-Evaluierung und Lizenz", "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B"},
+        {"label": "Jpluethe / GGUF, Dateigröße und Start mit llama.cpp", "url": "https://huggingface.co/Jpluethe/Nemotron-Labs-Cascade-3-30B-A3B-GGUF"}
+      ]
+    },
+    {
+      "id": "locai-nemotron-35-59gb",
+      "addedAt": "2026-12-20",
+      "name": "Locai-Nemotron 3.5 · 59 GB",
+      "provider": "Locai Labs",
+      "profile": "Komprimiertes Coding- und Bildmodell für Workstations mit großem NVIDIA-Grafikspeicher",
+      "parameters": "93 Mrd. insgesamt · 12 Mrd. aktiv pro Token · komprimierte Variante von NVIDIA Nemotron 3.5 Super VL",
+      "quantization": "NVFP4-Originalpaket im Safetensors-Format",
+      "memory": {
+        "weightsGb": "58,7 GB Download für die NVFP4-Gewichte laut Locai Labs",
+        "ram": "Zusätzlichen System-RAM für Betriebssystem, Server und Modellstart einplanen",
+        "vram": "Locai Labs dokumentiert den Betrieb auf einer NVIDIA RTX PRO 6000 mit 96 GB VRAM",
+        "context": "8.192 Tokens im Startbefehl · eine Sitzung",
+        "note": "Die Downloadgröße beschreibt die Gewichte. Cache, Laufzeitpuffer und Medienverarbeitung erhöhen den Speicherbedarf. Die genannte GPU entspricht dem Aufbau von Locai Labs."
+      },
+      "strengths": "Locai Labs veröffentlichte die Variante am 18. Dezember 2026. Das Team verkleinerte das Ausgangsmodell von 120 auf 93 Milliarden Parameter, indem es einen Teil der Experten entfernte. Die Modellkarte beschreibt Auswertungen zu Coding, Agentenaufgaben und Bildverständnis.",
+      "languages": ["Python", "JavaScript", "TypeScript", "Bash"],
+      "useCases": ["Code-Chat", "Refactoring", "Repo-Fragen", "Tests", "Agenten"],
+      "repo": "Betroffene Dateien und Tests an den lokal laufenden Client übergeben. Vorgeschlagene Änderungen am Diff und am Testergebnis prüfen.",
+      "agents": "Die Modellkarte dokumentiert für den Einsatz mit Werkzeugen besondere Parser-Optionen für vLLM. Der Startbefehl öffnet zunächst einen lokalen Endpunkt mit begrenztem Kontext.",
+      "tools": ["vLLM mit CUDA (Locai Labs testete v0.32.0)", "Locai OS auf Locai 1"],
+      "toolNote": "Den vLLM-Befehl unter Linux ausführen. Für Windows beschreibt vLLM den Betrieb mit CUDA unter WSL2. Die Modellkarte dokumentiert die getestete Konfiguration mit vLLM 0.32.0 und zusätzliche Optionen für Medien und Werkzeugaufrufe. Mit --trust-remote-code führt vLLM Python-Code aus dem Modellrepository aus.",
+      "startLabel": "vLLM-Start unter Linux oder WSL2 (NVFP4, CUDA)",
+      "startCommand": "vllm serve locailabs/Locai-Nemotron-3.5-59GB --trust-remote-code --tensor-parallel-size 1 --max-model-len 8192 --max-num-seqs 1 --host 127.0.0.1",
+      "license": {
+        "name": "OpenMDW 1.1",
+        "note": "Locai Labs veröffentlicht die komprimierten Modellgewichte unter OpenMDW 1.1.",
+        "url": "https://huggingface.co/locailabs/Locai-Nemotron-3.5-59GB"
+      },
+      "offline": "Nach dem Download von Gewichten, Modellcode und Laufzeit ist lokale Inferenz möglich. Bei vertraulichem Code müssen auch Client und Zusatzwerkzeuge lokal arbeiten.",
+      "verdict": "Für große Workstations mit einer kompatiblen NVIDIA-GPU und eingerichtetem vLLM. Locai dokumentiert das NVFP4-Paket für 96 GB VRAM.",
+      "limitations": "Locai Labs meldet Einbußen beim Abruf von Fakten aus dem Modellgedächtnis. Der Hersteller dokumentiert seinen eigenen Aufbau. Eigene Laufzeit-, Speicher- und Coding-Messungen liegen nicht vor.",
+      "checkedAt": "2026-12-20",
+      "sources": [
+        {"label": "Locai Labs / Veröffentlichung und getesteter Hardwareaufbau", "url": "https://locailabs.com/news/locai-labs-compresses-nvidia-nemotron-3-5-super-vl"},
+        {"label": "Locai Labs / NVFP4-Gewichte, Lizenz und vLLM-Konfiguration", "url": "https://huggingface.co/locailabs/Locai-Nemotron-3.5-59GB"},
+        {"label": "vLLM / Installation für NVIDIA und Windows mit WSL", "url": "https://docs.vllm.ai/en/stable/getting_started/installation/gpu/"}
       ]
     }
   ]

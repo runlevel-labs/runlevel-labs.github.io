@@ -2091,6 +2091,17 @@ window.GinaChronikData = [
     "featured": true
   },
   {
+    "id": "ftc-google-gemini-childrens-privacy-proposed-settlement-2026",
+    "date": "2026-12-16",
+    "title": "US-FTC legt Milliardenvergleich zum Kinderdatenschutz bei Gemini vor",
+    "category": "Gesellschaft und Regulierung",
+    "summary": "Die US-Handelsaufsicht FTC reicht einen Vergleichsvorschlag ein, der eine Zahlung von einer Milliarde US-Dollar durch Google vorsieht. Die Behörde wirft Google vor, Gemini für Kinder unter 13 Jahren standardmäßig aktiviert zu haben, ohne die Eltern ausreichend zu informieren oder ihre Zustimmung einzuholen. Der Vergleichsvorschlag sieht auch eine Variante der Google-Suche ohne KI-Chatbot für Kinder vor. Der Vorschlag wird mit gerichtlicher Genehmigung verbindlich.",
+    "sourceName": "US Federal Trade Commission – Klage und vorgeschlagener Vergleich mit Google",
+    "sourceUrl": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
     "id": "mistral-5-nano-flash-open-weight-preview-2026",
     "date": "2026-12-17",
     "title": "Mistral stellt Mistral 5 Nano und Flash mit offenen Gewichten vor",
@@ -2111,8 +2122,52 @@ window.GinaChronikData = [
     "sourceUrl": "https://thinkingmachines.ai/news/inkling-interaction/",
     "status": "reviewed",
     "featured": true
+  },
+  {
+    "id": "meta-muse-glimmer-1-5-open-weights-2026",
+    "date": "2026-12-18",
+    "title": "Meta veröffentlicht Muse Glimmer 1.5 für lokales Coding",
+    "category": "Modelle",
+    "summary": "Meta veröffentlicht Muse Glimmer 1.5, ein multimodales Modell mit 30 Milliarden Parametern für Programmierung und mehrstufige Aufgaben mit Werkzeugen. Die Modellgewichte stehen unter Apache 2.0 in voller und reduzierter Präzision bereit. Meta stellt außerdem muse-inference als Open-Source-Laufzeit für den lokalen Betrieb bereit.",
+    "sourceName": "Meta Research – Modell, verfügbare Gewichte und lokale Laufzeit",
+    "sourceUrl": "https://research.meta.ai/blog/muse-glimmer-1-5",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "openai-gpt-live-1-2-duplex-video-2026",
+    "date": "2026-12-18",
+    "title": "OpenAI veröffentlicht GPT-Live-1.2 mit Livevideo im Sprachgespräch",
+    "category": "Modelle",
+    "summary": "GPT-Live-1.2 kann während eines laufenden Sprachgesprächs gleichzeitig zuhören, sprechen und Videobilder verarbeiten. OpenAI stellt diese Funktion über die API bereit. In der ChatGPT-App auf iOS und Android sind Livevideo und Bildschirmfreigabe für Plus, Pro, Business und Enterprise verfügbar.",
+    "sourceName": "OpenAI – GPT-Live-1.2, Systemkarte und Verfügbarkeit",
+    "sourceUrl": "https://deploymentsafety.openai.com/gpt-live-1-2",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "google-gemini-helium-2026",
+    "date": "2026-12-18",
+    "title": "Google veröffentlicht Gemini Helium",
+    "category": "Modelle",
+    "summary": "Gemini Helium verarbeitet Text, Bilder, Audio und Video und gibt Text aus. Bis zu 1.048.576 Tokens stehen gemeinsam für Eingabe, interne Denkverarbeitung und Ausgabe zur Verfügung. Google Cloud bietet das Modell verifizierten Unternehmenskunden in ausgewählten Regionen an.",
+    "sourceName": "Google Cloud – Gemini Helium, Kontextfenster und Zugang",
+    "sourceUrl": "https://docs.cloud.google.com/gemini/platform/models/gemini/helium",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "anthropic-next-opus-pretraining-research-safeguards-2026",
+    "date": "2026-12-18",
+    "title": "Anthropic kündigt Beschränkungen für Forschung zum LLM-Vortraining an",
+    "category": "Gesellschaft und Regulierung",
+    "summary": "Anthropic kündigt an, dass das nächste Claude-Opus-Modell Anfragen zur Forschung am Vortraining großer Sprachmodelle blockieren soll. Genannt werden unter anderem Trainingsdaten, Tokenizer, Modellarchitekturen und Optimierungsmethoden. Anthropic beschreibt außerdem Änderungen am Training seiner veröffentlichten Modelle, die deren Fortschritt bei der Forschung und Entwicklung von Sprachmodellen verlangsamen sollen.",
+    "sourceName": "Anthropic – angekündigte Schutzmaßnahmen für KI-Forschung",
+    "sourceUrl": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+    "status": "reviewed",
+    "featured": true
   }
 ];
 window.GinaChronikMeta = {
-  "updatedAt": "2026-12-18"
+  "updatedAt": "2026-12-20"
 };

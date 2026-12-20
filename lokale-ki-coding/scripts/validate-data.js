@@ -64,7 +64,8 @@ function validateData(data) {
       const llamaWindowsCpuStart = /^\.\\build\\bin\\Release\\llama-server\.exe -m [A-Za-z0-9_-][A-Za-z0-9_.-]*\.gguf -ngl 0 -fa 1 -nr -c [1-9][0-9]* -np 1 --host 127\.0\.0\.1$/;
       const edge0Start = /^\.\\build\\windows\\bin\\edge0-infer\.exe serve --model \.\\[A-Za-z0-9][A-Za-z0-9_-]*$/;
       const llamaLocalCudaShardStart = /^llama-server -m [A-Za-z0-9][A-Za-z0-9_.-]*\/[A-Za-z0-9][A-Za-z0-9_.-]*-00001-of-[0-9]{5}\.gguf -ngl [1-9][0-9]* -fa on -c [1-9][0-9]* -np 1 --jinja --host 127\.0\.0\.1 --port [1-9][0-9]{0,4}$/;
-      const supportedStarts = [llamaStart, llamaLocalSwaStart, llamaWindowsCpuStart, llamaLocalCudaShardStart, edge0Start];
+      const vllmStart = /^vllm serve [A-Za-z0-9][A-Za-z0-9_.-]*\/[A-Za-z0-9][A-Za-z0-9_.-]* --trust-remote-code --tensor-parallel-size [1-9][0-9]* --max-model-len [1-9][0-9]* --max-num-seqs [1-9][0-9]* --host 127\.0\.0\.1$/;
+      const supportedStarts = [llamaStart, llamaLocalSwaStart, llamaWindowsCpuStart, llamaLocalCudaShardStart, edge0Start, vllmStart];
       if (model.ollamaCommand !== undefined || typeof model.startCommand !== "string" || !supportedStarts.some(pattern => pattern.test(model.startCommand))) {
         errors.push(label + ": Lokaler Startbefehl ungültig.");
       }
