@@ -540,7 +540,7 @@ Keine Show. Keine Buzzwords. Nur Technik, Klarheit und Dinge, die funktionieren.
     }
 
     const repoGrid = document.getElementById('repo-grid');
-    const repoEndpoint = 'https://api.github.com/users/runlevel-labs/repos?sort=pushed&per_page=9';
+    const repoEndpoint = 'https://api.github.com/users/runlevel-labs/repos?sort=pushed&per_page=100';
 
     const escapeHtml = (value = '') => value
       .replace(/&/g, '&amp;')
@@ -562,7 +562,7 @@ Keine Show. Keine Buzzwords. Nur Technik, Klarheit und Dinge, die funktionieren.
       })
       .then((repos) => {
         const visibleRepos = repos
-          .filter((repo) => !repo.fork)
+          .filter((repo) => !repo.fork && repo.name.toLowerCase() !== 'runlevel-labs.github.io')
           .slice(0, 9);
 
         if (!visibleRepos.length) {
@@ -578,7 +578,9 @@ Keine Show. Keine Buzzwords. Nur Technik, Klarheit und Dinge, die funktionieren.
             'crypto-kurse': 'https://runlevel-labs.github.io/crypto-kurse/',
             schachbrett: 'https://runlevel-labs.github.io/schachbrett'
           };
-          const liveUrl = repo.homepage || liveFallbacks[repo.name.toLowerCase()] || '';
+          const repoName = repo.name.toLowerCase();
+          const repoUrl = repoName === 'runlevel-labs' ? 'https://github.com/runlevel-labs' : repo.html_url;
+          const liveUrl = repo.homepage || liveFallbacks[repoName] || '';
           const homepage = liveUrl ? `<a href="${liveUrl}" target="_blank" rel="noopener noreferrer">Live</a>` : '';
           const pushedDate = new Date(repo.pushed_at).toLocaleDateString('de-DE');
 
@@ -594,7 +596,7 @@ Keine Show. Keine Buzzwords. Nur Technik, Klarheit und Dinge, die funktionieren.
                 <span class="mini-tag">Letzter Push ${pushedDate}</span>
               </div>
               <p class="links">
-                <a href="${repo.html_url}" target="_blank" rel="noopener noreferrer">Repository</a>
+                <a href="${repoUrl}" target="_blank" rel="noopener noreferrer">Repository</a>
                 ${homepage}
               </p>
             </article>`;
