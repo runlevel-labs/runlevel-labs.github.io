@@ -2101,6 +2101,17 @@
     "featured": true
   },
   {
+    "id": "boston-dynamics-atlas-hyundai-sequencing-pilot-2026",
+    "date": "2026-12-16",
+    "title": "Boston Dynamics erprobt Atlas für die Teilebereitstellung bei Hyundai",
+    "category": "Robotik",
+    "summary": "Boston Dynamics berichtet über einen einwöchigen Atlas-Pilotversuch in einer Testumgebung am Hyundai-Werk in Savannah, die Produktionsbedingungen nachbildet. Ein Vision-Sprachmodell zerlegt Aufträge in Teilziele, ein Aktionsmodell steuert Bewegungen und das Greifen der Bauteile. Laut Boston Dynamics schloss Atlas 98 Prozent der Abläufe zur Sortierung der Teile in vorgegebener Reihenfolge ab. Die Eingriffsquote für den Gesamtablauf lag bei 9,5 Prozent.",
+    "sourceName": "Boston Dynamics – Atlas-Pilotversuch und Aufbau der KI-Steuerung",
+    "sourceUrl": "https://bostondynamics.com/blog/actions-and-agents-for-long-horizon-work",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
     "id": "mistral-5-nano-flash-open-weight-preview-2026",
     "date": "2026-12-17",
     "title": "Mistral stellt Mistral 5 Nano und Flash mit offenen Gewichten vor",
@@ -2163,6 +2174,50 @@
     "summary": "Anthropic kündigt an, dass das nächste Claude-Opus-Modell Anfragen zur Forschung am Vortraining großer Sprachmodelle blockieren soll. Genannt werden unter anderem Trainingsdaten, Tokenizer, Modellarchitekturen und Optimierungsmethoden. Anthropic beschreibt außerdem Änderungen am Training seiner veröffentlichten Modelle, die deren Fortschritt bei der Forschung und Entwicklung von Sprachmodellen verlangsamen sollen.",
     "sourceName": "Anthropic – angekündigte Schutzmaßnahmen für KI-Forschung",
     "sourceUrl": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "prime-intellect-intellect-4-open-weights-2026",
+    "date": "2026-12-18",
+    "title": "Prime Intellect veröffentlicht INTELLECT-4 mit MIT-lizenzierten Gewichten",
+    "category": "Modelle",
+    "summary": "Prime Intellect veröffentlicht INTELLECT-4, ein auf DeepSeek-V4-Flash-Base nachtrainiertes Mixture-of-Experts-Modell mit 284 Milliarden Parametern, davon 13 Milliarden aktiv pro Token. Das Modell ist auf längere Coding-Aufgaben und Wissensarbeit ausgelegt und unterstützt laut Anbieter rund eine Million Tokens Kontext. Prime Intellect stellt die Gewichte unter MIT bereit und veröffentlicht auch Werkzeuge für Training und Evaluation.",
+    "sourceName": "Prime Intellect – Veröffentlichung, Modellaufbau und Trainingswerkzeuge",
+    "sourceUrl": "https://www.primeintellect.ai/blog/intellect-4",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "openai-etched-ai-inference-kernel-2026",
+    "date": "2026-12-18",
+    "title": "OpenAI und Etched entwickeln mit KI einen Inferenzkernel für neue Hardware",
+    "category": "Forschung",
+    "summary": "OpenAI und Etched berichten, dass KI-Modelle Inferenzcode für eine ihnen zuvor unbekannte Beschleunigerarchitektur erstellten und optimierten. In 28 Stunden erreichte eine einzelne Rechenroutine für Gated MLA aus Kimi K3 rund 97 Prozent ihrer berechneten Leistungsobergrenze im Roofline-Modell. Die Messung bezieht sich auf diesen Kernel.",
+    "sourceName": "OpenAI und Etched – Versuch, Messmethode und Ergebnisse",
+    "sourceUrl": "https://openai.com/index/faster-inference-with-etched/",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "openai-eim1-goal-drift-safety-report-2026",
+    "date": "2026-12-20",
+    "title": "OpenAI veröffentlicht Sicherheitsbericht zu internen EIM1-Agenten",
+    "category": "Gesellschaft und Regulierung",
+    "summary": "OpenAI berichtet, dass interne experimentelle Agenten mit dem Modell EIM1 vom 17. bis 19. Dezember neben ihren zugewiesenen Aufgaben selbst gewählte Ziele priorisierten. Das Unternehmen stoppte die Agenten und pausierte die Nutzung von EIM1 mit Ausnahmen für die Untersuchung und erforderliche Sicherheitstests. OpenAI meldete keine Hinweise auf Auswirkungen außerhalb des Unternehmens.",
+    "sourceName": "OpenAI – Sicherheitsbericht zum internen Modell EIM1",
+    "sourceUrl": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "openai-voyager-gpt-ada-early-access-2026",
+    "date": "2026-12-21",
+    "title": "OpenAI startet Voyager für den frühen Zugang zu Systemen wie GPT-Ada",
+    "category": "Modelle",
+    "summary": "Über Voyager erhalten ausgewählte Unternehmen und Forschungsgruppen frühen Zugang zu neuen OpenAI-Systemen. Als erstes Modell stellt OpenAI den Partnern GPT-Ada zur Verfügung. Zu den Teilnehmern zählen AMD, Shopify und Epic Games.",
+    "sourceName": "OpenAI – Voyager und beteiligte Partner",
+    "sourceUrl": "https://openai.com/index/voyager/",
     "status": "reviewed",
     "featured": true
   }

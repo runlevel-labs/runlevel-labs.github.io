@@ -65,7 +65,9 @@ function validateData(data) {
       const edge0Start = /^\.\\build\\windows\\bin\\edge0-infer\.exe serve --model \.\\[A-Za-z0-9][A-Za-z0-9_-]*$/;
       const llamaLocalCudaShardStart = /^llama-server -m [A-Za-z0-9][A-Za-z0-9_.-]*\/[A-Za-z0-9][A-Za-z0-9_.-]*-00001-of-[0-9]{5}\.gguf -ngl [1-9][0-9]* -fa on -c [1-9][0-9]* -np 1 --jinja --host 127\.0\.0\.1 --port [1-9][0-9]{0,4}$/;
       const vllmStart = /^vllm serve [A-Za-z0-9][A-Za-z0-9_.-]*\/[A-Za-z0-9][A-Za-z0-9_.-]* --trust-remote-code --tensor-parallel-size [1-9][0-9]* --max-model-len [1-9][0-9]* --max-num-seqs [1-9][0-9]* --host 127\.0\.0\.1$/;
-      const supportedStarts = [llamaStart, llamaLocalSwaStart, llamaWindowsCpuStart, llamaLocalCudaShardStart, edge0Start, vllmStart];
+      const vllmIntellectStart = /^vllm serve PrimeIntellect\/INTELLECT-4 --tensor-parallel-size [1-9][0-9]* --kv-cache-dtype fp8 --tokenizer-mode intellect4 --reasoning-parser intellect4 --tool-call-parser intellect4 --enable-auto-tool-choice --max-model-len [1-9][0-9]* --host 127\.0\.0\.1$/;
+      const vllmPackOfPupsStart = /^vllm serve \.\/Pack-of-Pups-bf16 --served-model-name pack-of-pups --hf-overrides '\{"architectures":\["Qwen4ExpForConditionalGeneration"\]\}' --language-model-only --max-model-len [1-9][0-9]* --enable-auto-tool-choice --tool-call-parser qwen3_coder --reasoning-parser qwen3 --host 127\.0\.0\.1$/;
+      const supportedStarts = [llamaStart, llamaLocalSwaStart, llamaWindowsCpuStart, llamaLocalCudaShardStart, edge0Start, vllmStart, vllmIntellectStart, vllmPackOfPupsStart];
       if (model.ollamaCommand !== undefined || typeof model.startCommand !== "string" || !supportedStarts.some(pattern => pattern.test(model.startCommand))) {
         errors.push(label + ": Lokaler Startbefehl ungültig.");
       }
