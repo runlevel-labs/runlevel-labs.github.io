@@ -540,7 +540,7 @@ Keine Show. Keine Buzzwords. Nur Technik, Klarheit und Dinge, die funktionieren.
     }
 
     const repoGrid = document.getElementById('repo-grid');
-    const repoEndpoint = 'https://api.github.com/users/runlevel-labs/repos?sort=updated&per_page=9';
+    const repoEndpoint = 'https://api.github.com/users/runlevel-labs/repos?sort=pushed&per_page=9';
 
     const escapeHtml = (value = '') => value
       .replace(/&/g, '&amp;')
@@ -580,7 +580,7 @@ Keine Show. Keine Buzzwords. Nur Technik, Klarheit und Dinge, die funktionieren.
           };
           const liveUrl = repo.homepage || liveFallbacks[repo.name.toLowerCase()] || '';
           const homepage = liveUrl ? `<a href="${liveUrl}" target="_blank" rel="noopener noreferrer">Live</a>` : '';
-          const updated = new Date(repo.updated_at).toLocaleDateString('de-DE');
+          const pushedDate = new Date(repo.pushed_at).toLocaleDateString('de-DE');
 
           return `
             <article class="repo-card">
@@ -591,7 +591,7 @@ Keine Show. Keine Buzzwords. Nur Technik, Klarheit und Dinge, die funktionieren.
               <p>${description}</p>
               <div class="repo-meta">
                 <span class="mini-tag">★ ${repo.stargazers_count}</span>
-                <span class="mini-tag">Aktualisiert ${updated}</span>
+                <span class="mini-tag">Letzter Push ${pushedDate}</span>
               </div>
               <p class="links">
                 <a href="${repo.html_url}" target="_blank" rel="noopener noreferrer">Repository</a>
