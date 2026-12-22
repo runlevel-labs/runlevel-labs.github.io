@@ -848,6 +848,16 @@ h3 {
   align-items: stretch;
 }
 
+@media (min-width: 901px) {
+  .project-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.project-grid .card > p:not(.links) + .tag {
+  margin-top: auto;
+}
+
 .stats {
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
 }
