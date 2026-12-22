@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21",
+  "updatedAt": "2026-12-22",
   "models": [
     {
       "id": "qwen25-coder-7b",
@@ -704,7 +704,7 @@
       "repo": "Nur wenige relevante Code-Ausschnitte zuführen. Für umfangreiche Repository-Arbeit ein größeres Coding-Modell aus der Auswahl vorziehen.",
       "agents": "Liquid AI empfiehlt das kleine Modell ausdrücklich nicht für Coding-Agenten oder komplexes mehrstufiges Schlussfolgern. Thinking ist standardmäßig aktiv; allgemeine Werkzeugexperimente benötigen ein passendes Chat-Template und einen kompatiblen Client.",
       "tools": ["Ollama (ab 0.40.13 auch Windows/Linux)", "llama.cpp (LFM3-kompatibler GGUF-Build)"],
-      "toolNote": "Der Befehl wählt das offizielle Q4_K_M-GGUF. Seit Ollama 0.40.13 läuft LFM3 neben Apple Silicon auch unter Windows und Linux. Für direkten GGUF-Betrieb weiterhin einen LFM3-kompatiblen llama.cpp-Build mit passendem Chat-Template verwenden.",
+      "toolNote": "Der Befehl wählt das offizielle Q4_K_M-GGUF. Seit Ollama 0.40.13 läuft LFM3 neben Apple Silicon auch unter Windows und Linux. Für direkten GGUF-Betrieb weiterhin einen LFM3-kompatiblen llama.cpp-Build mit passendem Chat-Template verwenden. Liquid AI veröffentlichte am 21. Dezember einen separaten DFlash2-Drafter für kompatible Laufzeiten und meldet auf der NPU eines Galaxy S26 Ultra 178 statt 40 Token pro Sekunde beim Dekodieren. Dieser Herstellertest nutzt eine eigene Laufzeitkonfiguration. Der gezeigte Ollama-Befehl startet das Grundmodell ohne diesen Drafter.",
       "ollamaCommand": "ollama run hf.co/LiquidAI/LFM3-1.7B-GGUF:Q4_K_M",
       "license": {
         "name": "LFM Open License v1.0",
@@ -714,12 +714,13 @@
       "offline": "Nach dem Download mit kompatibler lokaler Runtime ohne Liquid-Cloud-API nutzbar. IDE-Anbindung und Zusatzwerkzeuge ebenfalls lokal konfigurieren.",
       "verdict": "Ein kleines Experiment für klar begrenzte Code-Fragen, keine Empfehlung für Coding-Agenten. Interessant bei wenig Modellspeicher; Vorschläge lesen und lokal testen.",
       "limitations": "Kleine Modellgröße begrenzt komplexe Aufgaben. Hersteller-Benchmarks sind keine eigenen Praxistests; Quantisierung kann Ergebnisse verändern. Verfügbarkeit und Plattformunterstützung der Runtime vor dem Download prüfen.",
-      "checkedAt": "2026-10-29",
+      "checkedAt": "2026-12-22",
       "sources": [
         { "label": "Offizielle Modellkarte / Einsatzgrenzen", "url": "https://huggingface.co/LiquidAI/LFM3-1.7B" },
         { "label": "Offizielles GGUF / Größen und lokale Nutzung", "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF" },
         { "label": "Ollama 0.40.13 / Windows und Linux", "url": "https://github.com/ollama/ollama/releases/tag/v0.40.13" },
-        { "label": "Ollama-Standardpaket / abweichende Größe", "url": "https://ollama.com/library/lfm3:1.7b" }
+        { "label": "Ollama-Standardpaket / abweichende Größe", "url": "https://ollama.com/library/lfm3:1.7b" },
+        { "label": "Liquid AI / DFlash2-Drafter und Dekodiertest auf Galaxy S26 Ultra", "url": "https://www.liquid.ai/blog/lfm3-dflash2" }
       ]
     },
     {
@@ -2454,7 +2455,7 @@
       "repo": "Die betroffenen Dateien und vorhandenen Tests über einen lokalen Client bereitstellen. Bei Oberflächenfragen kann der Client mit aktiviertem Bildprojektor Screenshots mitgeben. Den Diff und die Testergebnisse prüfen.",
       "agents": "Lokale Coding-Clients können den llama.cpp-Server über eine OpenAI-kompatible Schnittstelle ansprechen. Mehrstufige Werkzeugaufrufe hängen auch vom Chat-Template und der Anbindung im Client ab.",
       "tools": ["llama.cpp mit Unterstützung für Muse Glimmer 1.5 (ggml-org-GGUF)", "muse-inference (Meta)"],
-      "toolNote": "Den Startbefehl in einem aktuellen llama.cpp-Build ausführen, der Muse Glimmer 1.5 unterstützt. Er lädt das Q4_K_M-Paket von Hugging Face. Für Bild- und Videoeingaben den eigens für Version 1.5 vorgesehenen Projektor und einen Build ab der in der Modellkarte verlinkten Erweiterung verwenden.",
+      "toolNote": "Den Startbefehl in einem aktuellen llama.cpp-Build ausführen, der Muse Glimmer 1.5 unterstützt. Er lädt das Q4_K_M-Paket von Hugging Face. Für Bild- und Videoeingaben den eigens für Version 1.5 vorgesehenen Projektor und einen Build ab der in der Modellkarte verlinkten Erweiterung verwenden. Alternativ bietet Meta ein eigenes INT4-GGUF im Format Q4_K an. Laut Dateiliste umfasst die Hauptdatei 15,7 GB, der separate Bildprojektor 1,66 GB und der optionale DFlash-2-Drafter 1,88 GB. Metas Anleitung dokumentiert die passende llama.cpp-Konfiguration.",
       "startLabel": "llama.cpp-Start unter Windows (Q4_K_M, GPU, Text)",
       "startCommand": "llama-server -hf ggml-org/Muse-Glimmer-1.5-30B-GGUF:Q4_K_M --jinja -c 4096 -ngl 99",
       "license": {
@@ -2465,10 +2466,12 @@
       "offline": "Nach dem Download ist lokale Inferenz ohne Meta-API möglich. Bei vertraulichem Code müssen auch Editor, Agentenclient und Zusatzwerkzeuge lokal arbeiten.",
       "verdict": "Kandidat für lokale Codeänderungen, Tests und Arbeit mit Screenshots auf einem Entwicklungsrechner mit ausreichend Speicher.",
       "limitations": "Der mögliche Kontext hängt von Cache, Eingabeformat und Hardware ab. Die publizierten Herstellerergebnisse gelten für die dort dokumentierten Konfigurationen. Eigene Laufzeit-, Speicher- und Coding-Messungen liegen nicht vor.",
-      "checkedAt": "2026-12-20",
+      "checkedAt": "2026-12-22",
       "sources": [
         {"label": "Meta Research / Veröffentlichung, Einsatzgebiete und lokale Laufzeit", "url": "https://research.meta.ai/blog/muse-glimmer-1-5"},
-        {"label": "ggml-org / GGUF-Dateien, Größe und Start mit llama.cpp", "url": "https://huggingface.co/ggml-org/Muse-Glimmer-1.5-30B-GGUF"}
+        {"label": "ggml-org / GGUF-Dateien, Größe und Start mit llama.cpp", "url": "https://huggingface.co/ggml-org/Muse-Glimmer-1.5-30B-GGUF"},
+        { "label": "Meta / Offizielle INT4-GGUF-Dateien und Downloadgrößen", "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF/tree/main" },
+        { "label": "Meta / Anleitung für INT4-GGUF und DFlash-2", "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/main/GETTING_STARTED.md" }
       ]
     },
     {
