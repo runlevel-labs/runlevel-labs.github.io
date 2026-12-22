@@ -2221,8 +2221,30 @@ window.GinaChronikData = [
     "sourceUrl": "https://openai.com/index/voyager/",
     "status": "reviewed",
     "featured": true
+  },
+  {
+    "id": "anthropic-claude-opus-sonnet-5-6-2026",
+    "date": "2026-12-21",
+    "title": "Anthropic veröffentlicht Claude Opus 5.6 und Claude Sonnet 5.6",
+    "category": "Modelle",
+    "summary": "Anthropic führt zwei neue Claude-Modelle für Programmierung, Analyse und visuelle Aufgaben ein. Für Opus 5.6 meldet der Anbieter Fortschritte beim räumlichen Verständnis und bei der Arbeit mit Diagrammen und 3D-Entwürfen. Beide Modelle sind über die Claude-Plattform verfügbar. Sonnet 5.6 wird zum Standard im kostenlosen Claude-Tarif.",
+    "sourceName": "Anthropic – Veröffentlichung, Modellvergleiche und Verfügbarkeit",
+    "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "liquid-ai-lfm3-dflash2-2026",
+    "date": "2026-12-21",
+    "title": "Liquid AI veröffentlicht DFlash2-Entwurfsmodelle für LFM3",
+    "category": "Modelle",
+    "summary": "Die zusätzlichen DFlash2-Modelle schlagen mehrere mögliche Tokenfolgen vor, die LFM3-1.7B oder LFM3-VL-2B parallel prüft. In einem Test von Liquid AI auf der NPU eines Galaxy S26 Ultra stieg der Dekodierdurchsatz des 4-Bit-Textmodells LFM3-1.7B mit den empfohlenen Sampling-Einstellungen von 40 auf 178 Token pro Sekunde.",
+    "sourceName": "Liquid AI – DFlash2-Modelle, Messmethode und Ergebnisse auf Mobilgeräten",
+    "sourceUrl": "https://www.liquid.ai/blog/lfm3-dflash2",
+    "status": "reviewed",
+    "featured": true
   }
 ];
 window.GinaChronikMeta = {
-  "updatedAt": "2026-12-21"
+  "updatedAt": "2026-12-22"
 };
