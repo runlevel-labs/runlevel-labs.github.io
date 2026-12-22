@@ -1465,6 +1465,34 @@ body.legal::before {
   margin-bottom: 0.8rem;
 }
 
+.media-row-featured .featured-card:hover {
+  transform: none;
+}
+
+.media-row-featured .featured-card .subtitle {
+  margin-top: -0.15rem;
+}
+
+.media-row-featured :is(.soundtrack-cover, .soundtrack-video) {
+  display: block;
+  aspect-ratio: 8 / 5;
+  margin-top: 0.8rem;
+}
+
+@media (min-width: 721px) {
+  .media-row-featured {
+    row-gap: 0;
+  }
+
+  .media-row-featured .featured-card {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    height: auto;
+    min-height: 0;
+  }
+}
+
 audio {
   width: 100%;
 }
