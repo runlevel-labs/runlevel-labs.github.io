@@ -2243,8 +2243,74 @@ window.GinaChronikData = [
     "sourceUrl": "https://www.liquid.ai/blog/lfm3-dflash2",
     "status": "reviewed",
     "featured": true
+  },
+  {
+    "id": "mistral-voxtral-3-1-preview-2026",
+    "date": "2026-12-21",
+    "title": "Mistral öffnet die Vorschau von Voxtral 3.1",
+    "category": "Modelle",
+    "summary": "Mistral stellt vier Audiomodelle als öffentliche Vorschau über seine API und AI Studio bereit. Zwei Modelle transkribieren Aufnahmen und unterscheiden dabei Sprecher. Ein drittes verarbeitet Sprache als Live-Stream. Das vierte erzeugt Sprache in 39 Sprachen und unterstützt Pausen und steuerbare Ausdrucksstärke.",
+    "sourceName": "Mistral AI – Veröffentlichungsnotiz zu Voxtral 3.1",
+    "sourceUrl": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "moonshot-kimi-k32-flash-2026",
+    "date": "2026-12-22",
+    "title": "Moonshot AI führt Kimi K3.2 Flash ein",
+    "category": "Modelle",
+    "summary": "Moonshot AI stellt sein erstes Flash-Modell in Kimi.com, der Kimi-App, Kimi Work und Kimi Code bereit. Das auf Geschwindigkeit und Kosten ausgelegte Modell verarbeitet Bilder und Videos direkt und unterstützt einen Kontext von bis zu einer Million Tokens. Den Zugang zur allgemeinen API und offene Modellgewichte kündigt Moonshot zum Start für später an.",
+    "sourceName": "Moonshot AI – Modellvorstellung und Verfügbarkeit bei Kimi",
+    "sourceUrl": "https://www.kimi.com/en/blog/kimi-k3-2-flash",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "hugging-face-local-llm-leaderboard-2026",
+    "date": "2026-12-22",
+    "title": "Hugging Face stellt das Local LLM Leaderboard vor",
+    "category": "Werkzeuge",
+    "summary": "Das OpenEvals-Projekt vergleicht konkrete Quantisierungen und Feinabstimmungen für lokal ausführbare Sprachmodelle. Der Vorschauindex gewichtet DeepSWE für Programmieraufgaben und Terminal-Bench 2.1 für Kommandozeilenaufgaben gleich. Die Auswertung weist Laufzeit, Speicherbedarf und Testkonfiguration aus und führt API-Läufe als Referenz.",
+    "sourceName": "Hugging Face OpenEvals – Local LLM Leaderboard und Testmethodik",
+    "sourceUrl": "https://openevals-local-llm-leaderboard.static.hf.space/index.html",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "nvidia-nemotron-labs-dory-2-0-2026",
+    "date": "2026-12-22",
+    "title": "NVIDIA veröffentlicht Nemotron-Labs Dory 2.0 4B",
+    "category": "Modelle",
+    "summary": "Dory 2.0 durchläuft pro Token einen gemeinsamen Schichtblock bis zu viermal. Dadurch lässt sich der Rechenaufwand bei der Inferenz variieren, während die Zahl der Modellparameter gleich bleibt. NVIDIA veröffentlicht Gewichte in BF16, NVFP4 und GGUF. Im Herstellertest mit BF16 steigt der Wert für SWE-bench Verified von 47,1 bei einem Durchlauf auf 65,5 bei vier Durchläufen.",
+    "sourceName": "NVIDIA Research – Architektur, Gewichte und Auswertung von Dory 2.0",
+    "sourceUrl": "https://research.nvidia.com/labs/nemotron/dory2.0/",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "zai-glm-5-4-weights-2026",
+    "date": "2026-12-23",
+    "title": "Z.ai veröffentlicht die Gewichte von GLM-5.4",
+    "category": "Open Source",
+    "summary": "Nach der Modellvorstellung im November stellt Z.ai GLM-5.4 zum Download bereit. Der Anbieter veröffentlicht ein MXFP8-Paket und eine BF16-Fassung unter der GLM-5.4-Lizenz. Damit wird der Betrieb des Loop-Transformer-Modells auf eigener Serverhardware möglich.",
+    "sourceName": "Z.ai – Modellkarte, Download und Lizenz von GLM-5.4",
+    "sourceUrl": "https://huggingface.co/zai-org/GLM-5.4",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "tencent-hy4-1-flash-open-weights-2026",
+    "date": "2026-12-24",
+    "title": "Tencent veröffentlicht Hy4.1 Flash mit offenen Gewichten",
+    "category": "Modelle",
+    "summary": "Tencent veröffentlicht BF16- und INT4-Gewichte für Hy4.1 Flash. Das Modell verarbeitet Text und Bilder, gibt Text aus und unterstützt bis zu 1.048.576 Kontexttokens. Es hat rund 220 Milliarden Parameter, von denen pro Token rund 12 Milliarden aktiv sind. Tencent nennt unter anderem Frontend-Entwicklung und die Bedienung von Desktop-Anwendungen als Schwerpunkte.",
+    "sourceName": "Tencent Hunyuan – Modellkarte, Architektur und Gewichte von Hy4.1 Flash",
+    "sourceUrl": "https://huggingface.co/tencent/Hy4.1-flash",
+    "status": "reviewed",
+    "featured": true
   }
 ];
 window.GinaChronikMeta = {
-  "updatedAt": "2026-12-22"
+  "updatedAt": "2026-12-24"
 };

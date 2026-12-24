@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-24",
   "models": [
     {
       "id": "qwen25-coder-7b",
@@ -2465,13 +2465,14 @@
       },
       "offline": "Nach dem Download ist lokale Inferenz ohne Meta-API möglich. Bei vertraulichem Code müssen auch Editor, Agentenclient und Zusatzwerkzeuge lokal arbeiten.",
       "verdict": "Kandidat für lokale Codeänderungen, Tests und Arbeit mit Screenshots auf einem Entwicklungsrechner mit ausreichend Speicher.",
-      "limitations": "Der mögliche Kontext hängt von Cache, Eingabeformat und Hardware ab. Die publizierten Herstellerergebnisse gelten für die dort dokumentierten Konfigurationen. Eigene Laufzeit-, Speicher- und Coding-Messungen liegen nicht vor.",
-      "checkedAt": "2026-12-22",
+      "limitations": "Der mögliche Kontext hängt von Cache, Eingabeformat und Hardware ab. Die publizierten Herstellerergebnisse gelten für die dort dokumentierten Konfigurationen. Eigene Laufzeit-, Speicher- und Coding-Messungen liegen nicht vor. Das Local LLM Leaderboard von Hugging Face vergleicht Unsloths Q8_0, UD-Q4_K_XL und NVFP4 mit DeepSWE und Terminal-Bench 2.1. Die Werte hängen von Quantisierung, Laufzeit und Testaufbau ab.",
+      "checkedAt": "2026-12-23",
       "sources": [
         {"label": "Meta Research / Veröffentlichung, Einsatzgebiete und lokale Laufzeit", "url": "https://research.meta.ai/blog/muse-glimmer-1-5"},
         {"label": "ggml-org / GGUF-Dateien, Größe und Start mit llama.cpp", "url": "https://huggingface.co/ggml-org/Muse-Glimmer-1.5-30B-GGUF"},
         { "label": "Meta / Offizielle INT4-GGUF-Dateien und Downloadgrößen", "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF/tree/main" },
-        { "label": "Meta / Anleitung für INT4-GGUF und DFlash-2", "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/main/GETTING_STARTED.md" }
+        { "label": "Meta / Anleitung für INT4-GGUF und DFlash-2", "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/main/GETTING_STARTED.md" },
+        {"label":"Hugging Face OpenEvals / Coding-Tests für Glimmer-Quantisierungen","url":"https://openevals-local-llm-leaderboard.static.hf.space/index.html"}
       ]
     },
     {
@@ -2627,6 +2628,120 @@
         {"label": "Loyal / Modellkarte, Coding-Test und vLLM-Start", "url": "https://huggingface.co/LoyalAI/Pack-of-Pups"},
         {"label": "Loyal / Öffentliche Vorstellung vom 19. Dezember", "url": "https://x.com/loyal/status/2134081105573929096"},
         {"label": "Loyal / Paketdateien und Entpacker", "url": "https://huggingface.co/LoyalAI/Pack-of-Pups/tree/main"}
+      ]
+    },
+    {
+      "id": "loyal-puli-30b",
+      "addedAt": "2026-12-23",
+      "name": "Loyal Puli 30B",
+      "provider": "Loyal AI",
+      "profile": "Kompaktes Textmodell für lokale Assistenz und kleine Python-Aufgaben",
+      "parameters": "27,85 Mrd. · auf Basis von Muse Glimmer 1.5 30B · nur Text",
+      "quantization": "Ternäres Herstellerpaket glimmer-ternary-v2 mit gemischter Präzision",
+      "memory": {
+        "weightsGb": "6,9 GB Download für das gepackte Modell",
+        "ram": "Loyal meldet 10 GB Spitzenspeicher in einem kurzen Lauf auf dem Apple M5 Max",
+        "vram": "CUDA-Einzelkarte möglich. Ein Mindestwert ist in der Modellkarte nicht ausgewiesen.",
+        "context": "Bis zu 131.072 Tokens laut Modellkarte · Textbetrieb",
+        "note": "Der Speicherwert stammt aus einem Herstellerlauf auf einem M5 Max mit einer 300-Token-Antwort. Kontext, Laufzeit und optionale Entwurfsgewichte können den tatsächlichen Bedarf erhöhen. Die vLLM-Variante benötigt zusätzlich rund 56 GB Plattenplatz für die entpackten Gewichte."
+      },
+      "strengths": "Loyal veröffentlichte Puli am 22. Dezember 2026 mit Werkzeugaufrufen und wählbarer Denktiefe. Die Modellkarte dokumentiert Python-Aufgaben in HumanEval+ und MBPP+ sowie separate Tests für Werkzeugaufrufe.",
+      "languages": [
+        "Python"
+      ],
+      "useCases": [
+        "Code-Chat",
+        "Tests"
+      ],
+      "repo": "Für kurze Codefragen und Testentwürfe wenige relevante Python-Ausschnitte übergeben und die Ergebnisse mit den vorhandenen Tests prüfen.",
+      "agents": "Werkzeugaufrufe verwenden das Modell-Chat-Template. Der mitgelieferte MLX-Start dient dem lokalen Ausprobieren per Kommandozeile.",
+      "tools": [
+        "Apple Silicon mit MLX (gepackt)",
+        "Loyal-Runner für CUDA (gepackt)",
+        "vLLM (entpackte 16-Bit-Gewichte)"
+      ],
+      "toolNote": "Im Arbeitsordner mit „hf download LoyalAI/Loyal-Puli-30B --local-dir Puli“ herunterladen. Auf Apple Silicon zuerst mlx-lm installieren und dann den gezeigten Befehl aus demselben Arbeitsordner ausführen. Die Modellkarte dokumentiert den separaten CUDA-Runner und den Entpacker für vLLM.",
+      "startLabel": "MLX-Start auf Apple Silicon (gepackt, Text)",
+      "startCommand": "python Puli/puli_mlx.py 'Explain a Python list comprehension.'",
+      "license": {
+        "name": "No Anthropic License v1.0",
+        "note": "Für Loyals Änderungen an den Gewichten gelten laut Modellkarte Vorgaben zur Namensnennung und Einschränkungen bei der Integration mit Anthropic-Produkten.",
+        "url": "https://huggingface.co/LoyalAI/Loyal-Puli-30B/blob/main/LICENSE-NAL.txt"
+      },
+      "offline": "Nach dem Download von Modell und Abhängigkeiten ist lokale Inferenz mit einem der Loyal-Runner möglich.",
+      "verdict": "Kandidat für kleine lokale Python-Fragen auf Apple Silicon oder einer kompatiblen CUDA-GPU.",
+      "limitations": "Erster veröffentlichter Checkpoint. In den Herstellervergleichen liegt Puli bei HumanEval+ und MBPP+ hinter Muse Glimmer 1.5 in 16 Bit. Loyal stellt derzeit kein GGUF bereit. Eigene Laufzeit-, Speicher- und Coding-Messungen liegen nicht vor.",
+      "checkedAt": "2026-12-23",
+      "sources": [
+        {
+          "label": "Loyal AI / Vorstellung vom 22. Dezember",
+          "url": "https://loyal.ai/puli"
+        },
+        {
+          "label": "Loyal AI / Modellkarte, Coding-Tests und lokale Startbefehle",
+          "url": "https://huggingface.co/LoyalAI/Loyal-Puli-30B"
+        },
+        {
+          "label": "Loyal AI / Paketdateien und Runner",
+          "url": "https://huggingface.co/LoyalAI/Loyal-Puli-30B/tree/main"
+        }
+      ]
+    },
+    {
+      "id": "nvidia-nemotron-labs-dory-2-0-4b",
+      "addedAt": "2026-12-24",
+      "name": "Nemotron-Labs Dory 2.0 · 4B",
+      "provider": "NVIDIA",
+      "profile": "Englisches Textmodell für Codefragen und Terminal-Aufgaben mit einstellbarer Rechentiefe",
+      "parameters": "4 Mrd. · hybrides Sprachmodell mit einem wiederholt genutzten Schichtblock",
+      "quantization": "Offizielles GGUF in BF16 · NVFP4 als separates Paket",
+      "memory": {
+        "weightsGb": "8,24 GB Download für das offizielle BF16-GGUF",
+        "ram": "Auf Apple Silicon gemeinsamen Speicher für Gewichte, Kontext und Laufzeitpuffer einplanen",
+        "vram": "Bei vollständiger GPU-Ausführung Platz über die Größe der Gewichte hinaus einplanen",
+        "context": "4.096 Tokens und zwei Schichtdurchläufe im gezeigten Start · Textbetrieb",
+        "note": "Der KV-Cache wächst bei separatem Cache je Durchlauf. NVIDIA dokumentiert auch einen Modus mit gemeinsamem Cache pro wiederholter Aufmerksamkeitsschicht. Das Kontextlimit von 256K aus der Modellkarte ist keine Angabe zum praktisch verfügbaren Kontext."
+      },
+      "strengths": "NVIDIA veröffentlicht Tests zu Code, wissenschaftlicher Programmierung und Kommandozeilenaufgaben. In SWE-bench Verified meldet das Unternehmen für den BF16-Checkpoint 47,1 bei einem Durchlauf, 61,5 bei zwei und 65,5 bei vier Durchläufen.",
+      "languages": [
+        "Python"
+      ],
+      "useCases": [
+        "Code-Chat",
+        "Repo-Fragen",
+        "Tests"
+      ],
+      "repo": "Mit einer klar umrissenen Codefrage oder einer kleinen Testaufgabe beginnen. Die erzeugten Änderungen mit den vorhandenen Projekttests prüfen.",
+      "agents": "Der lokale Server stellt eine OpenAI-kompatible Schnittstelle bereit. Die Modellkarte dokumentiert Terminal-Aufgaben. Die Eignung für eigene Arbeitsabläufe hängt auch von Client, Werkzeugen und Testaufbau ab.",
+      "tools": [
+        "NVIDIAs dokumentierter llama.cpp-Zweig für Dory 2.0",
+        "vLLM-Build mit Dory-2.0-Unterstützung"
+      ],
+      "toolNote": "Den in der NVIDIA-Modellkarte angegebenen llama.cpp-Zweig nemotron-academia auf Apple Silicon bauen und das BF16-GGUF in den Ordner llama.cpp-dory legen. Den Befehl dort ausführen. Für Linux mit CUDA dokumentiert NVIDIA einen separaten Build und Startbefehl.",
+      "startLabel": "llama.cpp auf Apple Silicon (BF16-GGUF, zwei Durchläufe)",
+      "startCommand": "./build/bin/llama-server -m ./NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16.gguf --alias dory --host 127.0.0.1 --port 8080 -ngl 999 --ctx-size 4096 --parallel 1 --batch-size 512 --ubatch-size 512 --cache-type-k f16 --cache-type-v f16 --flash-attn on --no-context-shift --jinja --reasoning on --temp 1.0 --top-p 0.95 --top-k 0 --min-p 0 --repeat-penalty 1 --override-kv \"dory2.num_loops=int:2,dory2.recurrent_kv_cache_mode=str:per_loop\"",
+      "license": {
+        "name": "OpenMDW 1.1",
+        "note": "Die Modellkarte führt das OpenMDW License Agreement 1.1 für das GGUF an.",
+        "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF#licenseterms-of-use"
+      },
+      "offline": "Nach Einrichtung der kompatiblen Laufzeit und Download des GGUF läuft der Server lokal. Der gezeigte Start bindet ihn an die Loopback-Adresse.",
+      "verdict": "Ein kleines Modell zum Ausprobieren von Codefragen und Testentwürfen mit gemeinsam genutzten Schichten und einstellbarem Rechenbudget.",
+      "limitations": "Die Modellkarte nennt Englisch als unterstützte Sprache. Mehr Durchläufe erhöhen den Rechenaufwand pro Token. NVIDIA gibt für jede Benchmark-Konfiguration einen Lauf an. Eigene Inferenz- und Coding-Tests liegen nicht vor.",
+      "checkedAt": "2026-12-24",
+      "sources": [
+        {
+          "label": "NVIDIA Research / Veröffentlichung, Architektur und Coding-Tests",
+          "url": "https://research.nvidia.com/labs/nemotron/dory2.0/"
+        },
+        {
+          "label": "NVIDIA / GGUF-Modellkarte und lokale Startanleitung",
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF"
+        },
+        {
+          "label": "NVIDIA / Dateiliste und GGUF-Größe",
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF/tree/main"
+        }
       ]
     }
   ]

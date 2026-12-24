@@ -67,8 +67,10 @@ function validateData(data) {
       const vllmStart = /^vllm serve [A-Za-z0-9][A-Za-z0-9_.-]*\/[A-Za-z0-9][A-Za-z0-9_.-]* --trust-remote-code --tensor-parallel-size [1-9][0-9]* --max-model-len [1-9][0-9]* --max-num-seqs [1-9][0-9]* --host 127\.0\.0\.1$/;
       const vllmIntellectStart = /^vllm serve PrimeIntellect\/INTELLECT-4 --tensor-parallel-size [1-9][0-9]* --kv-cache-dtype fp8 --tokenizer-mode intellect4 --reasoning-parser intellect4 --tool-call-parser intellect4 --enable-auto-tool-choice --max-model-len [1-9][0-9]* --host 127\.0\.0\.1$/;
       const vllmPackOfPupsStart = /^vllm serve \.\/Pack-of-Pups-bf16 --served-model-name pack-of-pups --hf-overrides '\{"architectures":\["Qwen4ExpForConditionalGeneration"\]\}' --language-model-only --max-model-len [1-9][0-9]* --enable-auto-tool-choice --tool-call-parser qwen3_coder --reasoning-parser qwen3 --host 127\.0\.0\.1$/;
-      const supportedStarts = [llamaStart, llamaLocalSwaStart, llamaWindowsCpuStart, llamaLocalCudaShardStart, edge0Start, vllmStart, vllmIntellectStart, vllmPackOfPupsStart];
-      if (model.ollamaCommand !== undefined || typeof model.startCommand !== "string" || !supportedStarts.some(pattern => pattern.test(model.startCommand))) {
+      const puliMlxStart = /^python Puli\/puli_mlx\.py '[^'\r\n]+'$/;
+      const doryLlamaStart = "./build/bin/llama-server -m ./NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16.gguf --alias dory --host 127.0.0.1 --port 8080 -ngl 999 --ctx-size 4096 --parallel 1 --batch-size 512 --ubatch-size 512 --cache-type-k f16 --cache-type-v f16 --flash-attn on --no-context-shift --jinja --reasoning on --temp 1.0 --top-p 0.95 --top-k 0 --min-p 0 --repeat-penalty 1 --override-kv \"dory2.num_loops=int:2,dory2.recurrent_kv_cache_mode=str:per_loop\"";
+      const supportedStarts = [puliMlxStart, llamaStart, llamaLocalSwaStart, llamaWindowsCpuStart, llamaLocalCudaShardStart, edge0Start, vllmStart, vllmIntellectStart, vllmPackOfPupsStart];
+      if (model.ollamaCommand !== undefined || typeof model.startCommand !== "string" || !(model.startCommand === doryLlamaStart || supportedStarts.some(pattern => pattern.test(model.startCommand)))) {
         errors.push(label + ": Lokaler Startbefehl ungültig.");
       }
     } else if (typeof model.ollamaCommand !== "string" || !/^ollama run (?:(?:[a-z0-9][A-Za-z0-9_.-]*\/)?[a-z0-9][A-Za-z0-9_.:-]*|hf\.co\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+:[A-Za-z0-9_.-]+)$/.test(model.ollamaCommand) || model.ollamaCommand.includes("cloud")) errors.push(label + ": Lokaler Ollama-Befehl ungültig.");
