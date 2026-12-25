@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-25",
   "models": [
     {
       "id": "qwen25-coder-7b",
@@ -2741,6 +2741,59 @@
         {
           "label": "NVIDIA / Dateiliste und GGUF-Größe",
           "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF/tree/main"
+        }
+      ]
+    },
+    {
+      "id": "zyr3-pyrax-2-5",
+      "addedAt": "2026-12-25",
+      "name": "PYRAX 2.5 · 4B",
+      "provider": "ZYR3",
+      "profile": "Kleines Coding-Modell für Python-Funktionen, Fehleranalyse und Testentwürfe",
+      "parameters": "Rund 4 Mrd. · auf Basis von Qwen3-4B-Instruct-2507",
+      "quantization": "Community-GGUF in Q4_K_M · Originalgewichte in FP16",
+      "memory": {
+        "weightsGb": "Rund 2,6 GB für das Q4_K_M-GGUF laut Paketkarte",
+        "ram": "Im CPU-Betrieb zusätzlich Speicher für Kontext und Laufzeitpuffer einplanen",
+        "vram": "Der Startbefehl lädt das Modell auf der CPU",
+        "context": "4.096 Tokens im Startbefehl · eine Sitzung",
+        "note": "Der Paketwert beschreibt die Dateigröße. Projektdateien, Kontext und Laufzeitpuffer erhöhen den Speicherbedarf."
+      },
+      "strengths": "ZYR3 berichtet bei einem eigenen Test mit kleinen Python-Projekten von 21 gelösten Fehlern in 36 Aufgaben gegenüber 17 beim Basismodell. Die Modellkarte nennt zusätzlich Ergebnisse für HumanEvalFix und MBPP.",
+      "languages": [
+        "Python"
+      ],
+      "useCases": [
+        "Code-Chat",
+        "Repo-Fragen",
+        "Tests"
+      ],
+      "repo": "Die betroffenen Dateien und die Ausgabe des fehlschlagenden Tests gemeinsam als Kontext übergeben. Erzeugte Änderungen mit den vorhandenen Projekttests prüfen.",
+      "agents": "Der lokale llama.cpp-Server lässt sich über einen passenden Client ansprechen. Die verlinkten Coding-Tests beziehen sich auf abgegrenzte Aufgaben.",
+      "tools": [
+        "llama.cpp mit Qwen3-Unterstützung",
+        "Transformers mit den FP16-Originalgewichten"
+      ],
+      "toolNote": "Den Startbefehl in einem aktuellen llama.cpp-Build ausführen. Er lädt die Q4_K_M-Variante aus dem Community-Paket und nutzt die CPU.",
+      "startLabel": "llama.cpp-Start (Q4_K_M, CPU, Text)",
+      "startCommand": "llama-server -hf mradermacher/PYRAX-2.5-GGUF:Q4_K_M --jinja -c 4096 -ngl 0",
+      "license": {
+        "name": "Apache 2.0",
+        "note": "Die Originalgewichte und das Community-GGUF sind als Apache 2.0 ausgewiesen.",
+        "url": "https://huggingface.co/ZYR3/PYRAX-2.5#licence"
+      },
+      "offline": "Nach Download von Laufzeit und GGUF ist lokale Inferenz ohne Modell-API möglich.",
+      "verdict": "Ein kompakter Kandidat für kleine Python-Fragen und die Arbeit mit fehlschlagenden Tests.",
+      "limitations": "ZYR3 beschreibt Ergebnisse für die Originalgewichte und weist auf Grenzen bei schwierigen Coding-Aufgaben und langen Kontexten hin. Für das ausgewählte Q4_K_M-Paket liegen hier keine eigenen Coding- oder Laufzeitmessungen vor.",
+      "checkedAt": "2026-12-25",
+      "sources": [
+        {
+          "label": "ZYR3 / Modellkarte und Coding-Tests",
+          "url": "https://huggingface.co/ZYR3/PYRAX-2.5"
+        },
+        {
+          "label": "mradermacher / Community-GGUF, Dateigrößen und llama.cpp",
+          "url": "https://huggingface.co/mradermacher/PYRAX-2.5-GGUF"
         }
       ]
     }

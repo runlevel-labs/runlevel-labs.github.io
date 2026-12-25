@@ -2299,6 +2299,17 @@
     "featured": true
   },
   {
+    "id": "sensetime-sensenova-decision-4b-2026",
+    "date": "2026-12-23",
+    "title": "SenseTime veröffentlicht SenseNova Decision 4B",
+    "category": "Modelle",
+    "summary": "Das multimodale Modell mit vier Milliarden Parametern verarbeitet Text, Bilder oder Videos. Es gibt strukturierte Vorhersagen wie Auswahlwahrscheinlichkeiten, Objektkoordinaten oder Zeitintervalle in einem einzigen Modelldurchlauf aus. SenseTime stellt BF16-Gewichte unter Apache 2.0 bereit und ergänzt am Folgetag GGUF-Varianten mit vier und acht Bit.",
+    "sourceName": "SenseTime – Modellkarte, Ausgaben und Veröffentlichung der Gewichte",
+    "sourceUrl": "https://huggingface.co/sensenova/SenseNova-Decision-4B",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
     "id": "tencent-hy4-1-flash-open-weights-2026",
     "date": "2026-12-24",
     "title": "Tencent veröffentlicht Hy4.1 Flash mit offenen Gewichten",
