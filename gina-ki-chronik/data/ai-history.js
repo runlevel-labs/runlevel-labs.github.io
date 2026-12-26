@@ -2311,6 +2311,17 @@ window.GinaChronikData = [
     "featured": true
   },
   {
+    "id": "inclusionai-agent-venus-report-2026",
+    "date": "2026-12-23",
+    "title": "inclusionAI dokumentiert Agent-Venus für Werkzeuge und Desktop-Aufgaben",
+    "category": "Modelle",
+    "summary": "Der technische Bericht beschreibt zwei multimodale Modelle mit verfügbaren Gewichten. Sie verarbeiten Text und Bilder und wurden für Werkzeugaufrufe, Dateiarbeit und Aufgaben in Browsern und Desktop-Anwendungen nachtrainiert. Das Team prüfte auch, wie gut die Modelle den erlaubten Handlungsrahmen einhalten.",
+    "sourceName": "Venus Team, Ant Group – technischer Bericht und Auswertung",
+    "sourceUrl": "https://arxiv.org/abs/2612.39625",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
     "id": "tencent-hy4-1-flash-open-weights-2026",
     "date": "2026-12-24",
     "title": "Tencent veröffentlicht Hy4.1 Flash mit offenen Gewichten",
@@ -2320,8 +2331,19 @@ window.GinaChronikData = [
     "sourceUrl": "https://huggingface.co/tencent/Hy4.1-flash",
     "status": "reviewed",
     "featured": true
+  },
+  {
+    "id": "nii-llm-jp-4-2-8b-thinking-2026",
+    "date": "2026-12-25",
+    "title": "Japans NII veröffentlicht LLM-jp 4.2 8B Thinking",
+    "category": "Modelle",
+    "summary": "Das National Institute of Informatics veröffentlicht ein auf Japanisch ausgerichtetes Sprachmodell mit rund 8,6 Milliarden Parametern. Gegenüber der Vorgängerversion erweitert das Team die Trainingsdaten und setzt im Nachtraining Verstärkungslernen ein. Es stellt Gewichte unter Apache 2.0 und eine GGUF-Fassung für den lokalen Betrieb bereit.",
+    "sourceName": "National Institute of Informatics – Veröffentlichung und Evaluierung",
+    "sourceUrl": "https://llmc.nii.ac.jp/topics/llm-jp-4-2-8b/",
+    "status": "reviewed",
+    "featured": true
   }
 ];
 window.GinaChronikMeta = {
-  "updatedAt": "2026-12-25"
+  "updatedAt": "2026-12-26"
 };

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-26",
   "models": [
     {
       "id": "qwen25-coder-7b",
@@ -2794,6 +2794,118 @@
         {
           "label": "mradermacher / Community-GGUF, Dateigrößen und llama.cpp",
           "url": "https://huggingface.co/mradermacher/PYRAX-2.5-GGUF"
+        }
+      ]
+    },
+    {
+      "id": "inclusionai-agent-venus-35ba3b",
+      "addedAt": "2026-12-26",
+      "name": "Agent-Venus · 35BA3B",
+      "provider": "inclusionAI / Ant Group",
+      "profile": "Multimodales Modell für mehrstufige Datei-, Werkzeug- und Terminal-Aufgaben",
+      "parameters": "35 Mrd. Hauptparameter · rund 3 Mrd. aktiv pro Token · MoE auf Basis von Qwen4-35B-A3B",
+      "quantization": "Community-GGUF in Q4_K_M von bartowski · separater Projektor für Bildeingaben",
+      "memory": {
+        "weightsGb": "36,13 GB für das Q4_K_M-GGUF laut Paketkarte",
+        "ram": "Im gemischten Betrieb Platz für die auf die CPU ausgelagerten Gewichte und Laufzeitpuffer einplanen",
+        "vram": "Für vollständige GPU-Ausführung zusätzliche Reserve über die Paketgröße hinaus einplanen",
+        "context": "4.096 Tokens im Startbefehl · Textbetrieb",
+        "note": "Der Paketwert beschreibt die Dateigröße. Kontext-Cache und Laufzeitpuffer kommen hinzu. N-Gramm-Einbettungen und weitere Modellteile beeinflussen die Größe des GGUF."
+      },
+      "strengths": "Das Nachtraining zielt auf Aufgaben mit Dateien, Werkzeugen und Anwendungen. Das Team meldet für das Originalmodell bei Terminal-Bench 4.1 einen Wert von 12,1 gegenüber 5,6 für Qwen4-35B-A3B in seiner Testkonfiguration.",
+      "languages": [
+        "Englisch",
+        "Chinesisch"
+      ],
+      "useCases": [
+        "Repo-Fragen",
+        "Tests",
+        "Agenten"
+      ],
+      "repo": "Dateien und Testausgaben über einen kompatiblen lokalen Client bereitstellen. Mit einer klar umrissenen Aufgabe beginnen und Änderungen anhand des Diffs prüfen.",
+      "agents": "Werkzeugaufrufe hängen vom Chat-Template und der Anbindung im Client ab. Der Modellserver allein führt keine Projektwerkzeuge aus.",
+      "tools": [
+        "llama.cpp mit Qwen4-Unterstützung (Community-GGUF)"
+      ],
+      "toolNote": "Einen aktuellen llama.cpp-Build mit Unterstützung für Qwen4 verwenden. Die Paketkarte nennt b13560 als Build der Quantisierung. Der gezeigte Start ist für Text gedacht. Für Bilder den passenden Projektor und einen kompatiblen Client verwenden.",
+      "startLabel": "llama.cpp-Start (Q4_K_M, GPU, Text)",
+      "startCommand": "llama-server -hf bartowski/Agent-Venus-35BA3B-GGUF:Q4_K_M --jinja -c 4096 -ngl 99",
+      "license": {
+        "name": "Apache 2.0",
+        "note": "Die Modellkarte der 35BA3B-Variante und der GGUF-Anbieter führen Apache 2.0 an.",
+        "url": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B"
+      },
+      "offline": "Nach Download von GGUF und Runtime ist lokale Textinferenz möglich. Bei vertraulichem Code müssen auch Client und Werkzeuge lokal arbeiten.",
+      "verdict": "Kandidat für beaufsichtigte Datei- und Terminal-Aufgaben auf einem Rechner mit genügend Speicher.",
+      "limitations": "Die Werte in der Modellkarte stammen vom Entwicklerteam und gelten für dessen Testaufbau. Für das Community-GGUF wurden hier keine eigenen Coding- oder Laufzeitmessungen durchgeführt.",
+      "checkedAt": "2026-12-26",
+      "sources": [
+        {
+          "label": "inclusionAI / Modellkarte, Architektur und Terminal-Tests",
+          "url": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B"
+        },
+        {
+          "label": "bartowski / Quantisierung, Dateigröße und llama.cpp-Start",
+          "url": "https://huggingface.co/bartowski/Agent-Venus-35BA3B-GGUF"
+        }
+      ]
+    },
+    {
+      "id": "nii-llm-jp-4-2-8b-thinking",
+      "addedAt": "2026-12-26",
+      "name": "LLM-jp 4.2 · 8B Thinking",
+      "provider": "National Institute of Informatics (NII)",
+      "profile": "Kompaktes Sprachmodell mit Schwerpunkt auf japanischen Anweisungen und Programmieraufgaben",
+      "parameters": "8,59 Mrd. · dichtes Textmodell",
+      "quantization": "Offizielles GGUF in Q4_K_M · BF16 als alternative GGUF-Fassung",
+      "memory": {
+        "weightsGb": "Rund 5,5 GB laut GGUF-Dateiübersicht",
+        "ram": "Für CPU-Betrieb zusätzlich Speicher für Kontext und Laufzeitpuffer einplanen",
+        "vram": "Der gezeigte Startbefehl nutzt die CPU",
+        "context": "4.096 Tokens im Startbefehl · eine Sitzung",
+        "note": "Die Modellkarte nennt modellseitig bis zu 65.536 Tokens. Der verfügbare Kontext hängt vom Arbeitsspeicher und der Cache-Konfiguration ab."
+      },
+      "strengths": "NII dokumentiert eine Evaluierung mit JHumanEval, HumanEval+ und LiveCodeBench v6. Laut Institut verbessert sich LLM-jp 4.2 gegenüber der vorherigen 8B-Version auch in der Coding-Kategorie.",
+      "languages": [
+        "Japanisch",
+        "Englisch",
+        "Python"
+      ],
+      "useCases": [
+        "Code-Chat",
+        "Repo-Fragen",
+        "Tests"
+      ],
+      "repo": "Für Codefragen oder Testentwürfe wenige relevante Ausschnitte zusammen mit der gewünschten Änderung übergeben. Erzeugten Code mit den Projekttests prüfen.",
+      "agents": "NII berichtet auch Ergebnisse zu Terminal-Bench 2.1, SWE-bench Verified und BFCL V4. Die Anbindung von Werkzeugen hängt von der lokalen Laufzeit und dem Client ab.",
+      "tools": [
+        "llama.cpp (offizielles GGUF)",
+        "Transformers (Originalgewichte)"
+      ],
+      "toolNote": "Einen aktuellen llama.cpp-Build verwenden. Der Befehl lädt das Q4_K_M-GGUF. Das mitgelieferte Chat-Template und den Modell-Tokenizer verwenden.",
+      "startLabel": "llama.cpp-Start (Q4_K_M, CPU, Text)",
+      "startCommand": "llama-server -hf llm-jp/llm-jp-4.2-8b-thinking-GGUF:Q4_K_M --jinja -c 4096 -ngl 0",
+      "license": {
+        "name": "Apache 2.0",
+        "note": "NII führt Apache 2.0 für die Modellgewichte an.",
+        "url": "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking#license"
+      },
+      "offline": "Nach Download von GGUF und Runtime ist lokale Inferenz ohne Modell-API möglich.",
+      "verdict": "Kandidat für kleine Codefragen und Testentwürfe mit japanischen Aufgabenbeschreibungen.",
+      "limitations": "Die veröffentlichten Auswertungen stammen vom Modellteam. Für den hier gezeigten Q4_K_M-Start wurden keine eigenen Coding- oder Laufzeitmessungen durchgeführt.",
+      "checkedAt": "2026-12-26",
+      "sources": [
+        {
+          "label": "NII / Veröffentlichung vom 25. Dezember",
+          "url": "https://llmc.nii.ac.jp/topics/llm-jp-4-2-8b/"
+        },
+        {
+          "label": "LLM-jp / Modellkarte und Coding-Evaluierung",
+          "url": "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking"
+        },
+        {
+          "label": "LLM-jp / Offizielles GGUF und Start mit llama.cpp",
+          "url": "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking-GGUF"
         }
       ]
     }
