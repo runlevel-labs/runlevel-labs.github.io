@@ -2322,6 +2322,17 @@ window.GinaChronikData = [
     "featured": true
   },
   {
+    "id": "fermion-neutrino-2-compression-2026",
+    "date": "2026-12-23",
+    "title": "Fermion Research veröffentlicht Neutrino-2 mit 4,8 GB Modellgewichten",
+    "category": "Modelle",
+    "summary": "Fermion Research komprimiert Inkling 2 Mini mit rund 26,4 Milliarden Parametern auf 4,8 GB und stellt die Gewichte mit einer lokalen Laufzeit bereit. In neun vom Anbieter durchgeführten Benchmarks erreicht Neutrino-2 im Mittel 86,97 Prozent gegenüber 88,01 Prozent für das Ausgangsmodell. Die Werte einzelner Aufgaben unterscheiden sich.",
+    "sourceName": "Fermion Research – Veröffentlichung, Kompression und Benchmarks",
+    "sourceUrl": "https://www.fermionresearch.com/research/neutrino-2/",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
     "id": "tencent-hy4-1-flash-open-weights-2026",
     "date": "2026-12-24",
     "title": "Tencent veröffentlicht Hy4.1 Flash mit offenen Gewichten",
@@ -2342,8 +2353,19 @@ window.GinaChronikData = [
     "sourceUrl": "https://llmc.nii.ac.jp/topics/llm-jp-4-2-8b/",
     "status": "reviewed",
     "featured": true
+  },
+  {
+    "id": "ant-inclusionai-ling-3-3-flash-2026",
+    "date": "2026-12-26",
+    "title": "Ant Group meldet die Veröffentlichung von Ling-3.3-flash",
+    "category": "Modelle",
+    "summary": "inclusionAI stellt die Gewichte von Ling-3.3-flash unter der MIT-Lizenz bereit. Das Modell verarbeitet Text, Bilder und Videos in einem Kontext von bis zu einer Million Tokens. Von 560 Milliarden Parametern sind pro Token rund 25 Milliarden aktiv. Ant Group berichtet Fortschritte bei mehrstufigen Aufgaben und dokumentiert den Betrieb mit SGLang und vLLM.",
+    "sourceName": "Ant Group – Bekanntgabe und Verfügbarkeit von Ling-3.3-flash",
+    "sourceUrl": "https://www.antgroup.com/en/news-media/press-releases/1798263000000",
+    "status": "reviewed",
+    "featured": true
   }
 ];
 window.GinaChronikMeta = {
-  "updatedAt": "2026-12-26"
+  "updatedAt": "2026-12-27"
 };

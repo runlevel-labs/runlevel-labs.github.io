@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-27",
   "models": [
     {
       "id": "qwen25-coder-7b",
@@ -2906,6 +2906,115 @@
         {
           "label": "LLM-jp / Offizielles GGUF und Start mit llama.cpp",
           "url": "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking-GGUF"
+        }
+      ]
+    },
+    {
+      "id": "fermion-neutrino-2",
+      "addedAt": "2026-12-27",
+      "name": "Neutrino-2 · 26.4B",
+      "provider": "Fermion Research",
+      "profile": "Stark komprimiertes Textmodell für lokale Codefragen und Werkzeugaufrufe",
+      "parameters": "26,4 Mrd. · auf Basis von Inkling 2 Mini mit wiederholtem Schichtblock",
+      "quantization": "4,8-GB-Paket im Fermion-Format · optionaler Entwurfskopf mit 131 MB",
+      "memory": {
+        "weightsGb": "4,8 GB Modellgewichte · bis zu 131 MB zusätzlich für den Entwurfskopf",
+        "ram": "Fermion meldet 6,3 GB mit Fermion-KV bei vollem Kontext auf einem MacBook Air mit M5",
+        "vram": "Laut Fermion sind NVIDIA-Karten ab 6 GB mit teilweiser Auslagerung nutzbar. Mit 8 GB nennt der Anbieter 32K Kontext bei 4-Bit-Cache.",
+        "context": "32K standardmäßig beim gezeigten Serverstart · bis 131.072 Tokens laut Modellkarte",
+        "note": "Die Speicherwerte gelten für die von Fermion dokumentierte Laufzeit und Cache-Konfiguration. Der Kontext-Cache hängt von der gewählten Hardware und den Einstellungen ab."
+      },
+      "strengths": "Fermion vergleicht Neutrino-2 mit Inkling 2 Mini unter demselben Testaufbau. In der Modellkarte stehen 93,29 Prozent für HumanEval+ und 76,19 Prozent für MBPP+.",
+      "languages": [
+        "Python"
+      ],
+      "useCases": [
+        "Code-Chat",
+        "Repo-Fragen",
+        "Tests",
+        "Agenten"
+      ],
+      "repo": "Dateien und Fehlermeldungen mit einem passenden lokalen Client als Kontext bereitstellen. Testentwürfe und Änderungen mit der vorhandenen Testsuite prüfen.",
+      "agents": "Der Fermion-Server stellt lokal eine OpenAI-kompatible API bereit. Werkzeugaufrufe hängen auch vom verwendeten Client ab.",
+      "tools": [
+        "fermion-research (lokale Laufzeit)",
+        "Fermion Collider (optionaler Client)"
+      ],
+      "toolNote": "Das Paket mit pip install -U fermion-research installieren und mit fermion doctor die Laufzeit prüfen. Beim ersten Start lädt die Laufzeit die Gewichte. Der Server stellt laut Modellkarte die API unter http://127.0.0.1:8000/v1 bereit.",
+      "startLabel": "Fermion-Server lokal starten",
+      "startCommand": "fermion serve neutrino-2",
+      "license": {
+        "name": "Fermion Community License 1.1",
+        "note": "Die Modellkarte führt für die Gewichte die Fermion Community License 1.1 an. Für den Client Collider gilt laut Modellkarte Apache 2.0.",
+        "url": "https://huggingface.co/FermionResearch/Neutrino-2/blob/main/LICENSE.md"
+      },
+      "offline": "Nach dem Download von Laufzeit und Modellgewichten kann der Server lokal arbeiten.",
+      "verdict": "Kandidat für lokale Codefragen und Testentwürfe bei begrenztem Modellspeicher.",
+      "limitations": "Die veröffentlichten Speicher- und Coding-Werte stammen vom Anbieter und gelten für dessen Testaufbau. Eigene Inferenzmessungen liegen nicht vor.",
+      "checkedAt": "2026-12-27",
+      "sources": [
+        {
+          "label": "Fermion Research / Veröffentlichung und Vergleichstests",
+          "url": "https://www.fermionresearch.com/research/neutrino-2/"
+        },
+        {
+          "label": "Fermion Research / Gewichte, lokale Startbefehle und Lizenz",
+          "url": "https://huggingface.co/FermionResearch/Neutrino-2"
+        }
+      ]
+    },
+    {
+      "id": "tencent-hy4-1-flash",
+      "addedAt": "2026-12-27",
+      "name": "Hy4.1 Flash · 220B-A12B",
+      "provider": "Tencent Hunyuan",
+      "profile": "Multimodales Modell für Frontend-Entwicklung und umfangreiche Projektaufgaben",
+      "parameters": "Rund 220 Mrd. einschließlich N-Gramm-Tabelle · rund 12 Mrd. aktiv pro Token",
+      "quantization": "Community-GGUF in Q4_K_M von Xylolabs · optionaler Bildprojektor",
+      "memory": {
+        "weightsGb": "133,5 GB Download laut Paketkarte, einschließlich der Engram-Datei",
+        "ram": "Bei gemischtem Betrieb zusätzlich Platz für ausgelagerte Gewichte und Kontext einplanen",
+        "vram": "Der Startbefehl lässt llama.cpp die Verteilung bestimmen. Der Bedarf hängt von Kontext und GPU-Konfiguration ab.",
+        "context": "32.768 Tokens im Startbefehl · eine Sitzung",
+        "note": "Die Paketkarte empfiehlt eine SSD für die 35,64 GB große Engram-Datei. Der Download ist kein RAM- oder VRAM-Mindestwert."
+      },
+      "strengths": "Tencent beschreibt Verbesserungen bei Frontend-Aufgaben, unter anderem bei SVGs und 2D-Animationen. Xylolabs dokumentiert eigene Vergleiche der Quantisierungen mit den BF16-Gewichten.",
+      "languages": [
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ],
+      "useCases": [
+        "Code-Chat",
+        "Repo-Fragen",
+        "Agenten"
+      ],
+      "repo": "Frontend-Aufgaben mit den betroffenen Projektdateien und klaren Abnahmekriterien bereitstellen. Abweichungen anhand des Diffs prüfen.",
+      "agents": "Der Server stellt eine OpenAI-kompatible Schnittstelle bereit. Die Anbindung von Werkzeugen und Bilddaten hängt vom Client ab.",
+      "tools": [
+        "llama.cpp ab b13681 laut GGUF-Paketkarte",
+        "SGLang oder vLLM für Tencent-Pakete laut Modellkarte"
+      ],
+      "toolNote": "Den Startbefehl aus dem nach Paketkarte gebauten llama.cpp-Verzeichnis ausführen. Er lädt die Q4_K_M-Fassung und zielt auf 4.096 MiB freien Speicher pro GPU. Für Bildeingaben den passenden Projektor und einen kompatiblen Client verwenden.",
+      "startLabel": "llama.cpp-Start aus dem Build-Verzeichnis (Q4_K_M)",
+      "startCommand": "./build/bin/llama-server -hf Xylolabs/Hy4.1-flash-GGUF:Q4_K_M -c 32768 -np 1 -fitt 4096 --jinja --port 8080",
+      "license": {
+        "name": "Tencent Hy License 1.0",
+        "note": "Die Originalgewichte und das Community-GGUF stehen laut ihren Modellkarten unter der Tencent Hy License.",
+        "url": "https://huggingface.co/tencent/Hy4.1-flash/blob/main/LICENSE"
+      },
+      "offline": "Nach dem Modell-Download ist lokale Inferenz ohne Tencent-API möglich.",
+      "verdict": "Kandidat für größere lokale Systeme mit ausreichend RAM, GPU-Speicher und SSD-Kapazität.",
+      "limitations": "Die Qualitätsauswertung von Xylolabs vergleicht Modellverteilungen und misst keine Entwicklung realer Anwendungen. Eigene Coding- und Laufzeitmessungen liegen nicht vor.",
+      "checkedAt": "2026-12-27",
+      "sources": [
+        {
+          "label": "Tencent / Modellkarte, Architektur und Frontend-Aufgaben",
+          "url": "https://huggingface.co/tencent/Hy4.1-flash"
+        },
+        {
+          "label": "Xylolabs / GGUF-Paket, Größen, Testergebnisse und llama.cpp-Start",
+          "url": "https://huggingface.co/Xylolabs/Hy4.1-flash-GGUF"
         }
       ]
     }
