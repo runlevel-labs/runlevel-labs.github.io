@@ -2386,8 +2386,30 @@ window.GinaChronikData = [
     "sourceUrl": "https://www.antgroup.com/en/news-media/press-releases/1798263000000",
     "status": "reviewed",
     "featured": true
+  },
+  {
+    "id": "openmoss-eta-rl-27b-2026",
+    "date": "2026-12-26",
+    "title": "OpenMOSS veröffentlicht die Gewichte von ETA-RL-27B",
+    "category": "Robotik",
+    "summary": "OpenMOSS trainiert das multimodale Modell für Roboteraufgaben in einer Simulation nach. Überprüfbare Aufgabenergebnisse dienen als Belohnung, menschliche Demonstrationen waren für dieses Nachtraining nicht nötig. Das Team meldet 79,3 Prozent erfolgreiche Durchläufe bei 438 simulierten Aufgaben und erprobt ausgewählte Aufgaben im Labor an zwei Robotersystemen.",
+    "sourceName": "OpenMOSS – Modellgewichte und Ergebnisse aus Simulation und Labor",
+    "sourceUrl": "https://github.com/OpenMOSS/OpenETA-RL",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "sand-ai-magi-2-weights-2026",
+    "date": "2026-12-28",
+    "title": "Sand AI veröffentlicht die Gewichte des MAGI-2-Basismodells",
+    "category": "Modelle",
+    "summary": "Nach dem Plattformstart im November stellt Sand AI die Gewichte des MAGI-2-Basismodells und den Code zur Ausführung bereit. Das Modell erzeugt synchronen Ton und Video in 540p oder 720p. Von 482 Milliarden Parametern sind rund 27 Milliarden pro Token aktiv. Die BF16-Transformatorgewichte allein belegen rund 965 GB und stehen unter der MAGI Model Community License.",
+    "sourceName": "Sand AI – Modellkarte, Gewichte, Ausführung und Lizenz",
+    "sourceUrl": "https://huggingface.co/sand-ai/MAGI-2",
+    "status": "reviewed",
+    "featured": true
   }
 ];
 window.GinaChronikMeta = {
-  "updatedAt": "2026-12-28"
+  "updatedAt": "2026-12-29"
 };
