@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-27",
+  "updatedAt": "2026-12-28",
   "models": [
     {
       "id": "qwen25-coder-7b",
@@ -2455,7 +2455,7 @@
       "repo": "Die betroffenen Dateien und vorhandenen Tests über einen lokalen Client bereitstellen. Bei Oberflächenfragen kann der Client mit aktiviertem Bildprojektor Screenshots mitgeben. Den Diff und die Testergebnisse prüfen.",
       "agents": "Lokale Coding-Clients können den llama.cpp-Server über eine OpenAI-kompatible Schnittstelle ansprechen. Mehrstufige Werkzeugaufrufe hängen auch vom Chat-Template und der Anbindung im Client ab.",
       "tools": ["llama.cpp mit Unterstützung für Muse Glimmer 1.5 (ggml-org-GGUF)", "muse-inference (Meta)"],
-      "toolNote": "Den Startbefehl in einem aktuellen llama.cpp-Build ausführen, der Muse Glimmer 1.5 unterstützt. Er lädt das Q4_K_M-Paket von Hugging Face. Für Bild- und Videoeingaben den eigens für Version 1.5 vorgesehenen Projektor und einen Build ab der in der Modellkarte verlinkten Erweiterung verwenden. Alternativ bietet Meta ein eigenes INT4-GGUF im Format Q4_K an. Laut Dateiliste umfasst die Hauptdatei 15,7 GB, der separate Bildprojektor 1,66 GB und der optionale DFlash-2-Drafter 1,88 GB. Metas Anleitung dokumentiert die passende llama.cpp-Konfiguration.",
+      "toolNote": "Den Startbefehl in einem aktuellen llama.cpp-Build ausführen, der Muse Glimmer 1.5 unterstützt. Er lädt das Q4_K_M-Paket von Hugging Face. Für Bild- und Videoeingaben den eigens für Version 1.5 vorgesehenen Projektor und einen Build ab der in der Modellkarte verlinkten Erweiterung verwenden. Alternativ bietet Meta ein eigenes INT4-GGUF im Format Q4_K an. Laut Dateiliste umfasst die Hauptdatei 15,7 GB, der separate Bildprojektor 1,66 GB und der optionale DFlash-2-Drafter 1,88 GB. Metas Anleitung dokumentiert die passende llama.cpp-Konfiguration. Ora Computing bietet zwei kleinere Text-GGUFs mit 10,74 GB (3,1 Bit je Gewicht) und 8,88 GB (2,5 Bit je Gewicht, v2) an. Die Paketgrößen gelten ohne Bildprojektor.",
       "startLabel": "llama.cpp-Start unter Windows (Q4_K_M, GPU, Text)",
       "startCommand": "llama-server -hf ggml-org/Muse-Glimmer-1.5-30B-GGUF:Q4_K_M --jinja -c 4096 -ngl 99",
       "license": {
@@ -2465,14 +2465,22 @@
       },
       "offline": "Nach dem Download ist lokale Inferenz ohne Meta-API möglich. Bei vertraulichem Code müssen auch Editor, Agentenclient und Zusatzwerkzeuge lokal arbeiten.",
       "verdict": "Kandidat für lokale Codeänderungen, Tests und Arbeit mit Screenshots auf einem Entwicklungsrechner mit ausreichend Speicher.",
-      "limitations": "Der mögliche Kontext hängt von Cache, Eingabeformat und Hardware ab. Die publizierten Herstellerergebnisse gelten für die dort dokumentierten Konfigurationen. Eigene Laufzeit-, Speicher- und Coding-Messungen liegen nicht vor. Das Local LLM Leaderboard von Hugging Face vergleicht Unsloths Q8_0, UD-Q4_K_XL und NVFP4 mit DeepSWE und Terminal-Bench 2.1. Die Werte hängen von Quantisierung, Laufzeit und Testaufbau ab.",
-      "checkedAt": "2026-12-23",
+      "limitations": "Der mögliche Kontext hängt von Cache, Eingabeformat und Hardware ab. Die publizierten Herstellerergebnisse gelten für die dort dokumentierten Konfigurationen. Eigene Laufzeit-, Speicher- und Coding-Messungen liegen nicht vor. Das Local LLM Leaderboard von Hugging Face vergleicht Unsloths Q8_0, UD-Q4_K_XL und NVFP4 mit DeepSWE und Terminal-Bench 2.1. Die Werte hängen von Quantisierung, Laufzeit und Testaufbau ab. OpenEvals dokumentiert für beide Ora-Varianten Coding-Läufe mit llama.cpp und Pi. Daraus lassen sich keine Speicher- oder Geschwindigkeitswerte für den eigenen Rechner ableiten.",
+      "checkedAt": "2026-12-28",
       "sources": [
         {"label": "Meta Research / Veröffentlichung, Einsatzgebiete und lokale Laufzeit", "url": "https://research.meta.ai/blog/muse-glimmer-1-5"},
         {"label": "ggml-org / GGUF-Dateien, Größe und Start mit llama.cpp", "url": "https://huggingface.co/ggml-org/Muse-Glimmer-1.5-30B-GGUF"},
         { "label": "Meta / Offizielle INT4-GGUF-Dateien und Downloadgrößen", "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF/tree/main" },
         { "label": "Meta / Anleitung für INT4-GGUF und DFlash-2", "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/main/GETTING_STARTED.md" },
-        {"label":"Hugging Face OpenEvals / Coding-Tests für Glimmer-Quantisierungen","url":"https://openevals-local-llm-leaderboard.static.hf.space/index.html"}
+        {"label":"Hugging Face OpenEvals / Coding-Tests für Glimmer-Quantisierungen","url":"https://openevals-local-llm-leaderboard.static.hf.space/index.html"},
+        {
+          "label": "Ora Computing / GGUF-Varianten mit 10,74 und 8,88 GB",
+          "url": "https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-GGUF"
+        },
+        {
+          "label": "Hugging Face OpenEvals / Coding-Läufe mit Ora-Quantisierungen und Indexmethodik",
+          "url": "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard/blob/main/index.json"
+        }
       ]
     },
     {

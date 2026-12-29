@@ -2271,7 +2271,7 @@ window.GinaChronikData = [
     "date": "2026-12-22",
     "title": "Hugging Face stellt das Local LLM Leaderboard vor",
     "category": "Werkzeuge",
-    "summary": "Das OpenEvals-Projekt vergleicht konkrete Quantisierungen und Feinabstimmungen für lokal ausführbare Sprachmodelle. Der Vorschauindex gewichtet DeepSWE für Programmieraufgaben und Terminal-Bench 2.1 für Kommandozeilenaufgaben gleich. Die Auswertung weist Laufzeit, Speicherbedarf und Testkonfiguration aus und führt API-Läufe als Referenz.",
+    "summary": "Das OpenEvals-Projekt vergleicht konkrete Quantisierungen und Feinabstimmungen für lokal ausführbare Sprachmodelle. Der Vorschauindex gewichtet DeepSWE für Programmieraufgaben und Terminal-Bench 2.1 für Kommandozeilenaufgaben gleich. Die Auswertung weist Laufzeit, Speicherbedarf und Testkonfiguration aus und führt API-Läufe als Referenz. Am 28. Dezember erscheint v0.2. Die Kennzahl mittelt verfügbare Wiederholungen und lässt Aufgaben mit Infrastrukturfehlern bei der Bewertung aus.",
     "sourceName": "Hugging Face OpenEvals – Local LLM Leaderboard und Testmethodik",
     "sourceUrl": "https://openevals-local-llm-leaderboard.static.hf.space/index.html",
     "status": "reviewed",
@@ -2285,6 +2285,28 @@ window.GinaChronikData = [
     "summary": "Dory 2.0 durchläuft pro Token einen gemeinsamen Schichtblock bis zu viermal. Dadurch lässt sich der Rechenaufwand bei der Inferenz variieren, während die Zahl der Modellparameter gleich bleibt. NVIDIA veröffentlicht Gewichte in BF16, NVFP4 und GGUF. Im Herstellertest mit BF16 steigt der Wert für SWE-bench Verified von 47,1 bei einem Durchlauf auf 65,5 bei vier Durchläufen.",
     "sourceName": "NVIDIA Research – Architektur, Gewichte und Auswertung von Dory 2.0",
     "sourceUrl": "https://research.nvidia.com/labs/nemotron/dory2.0/",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "figure-the-loop-fleet-reinforcement-learning-2026",
+    "date": "2026-12-22",
+    "title": "Figure stellt The Loop für das Training einer Roboterflotte vor",
+    "category": "Robotik",
+    "summary": "In der Forschungsanlage sammeln laut Figure 400 humanoide Roboter Erfahrungen beim Geschirrspülen und Beladen von Spülmaschinen. Figure nutzt erfolgreiche und fehlgeschlagene Versuche zum Nachtraining der Steuerungsmodelle und spielt aktualisierte Steuerungen an die Flotte zurück. Die Anlage dient kontrollierten Experimenten mit Verstärkungslernen unter realen Bedingungen.",
+    "sourceName": "Figure – Forschungsanlage und Trainingsablauf von The Loop",
+    "sourceUrl": "https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "minimax-m4-msa-accelerator-fpga-2026",
+    "date": "2026-12-22",
+    "title": "MiniMax M4 setzt einen KI-Beschleunigerentwurf bis zum Layout um",
+    "category": "Forschung",
+    "summary": "Das ChipGPT-Team legte die Architektur für einen Beschleuniger für Sparse Attention fest. Auf dieser Grundlage erzeugte MiniMax M4 Schaltungsbeschreibungen und Testprogramme, bediente sieben Entwurfswerkzeuge und erstellte ein Layout für einen 55-nm-Prozess. Die Funktionsprüfung erfolgte auf FPGA-Prototypen. Dort übernahm der Entwurf einen Teil der Aufmerksamkeitsberechnung für MiniMax H3.",
+    "sourceName": "MiniMax – Arbeitsteilung, Entwurfsablauf und FPGA-Prüfung",
+    "sourceUrl": "https://www.minimax.io/blog/eda-chip-design",
     "status": "reviewed",
     "featured": true
   },
@@ -2367,5 +2389,5 @@ window.GinaChronikData = [
   }
 ];
 window.GinaChronikMeta = {
-  "updatedAt": "2026-12-27"
+  "updatedAt": "2026-12-28"
 };
