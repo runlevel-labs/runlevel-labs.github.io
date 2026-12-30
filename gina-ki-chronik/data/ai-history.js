@@ -2408,8 +2408,30 @@ window.GinaChronikData = [
     "sourceUrl": "https://huggingface.co/sand-ai/MAGI-2",
     "status": "reviewed",
     "featured": true
+  },
+  {
+    "id": "china-ai-law-draft-first-reading-2026",
+    "date": "2026-12-28",
+    "title": "Chinas KI-Gesetzentwurf geht in die erste Lesung",
+    "category": "Gesellschaft und Regulierung",
+    "summary": "Dem Ständigen Ausschuss des Nationalen Volkskongresses wird ein Entwurf für ein umfassendes KI-Gesetz vorgelegt. Die 81 Artikel in sechs Kapiteln sehen nach Angaben der staatlichen Nachrichtenagentur Xinhua unter anderem eine abgestufte Aufsicht, Grundsätze für KI-Ethik und Sicherheit sowie besondere Regeln für Schlüsseltechnologien vor.",
+    "sourceName": "Xinhua – Erste Lesung und Inhalte des KI-Gesetzentwurfs",
+    "sourceUrl": "https://english.news.cn/20261228/8da61002ce054943b336062eeeba8564/c.html",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "moonshot-kimi-k32-flash-api-2026",
+    "date": "2026-12-28",
+    "title": "Moonshot öffnet die Kimi-API für K3.2 Flash",
+    "category": "Modelle",
+    "summary": "Nach dem Start in den Kimi-Anwendungen am 22. Dezember schaltet Moonshot AI K3.2 Flash für Entwickler über die eigene API frei. Der Zugriff unterstützt Bild- und Videoeingaben, Werkzeugaufrufe und einen Kontext von bis zu einer Million Tokens.",
+    "sourceName": "Moonshot AI – API-Dokumentation für Kimi K3.2 Flash",
+    "sourceUrl": "https://platform.kimi.com/docs/guide/kimi-k3-2-flash-quickstart",
+    "status": "reviewed",
+    "featured": false
   }
 ];
 window.GinaChronikMeta = {
-  "updatedAt": "2026-12-29"
+  "updatedAt": "2026-12-30"
 };

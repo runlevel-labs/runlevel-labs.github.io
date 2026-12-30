@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-30",
   "models": [
     {
       "id": "qwen25-coder-7b",
@@ -3027,6 +3027,58 @@
         {
           "label": "Xylolabs / GGUF-Paket, Größen, Testergebnisse und llama.cpp-Start",
           "url": "https://huggingface.co/Xylolabs/Hy4.1-flash-GGUF"
+        }
+      ]
+    },
+    {
+      "id": "simeron-marlin-4b",
+      "addedAt": "2026-12-30",
+      "name": "Marlin-4B",
+      "provider": "Simeron Technologies",
+      "profile": "Kompaktes Textmodell auf Basis von Qwen3.5-4B für kurze Coding-Aufgaben",
+      "parameters": "4 Mrd. · dichtes Modell",
+      "quantization": "Q4_K_M oder IQ3_M als GGUF · BF16 als Safetensors",
+      "memory": {
+        "weightsGb": "2,74 GB für Q4_K_M · 2,2 GB für IQ3_M laut Dateiliste",
+        "ram": "Beim CPU-Betrieb zusätzlich zu den Gewichten Platz für die Laufzeit und den Kontext-Cache einplanen.",
+        "vram": "Der Bedarf hängt von Kontextlänge und Zahl der auf die GPU ausgelagerten Schichten ab.",
+        "context": "4.096–8.192 Tokens zum Einstieg · eine Sitzung",
+        "note": "Die Dateigröße beschreibt den Download. Die Modellkarte nennt 262.144 Tokens als Architekturgrenze. Der praktisch nutzbare Kontext hängt vom verfügbaren Speicher und der Cache-Konfiguration ab."
+      },
+      "strengths": "Für kurze Codefragen und Testentwürfe auf Rechnern mit begrenztem Speicher. Simeron meldet bei seinen BF16-Tests auf einer H100 mit dem eigenen Dekodierverfahren 86,6 Prozent in HumanEval und 27,4 Prozent in LiveCodeBench v6.",
+      "languages": [
+        "Python"
+      ],
+      "useCases": [
+        "Code-Chat",
+        "Tests"
+      ],
+      "repo": "Für eine kurze Frage den betroffenen Ausschnitt und die erwartete Ausgabe mitgeben. Entwürfe mit den vorhandenen Projekttests prüfen.",
+      "agents": "Die Modellkarte dokumentiert einen lokalen llama.cpp-Server. Er lässt sich als OpenAI-kompatibler Endpunkt anbinden. Zuverlässige Werkzeugaufrufe für mehrstufige Repo-Aufgaben sind in den verlinkten Tests nicht belegt.",
+      "tools": [
+        "Ollama",
+        "llama.cpp ab Build 13368 laut Modellkarte",
+        "LM Studio"
+      ],
+      "toolNote": "Der Ollama-Befehl lädt das Q4_K_M-GGUF von Hugging Face. Für eine kleinere Datei gibt es dort den Tag IQ3_M. Auf einem M4 Max meldet Simeron für Q4_K_M mit llama.cpp rund 115 Tokens pro Sekunde bei der Ausgabe von 256 Tokens.",
+      "ollamaCommand": "ollama run hf.co/SimeronAI/Marlin-4B:Q4_K_M",
+      "license": {
+        "name": "Apache 2.0",
+        "note": "Die Modellkarte führt BF16 und beide GGUF-Ausführungen unter Apache 2.0.",
+        "url": "https://huggingface.co/SimeronAI/Marlin-4B/blob/main/LICENSE"
+      },
+      "offline": "Nach dem Download ist die Inferenz in einer lokalen Laufzeit ohne Anbieter-API möglich.",
+      "verdict": "Kandidat für kurze Python-Fragen und einfache Tests bei begrenztem Speicher.",
+      "limitations": "Die vollständigen Coding-Benchmarks des Anbieters verwenden BF16. Für Q4_K_M dokumentiert Simeron separate Stichproben mit 30 Aufgaben je Benchmark. Eigene Coding- und Laufzeitmessungen liegen nicht vor.",
+      "checkedAt": "2026-12-30",
+      "sources": [
+        {
+          "label": "Simeron / Modellkarte, Testaufbau und lokale Laufzeiten",
+          "url": "https://huggingface.co/SimeronAI/Marlin-4B"
+        },
+        {
+          "label": "Simeron / GGUF-Dateien und Downloadgrößen",
+          "url": "https://huggingface.co/SimeronAI/Marlin-4B/tree/main"
         }
       ]
     }
