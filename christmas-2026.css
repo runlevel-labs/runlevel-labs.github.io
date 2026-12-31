@@ -156,3 +156,23 @@
     transform: none;
   }
 }
+
+.x26-new-year {
+  color: #ffda98;
+  font-variant-numeric: tabular-nums;
+}
+.x26-new-year > span:not([hidden]):not(:empty) {
+  display: block;
+  margin-top: .35rem;
+}
+.x26-fireworks {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .x26-fireworks { display: none; }
+}

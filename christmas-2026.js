@@ -1,4 +1,160 @@
 (() => {
+  // Europe/Berlin is on CET (UTC+01:00) on all three dates.
+  const newYearStart = Date.parse('2026-12-31T00:00:00+01:00');
+  const newYearMidnight = Date.parse('2027-01-01T00:00:00+01:00');
+  const newYearEnd = Date.parse('2027-01-02T00:00:00+01:00');
+
+  function playFireworks(onComplete) {
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('2d');
+    if (!context) return;
+
+    canvas.className = 'x26-fireworks';
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.append(canvas);
+
+    let width;
+    let height;
+    function resize() {
+      width = Math.max(1, canvas.clientWidth);
+      height = Math.max(1, canvas.clientHeight);
+      const scale = Math.min(devicePixelRatio || 1, 2, Math.sqrt(4000000 / (width * height)));
+      canvas.width = Math.ceil(width * scale);
+      canvas.height = Math.ceil(height * scale);
+      context.setTransform(scale, 0, 0, scale, 0, 0);
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    const bursts = [
+      { x: .28, y: .29, delay: 0 },
+      { x: .72, y: .36, delay: 1.3 },
+      { x: .47, y: .21, delay: 2.7 },
+      { x: .22, y: .42, delay: 4.1 },
+      { x: .73, y: .25, delay: 5.6 }
+    ];
+    const colors = ['#7ebeff', '#5a8fff', '#ffcf79', '#ffe3a3'];
+    const particles = bursts.map(() => Array.from({ length: 32 }, (_, index) => {
+      const angle = (index + Math.random()) / 32 * 2 * Math.PI;
+      const speed = 42 + Math.random() * 63;
+      return {
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        radius: .9 + Math.random() * 1.2,
+        lifetime: 1.4 + Math.random() * .95,
+        color: colors[index % colors.length]
+      };
+    }));
+
+    const started = performance.now();
+    let frame;
+    function draw(now) {
+      const elapsed = (now - started) / 1000;
+      context.clearRect(0, 0, width, height);
+      bursts.forEach(({ x, y, delay }, index) => {
+        const age = elapsed - delay;
+        if (age < 0 || age > 2.35) return;
+
+        const spread = (1 - Math.exp(-1.5 * age)) / 1.5;
+        for (const particle of particles[index]) {
+          if (age >= particle.lifetime) continue;
+          context.globalAlpha = .8 * (1 - age / particle.lifetime);
+          context.fillStyle = particle.color;
+          context.beginPath();
+          context.arc(
+            x * width + particle.vx * spread,
+            y * height + particle.vy * spread + 14 * age * age,
+            particle.radius, 0, 2 * Math.PI
+          );
+          context.fill();
+        }
+      });
+      frame = requestAnimationFrame(draw);
+    }
+    frame = requestAnimationFrame(draw);
+    const finish = setTimeout(onComplete, 8000);
+    return () => {
+      clearTimeout(finish);
+      cancelAnimationFrame(frame);
+      window.removeEventListener('resize', resize);
+      canvas.remove();
+    };
+  }
+
+  function setupNewYear(terminal, motion) {
+    const row = document.createElement('div');
+    row.className = 'x26-new-year';
+    const countdown = document.createElement('span');
+    countdown.setAttribute('role', 'timer');
+    countdown.setAttribute('aria-label', 'Silvester-Countdown, Berliner Zeit');
+    const greeting = document.createElement('span');
+    greeting.setAttribute('role', 'status');
+    row.append(countdown, greeting);
+    const footer = terminal.querySelector('.x26-footer');
+
+    let timer;
+    let stopFireworks;
+    function showGreeting() {
+      stopFireworks?.();
+      stopFireworks = undefined;
+      if (Date.now() < newYearEnd) greeting.textContent = 'Frohes neues Jahr 2027!';
+    }
+
+    function respectReducedMotion() {
+      if (motion.matches && stopFireworks) showGreeting();
+    }
+
+    function remove() {
+      clearTimeout(timer);
+      stopFireworks?.();
+      stopFireworks = undefined;
+      row.remove();
+      motion.removeEventListener('change', respectReducedMotion);
+    }
+
+    function update() {
+      clearTimeout(timer);
+      const now = Date.now();
+      if (now < newYearStart) {
+        timer = setTimeout(update, Math.min(newYearStart - now, 86400000));
+        return;
+      }
+      if (now >= newYearEnd) {
+        remove();
+        return;
+      }
+
+      if (!row.isConnected) footer.before(row);
+      if (now < newYearMidnight) {
+        const remaining = newYearMidnight - now;
+        const seconds = Math.ceil(remaining / 1000);
+        const parts = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60];
+        countdown.textContent = 'Silvester-Countdown ' + parts.map((part) => String(part).padStart(2, '0')).join(':');
+        countdown.hidden = false;
+        timer = setTimeout(update, remaining % 1000 || 1000);
+        return;
+      }
+
+      countdown.hidden = true;
+      timer = setTimeout(remove, newYearEnd - now);
+      if (stopFireworks || greeting.textContent || (document.hidden && !motion.matches)) return;
+
+      let firstVisit = true;
+      const key = 'runlevel-fireworks-2027';
+      try {
+        firstVisit = localStorage.getItem(key) !== 'seen';
+        if (firstVisit) localStorage.setItem(key, 'seen');
+      } catch {
+        // Still show the greeting when browser storage is unavailable.
+      }
+      if (firstVisit && !motion.matches) stopFireworks = playFireworks(showGreeting);
+      if (!stopFireworks) showGreeting();
+    }
+
+    motion.addEventListener('change', respectReducedMotion);
+    return { update, remove };
+  }
+
   function showChristmas() {
     const brand = document.querySelector('.site-brand');
     const hero = document.querySelector('.hero-text');
@@ -83,10 +239,15 @@
       }
     }
 
+    const newYear = setupNewYear(terminal, motion);
     motion.addEventListener('change', reduceMotion);
     return {
-      render,
+      render() {
+        render();
+        newYear.update();
+      },
       remove() {
+        newYear.remove();
         for (const node of [lights, snow, terminal, brand.querySelector('.x26-hat')]) node.remove();
         document.body.classList.remove('christmas26');
         motion.removeEventListener('change', reduceMotion);
@@ -101,7 +262,7 @@
     const now = new Date();
     const year = now.getFullYear();
     const month = now.getMonth();
-    const isChristmas = month === 11 || (month === 0 && now.getDate() < 7);
+    const isChristmas = month === 11 || (month === 0 && now.getDate() <= 7);
 
     if (isChristmas) {
       decorations ??= showChristmas();
@@ -112,7 +273,7 @@
     }
 
     const nextChange = isChristmas
-      ? new Date(month === 11 ? year + 1 : year, 0, 7)
+      ? new Date(month === 11 ? year + 1 : year, 0, 8)
       : new Date(year, 11, 1);
     timer = setTimeout(checkDate, Math.min(nextChange - now, 86400000));
   }
