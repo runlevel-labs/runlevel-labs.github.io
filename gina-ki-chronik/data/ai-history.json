@@ -2429,5 +2429,49 @@
     "sourceUrl": "https://platform.kimi.com/docs/guide/kimi-k3-2-flash-quickstart",
     "status": "reviewed",
     "featured": false
+  },
+  {
+    "id": "openbmb-minicpm-o-5-5-weights-2026",
+    "date": "2026-12-29",
+    "title": "OpenBMB veröffentlicht die Gewichte von MiniCPM-o 5.5",
+    "category": "Modelle",
+    "summary": "OpenBMB stellt die Gewichte eines multimodalen Modells mit 35 Milliarden Parametern unter Apache 2.0 bereit. Rund drei Milliarden Parameter sind pro Token aktiv. Das Modell verarbeitet laufende Audio- und Videoströme und kann während eines Gesprächs auch Werkzeuge aufrufen. OpenBMB stellt zusätzlich quantisierte Fassungen für lokale Laufzeiten bereit.",
+    "sourceName": "OpenBMB – Veröffentlichung, Modellbeschreibung und lokale Laufzeiten",
+    "sourceUrl": "https://github.com/OpenBMB/MiniCPM-o",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "qwen-image-3-5-2026",
+    "date": "2026-12-30",
+    "title": "Alibaba veröffentlicht Qwen-Image-3.5",
+    "category": "Modelle",
+    "summary": "Das Qwen-Team führt Bilderzeugung und wiederholte Bildbearbeitung in einem Modell zusammen. Pro Anfrage sind bis zu zehn Referenzbilder möglich. Das Modell kann Bilder direkt mit einem Alphakanal für Transparenz ausgeben. Das Team demonstriert, wie sich Bilddetails über viele Bearbeitungsrunden erhalten lassen. Der Start erfolgt über QwenCloud und Model Studio.",
+    "sourceName": "Qwen-Team – Vorstellung und Verfügbarkeit von Qwen-Image-3.5",
+    "sourceUrl": "https://qwen.ai/blog?id=qwen-image-3.5",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "xiaomi-robotics-2-2026",
+    "date": "2026-12-30",
+    "title": "Xiaomi stellt sein Robotikmodell Xiaomi-Robotics-2 vor",
+    "category": "Robotik",
+    "summary": "Ein Modell verbindet Kamerabeobachtungen und natürlichsprachliche Anweisungen mit Roboterbewegungen. Xiaomi berichtet von mehr als 200 erprobten Aufgaben in zuvor unbekannten Umgebungen ohne aufgabenspezifisches Nachtraining. In einem Versuch an einer Station im eigenen Werk falteten zwei Roboter laut Xiaomi in 20 Stunden 3.294 Kisten. Eine Veröffentlichung der Modellgewichte kündigt Xiaomi an.",
+    "sourceName": "Xiaomi Robotics – Modell, Tests und Werksversuch",
+    "sourceUrl": "https://robotics.xiaomi.com/xiaomi-robotics-2.html",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "china-telecom-xing4-1-flash-weights-2026",
+    "date": "2026-12-30",
+    "title": "China Telecom stellt die Gewichte von Xing4.1-Flash bereit",
+    "category": "Modelle",
+    "summary": "Das XingChen AGI Lab veröffentlicht ein für Coding und mehrstufige Agentenaufgaben ausgelegtes Sprachmodell unter Apache 2.0. Laut Modellkarte sind von 285 Milliarden Parametern pro Token rund 17 Milliarden aktiv. Das Modell unterstützt einen Kontext von bis zu einer Million Tokens. China Telecom gibt an, es mit MindSpore auf 8.192 Ascend-910C-Beschleunigern trainiert zu haben.",
+    "sourceName": "XingChen AGI Lab – Modellkarte, Gewichte und Testaufbau",
+    "sourceUrl": "https://huggingface.co/XingChen-AGI/Xing4.1-Flash",
+    "status": "reviewed",
+    "featured": true
   }
 ]

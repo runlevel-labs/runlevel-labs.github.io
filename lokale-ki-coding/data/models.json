@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30",
+  "updatedAt": "2026-12-31",
   "models": [
     {
       "id": "qwen25-coder-7b",
@@ -3079,6 +3079,65 @@
         {
           "label": "Simeron / GGUF-Dateien und Downloadgrößen",
           "url": "https://huggingface.co/SimeronAI/Marlin-4B/tree/main"
+        }
+      ]
+    },
+    {
+      "id": "openbmb-minicpm-o-5-5",
+      "addedAt": "2026-12-31",
+      "name": "MiniCPM-o 5.5 · 35B-A3B",
+      "provider": "OpenBMB / ModelBest",
+      "profile": "Live-Sprache und Video als Eingabe für einen separat angebundenen Coding-Agenten",
+      "parameters": "35 Mrd. · rund 3 Mrd. aktiv pro Token (MoE)",
+      "quantization": "Q4_K_M-GGUF · weitere Formate laut Modellkarte",
+      "memory": {
+        "weightsGb": "21,2 GB Hauptdatei in Q4_K_M · rund 23 GiB für das vollständige Desktop-Paket",
+        "ram": "32 GB gemeinsamer Speicher empfohlen für CPM-o Desktop auf Apple Silicon",
+        "vram": "Der belegte Desktop-Start nutzt den gemeinsamen Speicher eines Apple-Silicon-Macs.",
+        "context": "Eine Live-Sitzung im lokalen Desktop-Modus",
+        "note": "OpenBMB empfiehlt für die erste Desktop-Installation rund 50 GiB freien Speicherplatz. Die Einrichtung lädt zusätzliche Audio-, Bild- und Sprachkomponenten und bereitet die Gewichte für die lokale Ausführung vor."
+      },
+      "strengths": "MiniCPM-o 5.5 nimmt Sprache und Video während eines Gesprächs weiter entgegen, während Werkzeuge im Hintergrund laufen. CPM-o Desktop kann so gesprochene Aufträge an einen Coding-Agenten weitergeben und Rückfragen im Gespräch anzeigen oder vorlesen.",
+      "languages": [
+        "Abhängig vom angebundenen Coding-Agenten"
+      ],
+      "useCases": [
+        "Agenten"
+      ],
+      "repo": "In CPM-o Desktop den gewünschten Arbeitsordner und Coding-Agenten auswählen. Änderungen und Tests erfolgen im angebundenen Agenten.",
+      "agents": "CPM-o Desktop bindet unter anderem Codex und Claude Code über das Agent Client Protocol (ACP) an. Die lokale Ausführung des Sprachmodells sagt nichts darüber aus, wo der Hintergrundagent sein Modell ausführt.",
+      "tools": [
+        "CPM-o Desktop auf Apple Silicon",
+        "llama.cpp-omni für Live-Audio und Video",
+        "Ollama laut GGUF-Modellseite"
+      ],
+      "toolNote": "Die GGUF-Seite führt den Ollama-Befehl zum Laden von Q4_K_M auf. Für Sprache, Kamera und die parallele Anbindung eines Coding-Agenten dokumentiert OpenBMB einen eigenen lokalen Startweg in CPM-o Desktop mit llama.cpp-omni.",
+      "ollamaCommand": "ollama run hf.co/openbmb/MiniCPM-o-5_5-gguf:Q4_K_M",
+      "license": {
+        "name": "Apache 2.0",
+        "note": "OpenBMB veröffentlicht den Modellcode und die Gewichte unter Apache 2.0.",
+        "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5-gguf#license"
+      },
+      "offline": "Nach der Einrichtung kann das Sprachmodell auf dem Mac laufen. Vollständig lokale Repo-Arbeit setzt auch einen lokal betriebenen Coding-Agenten mit lokalem Modell und lokalen Werkzeugen voraus.",
+      "verdict": "Kandidat für gesprochene Coding-Aufträge auf einem Apple-Silicon-Mac mit ausreichend Speicher.",
+      "limitations": "Die Modelltests des Anbieters bewerten unter anderem die Interaktion mit Sprache und Video. Sie belegen keine Qualität bei Repository-Änderungen. Eigene Laufzeit- und Coding-Tests liegen nicht vor.",
+      "checkedAt": "2026-12-31",
+      "sources": [
+        {
+          "label": "OpenBMB / Modellkarte und Bereitstellung",
+          "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5"
+        },
+        {
+          "label": "OpenBMB / GGUF-Paket und Dateigrößen",
+          "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5-gguf/tree/main"
+        },
+        {
+          "label": "OpenBMB / Lokale Desktop-Einrichtung und Speicherbedarf",
+          "url": "https://github.com/OpenBMB/CPM-o-Desktop/blob/main/docs/local-o55.md"
+        },
+        {
+          "label": "OpenBMB / Desktop-Anbindung externer Coding-Agenten",
+          "url": "https://github.com/OpenBMB/CPM-o-Desktop"
         }
       ]
     }
