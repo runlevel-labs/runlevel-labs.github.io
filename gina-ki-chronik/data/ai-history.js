@@ -2474,8 +2474,41 @@ window.GinaChronikData = [
     "sourceUrl": "https://huggingface.co/XingChen-AGI/Xing4.1-Flash",
     "status": "reviewed",
     "featured": true
+  },
+  {
+    "id": "river-ai-river-1-base-weights-2026",
+    "date": "2026-12-31",
+    "title": "River AI veröffentlicht die Gewichte von River-1-Base",
+    "category": "Modelle",
+    "summary": "River AI stellt ein vortrainiertes Basismodell mit 2,66 Billionen Parametern bereit. Pro Token sind laut Modellkarte rund 52,8 Milliarden Parameter aktiv. Das Modell verarbeitet bis zu einer Million Tokens Kontext. Der rund 5,32 TB große Download steht unter der River Open Model License. Das Basismodell ist für die Vervollständigung von Text und Code ausgelegt.",
+    "sourceName": "River AI – Modellkarte, Gewichte und Lizenz",
+    "sourceUrl": "https://huggingface.co/riverai-org/River-1-Base",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "spacexsi-grok-5-beta-2026",
+    "date": "2026-12-31",
+    "title": "SpaceX Super Intelligence startet die Beta von Grok 5",
+    "category": "Modelle",
+    "summary": "SpaceX Super Intelligence öffnet eine begrenzte Beta seines Modells für Programmierung, Ingenieuraufgaben und Wissensarbeit. Interessierte können Zugang beantragen. Der API-Zugang ist während der Beta auf ausgewählte Unternehmen beschränkt. Zur Vorstellung veröffentlicht der Anbieter Vergleichsergebnisse für Programmier- und Ingenieuraufgaben.",
+    "sourceName": "SpaceX Super Intelligence – Beta-Ankündigung und Vergleichstests",
+    "sourceUrl": "https://spacexsi.com/news/grok-5",
+    "status": "reviewed",
+    "featured": true
+  },
+  {
+    "id": "california-ai-transparency-platform-rules-2027",
+    "date": "2027-01-01",
+    "title": "Kaliforniens Transparenzpflichten für KI-Plattformen greifen",
+    "category": "Gesellschaft und Regulierung",
+    "summary": "Zwei Vorschriften des California AI Transparency Act gelten jetzt für Plattformen. Große Onlineplattformen müssen standardkonforme Herkunftsdaten in verbreiteten Inhalten erkennen und zugänglich machen. Betreiber erfasster Hosting-Plattformen dürfen wissentlich keine generativen KI-Systeme anbieten, die vorgeschriebene Herkunftskennzeichnungen für KI-generierte Bilder, Videos oder Audiodateien auslassen.",
+    "sourceName": "Kalifornisches Gesetzbuch – AI Transparency Act, §§ 22757.3.1 und 22757.3.2",
+    "sourceUrl": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?chapter=25.&division=8.&lawCode=BPC",
+    "status": "reviewed",
+    "featured": true
   }
 ];
 window.GinaChronikMeta = {
-  "updatedAt": "2026-12-31"
+  "updatedAt": "2027-01-01"
 };
